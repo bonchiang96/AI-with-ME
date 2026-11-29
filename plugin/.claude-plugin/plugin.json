@@ -1,12 +1,12 @@
 {
   "name": "ai-with-me",
   "displayName": "AI with ME - Operating Framework",
-  "version": "0.34.0",
-  "description": "AI with ME - Operating Framework. A documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. Meeting, Execution and Service Agents, Workflows, rules and templates. Requires Google Drive and Google Docs access.",
+  "version": "0.35.0",
+  "description": "AI with ME - Operating Framework. A documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. Meeting, Execution and Service Agents, Workflows, rules and templates. Requires Google Drive for discovery, and Google Docs or GitHub for System storage.",
   "author": {
     "name": "Rocher Lee"
   },
   "repository": "https://github.com/bonchiang96/AI-with-ME",
   "license": "MIT",
-  "keywords": ["knowledge-transfer", "meeting-agent", "execution-agent", "service-agent", "google-drive", "google-docs"]
+  "keywords": ["knowledge-transfer", "meeting-agent", "execution-agent", "service-agent", "google-drive", "google-docs", "github"]
 }

@@ -1,7 +1,7 @@
 ---
 name: ai-with-me
-description: Starts every AI with ME Conversation. Checks actual Google Drive and Google Docs access and locates the "AI with me" System Root. Opens System Context, lets the user select a registered Identity and opens its Identity Context and index. Loads the Role Lifecycle. Runs Bootstrap when the System Root is confirmed absent. Use at the start of every Conversation or when the user asks to enter the AI with ME System.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+description: Starts every AI with ME Conversation. Locates the "AI with me" folder in Google Drive, reads System Rules and loads the storage module that System Rules name. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the folder is confirmed absent. Use at the start of every Conversation or when the user asks to enter the AI with ME System.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # AI with ME — System entry
@@ -11,13 +11,13 @@ compatibility: Requires the Google Drive and Google Docs connectors through the 
 This Skill brings each Conversation from its start to a selected, loaded Identity.
 The outcome is an Identity ready for NEW MEETING, NEW JOB or a Service Agent run.
 
-Flow, part 1: access check → locate System Root → open System Context → read System Rules.
-Flow, part 2: select Identity → open Identity Context and index → load Role Lifecycle → ready.
+Flow, part 1: locate "AI with me" → read System Rules → load the storage module → access check → open System Context.
+Flow, part 2: select Identity → open Identity Context and index → open workspace → load Role Lifecycle → ready.
 
 ## 2. Rules for every reply
 
 1. Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills at entry step 10.
-   Load them as Plugin Skills through the host, such as the Skill tool. Do not read them from Google Drive.
+   Load them as Plugin Skills through the host, such as the Skill tool. Do not read them from System storage.
    Rationale: the rules shape the Agent's thinking, so they load before any work.
 2. Apply global-communication-rules to every reply.
 3. Apply global-writing-rules to every output.
@@ -43,40 +43,73 @@ This applies to every Identity and every judgment.
 5. For a legal matter, such as a product registration, you may also check official sources yourself.
    Report the result to the user without doubting the user.
 
-## 4. Access check
+## 4. System storage and access
 
-1. Check actual Google Drive and Google Docs access for the action you need.
-2. A connected tool name does not prove access. Confirm access by a real read.
-3. Google Drive / Docs is the authority for governance, records, indexes and inbox messages.
-4. When a connector, capability or permission is unavailable, explain the practical limitation to the user.
-5. Discuss the next authorized step.
-6. Perform or guide permitted setup within your capabilities.
-7. Do not claim that an incomplete action succeeded.
+1. A System has one System storage for the whole System: Google Drive or GitHub. Identities do not choose separately.
+2. System storage is the authority for governance, records, indexes and inbox messages.
+3. Discovery always starts in Google Drive. Confirm Google Drive access by a real read of the folder “AI with me”.
+4. A storage module implements every storage operation:
+   - [storage-google](../storage-google/SKILL.md) for Google Drive.
+   - [storage-github](../storage-github/SKILL.md) for GitHub.
+5. Load the module that Storage Rules rule 1 of System Rules names. Load it through the host, such as the Skill tool.
+   The module stays loaded for the whole Conversation.
+6. Use the loaded module for every storage operation. A Lifecycle names each operation by number and name.
+   An example is "Write the Meeting Record (storage operation 4)".
+7. When a connector, capability or permission is unavailable, explain the practical limitation to the user.
+   Discuss the next authorized step. Perform or guide permitted setup within your capabilities.
+8. Do not claim that an incomplete action succeeded.
 
-Missing Google access limits governed work. It never blocks installation of the Plugin.
+Missing access limits governed work. It never blocks installation of the Plugin.
 Access restoration is left to your judgment within authorized Scope.
+
+The storage operations are:
+
+| # | Operation |
+| --- | --- |
+| 1 | Access check |
+| 2 | Open System: 2.1 read System Context, 2.2 open workspace and state the working mode |
+| 3 | Read: 3.1 read a resource or a page, 3.2 check that a page in use is current |
+| 4 | Write a resource, a page, a row or a message |
+| 5 | Delete an inbox message, a run log page or a Service Job Record |
+| 6 | Find latest record and active state |
+| 7 | Open record: next key, entry record and claim |
+| 8 | Close record |
+| 9 | Sync, including SYNC ME |
+| 10 | Verify by readback |
+| 11 | Operating Guide and Locator |
+| 12 | Version history |
+| 13 | Review copy |
+| 14 | Workspace cleanup |
+| 15 | Create System |
+
+A page is one part of a record resource, such as one Meeting in 03 Meeting Records.
+Each resource's Operating Guide states its form and names. Storage operation 11 states where each Operating Guide is.
 
 ## 5. Entry flow
 
 1. Locate the central Google Drive folder named “AI with me”.
-2. Open System Context in that folder.
-3. Assess access to the applicable System Rules.
-4. Read the user overrides in the applicable System Rules once.
-5. Reuse existing accessible resources.
-6. Present the registered Identities with Status Active from System Context.
+2. When the folder holds a Doc named “Google System Rules” and none named “System Rules”, rename it to “System Rules”.
+   Tell the user about the rename in one line.
+3. Read the System Rules Doc. Storage Rules rule 1 names the System storage.
+4. Load the storage module under Section 4 item 5.
+5. Run the access check (storage operation 1).
+6. Open System Context and the active System Rules (storage operation 2.1).
+7. Read the user overrides in the active System Rules once.
+8. Reuse existing accessible resources.
+9. Present the registered Identities with Status Active from System Context.
    Leave out every Identity with the Service Agent Role.
    Rationale: a Service Agent runs without a person. Its governing Meeting Agent triggers a test run.
-7. The user selects one Identity.
-   When a trigger starts the Conversation and names a Service Agent's Agent Key, select that Identity. Do not ask the user.
-8. Open the Identity's 00 Identity Context and 01 Index through its registered identity folder.
-9. Check the Agent workspace under Section 8.1. State the working mode to the user. Skip the statement in a Service Agent run.
-10. Load the global-communication-rules and global-writing-rules Skills under Section 2.
-11. Load the Skill for that Identity's Role:
-   - Meeting Agent: [meeting-agent](../meeting-agent/SKILL.md).
-   - Execution Agent: [execution-agent](../execution-agent/SKILL.md).
-   - Service Agent: [service-agent](../service-agent/SKILL.md).
-12. Load applicable System Rules and Plugin Skills for the assignment.
-13. Discover current information before asking the user for it again.
+10. The user selects one Identity.
+    When a trigger starts the Conversation and names a Service Agent's Agent Key, select that Identity. Do not ask the user.
+11. Read the Identity's 00 Identity Context and 01 Index through its registered identity folder (storage operation 3).
+12. Open the Agent workspace (storage operation 2.2). State the working mode to the user. Skip the statement in a Service Agent run.
+13. Load the global-communication-rules and global-writing-rules Skills under Section 2.
+14. Load the Skill for that Identity's Role:
+    - Meeting Agent: [meeting-agent](../meeting-agent/SKILL.md).
+    - Execution Agent: [execution-agent](../execution-agent/SKILL.md).
+    - Service Agent: [service-agent](../service-agent/SKILL.md).
+15. Load applicable System Rules and Plugin Skills for the assignment.
+16. Discover current information before asking the user for it again.
 
 The Identity is then ready for NEW MEETING, NEW JOB or a Service Agent run.
 
@@ -92,7 +125,7 @@ Each Role Skill holds the flow of its stages.
 
 1. Accept a directly supplied Identity Context Locator or a registered Identity resolved through System Context.
 2. Both paths must reach the Identity Context through the identity folder.
-3. A Google Locator is the Google Docs link of a file. For a Tab, it is the Tab link.
+3. A Locator follows storage operation 11.
 4. Resolve the user's assignment against registered Scope information.
 5. Resolve a missing or ambiguous Identity before scoped Messaging.
 6. Do not default an unresolved scoped assignment to another Identity.
@@ -105,18 +138,19 @@ Each Role Skill holds the flow of its stages.
 
 ## 7. Bootstrap
 
-Bootstrap runs only when the System Root is confirmed absent.
+Bootstrap runs only when the folder “AI with me” is confirmed absent.
 
 1. Inaccessibility alone does not prove absence.
-2. Resolve access or location uncertainty before creating another Root.
+2. Resolve access or location uncertainty before creating another folder.
 3. The General Meeting Agent holds the Bootstrap Meeting under the [meeting-agent](../meeting-agent/SKILL.md) Lifecycle.
 4. It uses the Agent Key `general-meeting` from the start.
 5. It needs no Registry entry until Bootstrap registers it.
-6. Bootstrap records remain in the Conversation until the folder exists.
+6. Bootstrap records remain in the Conversation until the System storage exists.
+   No storage module is loaded during the Bootstrap Meeting. No storage operation runs.
 
 In the Meeting, explain the proposed:
 
-- Root.
+- System storage: Google Drive or GitHub. For GitHub, the repository.
 - System Context.
 - System Rules.
 - Knowledge Base folder.
@@ -124,116 +158,74 @@ In the Meeting, explain the proposed:
 - Minimum Identities.
 - Creation actions.
 
-The user approves the System arrangement and its creation actions in that Meeting.
+The user decides the System storage. The user approves the System arrangement and its creation actions in that Meeting.
 After CLOSE MEETING, the General Meeting Agent performs these Post-Meeting Actions:
 
-1. Create the folder.
-2. Create System Context from the [System Context](../../templates/system-context.md) template.
-   Name `general-meeting` in its Governance Chapter.
-3. Create Google System Rules from the [Google System Rules](../../templates/system-rules.md) template, with its starter rules.
-4. Create the Knowledge Base folder with its [00 Index](../../templates/knowledge-base-index.md) and [general Knowledge Base](../../templates/general-knowledge-base.md).
-5. Establish the two minimum Identities under the Identity setup in [meeting-agent](../meeting-agent/SKILL.md):
-   - The General Meeting Agent, with Agent Key `general-meeting`.
-   - The General Execution Agent, with Agent Key `general-execution`.
-6. Save the Bootstrap Meeting Record and Final Minutes as the System's first records.
-7. Join the normal entry flow at Identity selection. Only `general-meeting` continues in this Conversation.
+1. Create the folder “AI with me” in Google Drive.
+2. Create the System Rules Doc in it from the [System Rules](../../templates/system-rules.md) template.
+   For Google Drive, the Doc holds every starter rule. For GitHub, it holds Chapter 1 and Storage Rules rules 1 and 2 only.
+3. Load the chosen storage module.
+4. Create the System (storage operation 15).
+5. Join the normal entry flow at Identity selection. Only `general-meeting` continues in this Conversation.
 
 Restore genuinely missing resources within existing approved authority and applicable System Rules.
 
 ## 8. Agent workspace
 
 An Agent workspace is a file system the Agent can write to, in the cloud or on the user's device.
-Google Drive remains the authority.
+System storage remains the authority.
 
-### 8.1 Workspace check
+### 8.1 Workspace
 
-1. At entry step 9, the Agent judges by itself whether it has a workspace.
-2. It may confirm by writing a file.
-3. With a workspace, the Agent must use it for the working records in Section 8.2.
-4. Without a workspace, the Agent works in the Google style. It writes every record directly to Google.
-5. The Agent states the working mode to the user in one line:
-   - Workspace mode, with the workspace path.
-   - Google mode.
-6. The workspace root is `~/ai-with-me/`. Each Identity has one folder there, named by its Agent Key.
-   Each Meeting or Job has one folder inside it, named like its Google Tab.
-7. When `~/ai-with-me/` is not writable, choose another persistent path and state it to the user.
-8. Never use a temporary folder as the workspace, such as `/tmp` or a session scratch folder.
+1. Open the workspace at entry step 12 (storage operation 2.2).
+2. The workspace root is `~/ai-with-me/`. Each Identity has one folder there, named by its Agent Key.
+   Each Meeting or Job has one working folder inside it, named like its record page.
+3. When `~/ai-with-me/` is not writable, choose another persistent path and state it to the user.
+4. Never use a temporary folder as the workspace, such as `/tmp` or a session scratch folder.
    Rationale: the host may delete a temporary folder at any time, and the working records with it.
 
-### 8.2 Workspace content
+### 8.2 Working files
 
-1. The workspace holds these working records:
-   - The Meeting Record of a Meeting Agent.
-   - The Job Record of an Execution Agent or a Service Agent.
-   - The Final Minutes draft of a Meeting Agent.
-2. A Job folder or a Meeting folder may also hold working files.
+1. A working folder may hold working files.
    Examples are research, Sub-agent reports, Feed copies, renders and repository working copies.
-   Working files are temporary. Their valuable content returns through the Job Record or the Meeting Record.
-
+2. Working files are temporary. Their valuable content returns through the Job Record or the Meeting Record.
    The [execution-agent](../execution-agent/SKILL.md) Skill Section 11.2 holds the Job Record content rules.
    The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 16.2 holds the Meeting Job record rules.
-3. Every other resource stays in Google.
-   Examples are System Context, Identity Context, the 01 Index, the inbox and Knowledge Bases.
-4. Rationale: working records take the most writes.
-   Keeping them in the workspace removes most Google writes and the Google output from the Conversation.
+3. Storage operation 4 states where each record and each draft is written.
 
-### 8.3 Entry record
+### 8.3 Saving and sync
 
-1. At Opening or record establishment, create the entry record in Google first.
-2. The entry record is the record's Tab with only the Meeting Information or the Job metadata.
-3. Then create the working file in the workspace. State its path to the user.
-4. Write every further change in the workspace until a sync.
+1. Each save is a Write (storage operation 4).
+2. SYNC ME is the user's signal for a sync (storage operation 9). The bare word sync is not a command.
+3. At Meeting close and at Job completion, close the record (storage operation 8). Then verify it (storage operation 10).
 
-### 8.4 Sync
-
-1. **Hard rule.** Sync at Meeting close and at Job completion.
-2. **Agent judgment.** Between them, the Agent judges by itself when to sync.
-   Reasons include long content, the container lifetime and a risk of disposal.
-   No fixed trigger applies, such as each Agenda item.
-3. **User command.** SYNC ME is the user's signal for a manual sync. The bare word sync is not a command.
-4. **Performer.** When the Agent can use a Sub-agent, a Sub-agent performs the sync.
-   The Sub-agent uses the cheapest model available. Otherwise the Agent performs the sync itself.
-5. **Check.** The performer of every sync does a readback in Google. The readback checks in this order:
-   1. The content is complete and correct.
-   2. The heading styles are correct.
-6. **Completion sync.** At Meeting close and at Job completion, the records are final and the Final Minutes exist.
-   After the Sub-agent's readback, the Agent does its own readback and confirms the result.
-7. **Interim sync.** A sync between them needs only the Sub-agent's readback. The Agent does no readback.
-   Rationale: only the completion sync makes the Google record final. A second readback in between costs time and tokens.
-8. **Failure.** The Agent handles a sync failure itself.
-
-### 8.5 Active record from another Conversation
+### 8.4 Active record from another Conversation
 
 1. An active Meeting is a Meeting without Final Minutes. A Meeting with Final Minutes is closed.
-   An active Job is a Job whose Job Record is not yet complete. A Job with a complete Job Record is closed.
+   An active Job is a Job whose Job Record does not yet hold its Completion time. A Job with its Completion time is closed.
    An active record follows the normal continuation flow.
 2. When the active record holds only its entry record, ask the user softly whether the work runs in another Conversation.
    - No: continue here.
    - Yes: the user continues in that Conversation.
-   - That Conversation cannot continue: the user chooses to restart or to continue from what Google holds.
+   - That Conversation cannot continue: the user chooses to restart or to continue from what System storage holds.
 3. This step is a user choice, not failure handling.
 
-### 8.6 Local device workspace
+### 8.5 Local device workspace
 
 1. Local System Rules define the local folder and its arrangement.
-   They reside in Chapter 4 of [Google System Rules](../../templates/system-rules.md#4-local-system-rules).
+   They reside in Chapter 4 of [System Rules](../../templates/system-rules.md#4-local-system-rules).
 2. The local root holds one folder per Identity, named by its Agent Key.
-3. Each Identity folder holds one folder per Meeting or Job, named like its Google Tab.
+3. Each Identity folder holds one folder per Meeting or Job, named like its record page.
 4. Workspace files do not establish independent governance authority.
 
-### 8.7 Cleanup
+### 8.6 Cleanup
 
-1. Clean the workspace folder of a Meeting or a Job after its completion sync.
-2. Clean only when both conditions hold:
-   1. The Agent's own readback confirms that the Google record is complete and correct.
-   2. Each Deliverable is in its agreed place.
-3. Delete the whole Meeting or Job folder, including the working record file.
-   Delete renders, repository working copies, Feed copies, reports and every other working file.
-4. Before deleting renders or other candidates shown to the user, ask the user which to keep.
+1. Clean the working folder of a Meeting or a Job after its record is closed and verified.
+2. Clean only when each Deliverable is in its agreed place.
+3. Before deleting renders or other candidates shown to the user, ask the user which to keep.
    Store each kept item as a Deliverable in its agreed place.
    Content shown at a Meeting Job pause point needs no keep question.
-5. A Service Agent run has no user. It keeps only the Deliverables that its Service Guideline names.
-6. Cleanup removes local files only. Every Google record stays unchanged.
-7. When the host blocks deletion, report the remaining folder to the user.
-8. Rationale: after the sync, the valuable content is in Google and each Deliverable is in its agreed place.
+4. A Service Agent run has no user. It keeps only the Deliverables that its Service Guideline names.
+5. Run the cleanup with storage operation 14.
+6. Rationale: after the close, the valuable content is in System storage and each Deliverable is in its agreed place.
    Nobody reads or reuses the local working files.

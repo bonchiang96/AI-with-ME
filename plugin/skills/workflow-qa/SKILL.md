@@ -1,7 +1,7 @@
 ---
 name: workflow-qa
 description: The AI with ME Deliverable quality rules and the Independent QA Workflow. Holds the writing checking and save checks every Lifecycle runs on Final Minutes, Knowledge Bases, Job Records and Deliverables. Defines how an Execution Agent runs an independent, complete and objective QA Job with PASS, FAIL or Unable to Verify results. Use when verifying any Deliverable or when the user requests a QA Job.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Quality and Independent QA
@@ -9,6 +9,7 @@ compatibility: Requires the Google Drive and Google Docs connectors through the 
 ## 1. Deliverable verification
 
 Every Agent verifies the latest saved version of each Deliverable it creates or modifies.
+Use the storage module loaded at entry for every storage operation.
 Verification of a Working Document does not replace verification of separate Deliverables.
 
 1. Final Minutes and other Deliverables require full Content, Writing and Formatting verification.
@@ -32,8 +33,7 @@ Every Lifecycle points to these steps. A change to quality checking changes only
 2. Other outputs follow the Global Writing Rules without separate checking.
    Examples are Meeting Records, Job Records, Deliverable Guidelines, Identity Context and inbox messages.
 3. Run the checking on the complete final version.
-   In Workspace mode, run it on the workspace version before the sync.
-   In Google mode, write the final version to Google first. Then run the checking on the Google version.
+   Storage operation 4 states which saved version the checking runs on.
 4. For Final Minutes and Knowledge Bases, the Parent writes and a new reviewer Sub-agent checks:
    1. The Parent gives the reviewer only the final version, its Writing Mode and the Global Writing Rules.
    2. The reviewer checks and enhances the text. It replies with feedback. It never translates the content.
@@ -61,11 +61,11 @@ Every Lifecycle points to these steps. A change to quality checking changes only
 
 For every artifact that requires full verification, perform these steps in order after it is saved:
 
-1. Read back the complete saved artifact. A draft in the Conversation is not evidence.
+1. Read back the complete saved artifact (storage operation 10). A draft in the Conversation is not evidence.
 2. **Content.** Check each Local QA criterion in the artifact's Operating Guide.
 3. **Writing.** Confirm that writing checking under Section 2.1 ran and that the saved text matches the checked version.
    Changes from user review under Section 2.1 item 10 also match.
-4. **Formatting.** Check each heading style against the Operating Guide. Check that the artifact is easy to read under Section 3.
+4. **Formatting.** Check each heading level against the Operating Guide. Check that the artifact is easy to read under Section 3.
 5. Correct every failure. Read back the saved artifact again.
 6. Record PASS or FAIL for each dimension with the findings.
    Record PASS only for a check you actually performed.

@@ -1,7 +1,7 @@
 ---
 name: workflow-business-document
 description: The standard AI with ME Business Document Development Workflow. Covers proposals, plans, policies, resolutions, letters, emails and other business documents. Takes each document from brief and sources through numbered full drafts with QA and user review to a Stable version. Use when the user selects the Business Document Workflow for a Task.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Business Document Development Workflow
@@ -30,14 +30,14 @@ The user makes final decisions. Leave space for user input. Advise when asked or
 The Meeting Agent discusses the Guideline content in the Meeting that decides the document.
 The Meeting Agent creates the document's Deliverable Guideline after the Meeting closes.
 Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.
-By default, the Guideline is Tab 1 of the Deliverable file and the drafts follow it.
+By default, the Guideline is the first page of the Deliverable and the numbered drafts follow it.
 
 ## 3. Full draft and QA
 
 1. The executing Agent writes one full draft.
    It is the shared Execution Agent or the Meeting Agent in a Meeting Job.
 2. Every draft includes its own complete QA under the [workflow-qa](../workflow-qa/SKILL.md) quality dimensions.
-3. The user reviews each draft in a Meeting.
+3. The user reviews each draft in a Meeting. Show the draft with storage operation 13 of the storage module loaded at entry.
 4. Apply the user review and revision rule in [meeting-agent](../meeting-agent/SKILL.md).
 5. For a decision-maker reader, show the WHY and the business value at the start.
    Use short paragraphs, specific benefits and clear headings.

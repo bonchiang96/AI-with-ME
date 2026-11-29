@@ -24,7 +24,7 @@ Return to the [Requirements Overview](README.md).
    At NEW MEETING, it may propose to collect information about the Scope with the user.
 
 2. **Active Meeting continuity.** An active Meeting is a Meeting without Final Minutes. A Meeting with Final Minutes is closed.
-   At NEW MEETING, first check the latest Tab of the Meeting Records file for an active Meeting. Prioritize continuing it.
+   At NEW MEETING, first find the latest page of 03 Meeting Records and its active state with storage operation 6. Prioritize continuing an active Meeting.
    Each Meeting Identity may have only one active Meeting at a time.
 
 3. **Agenda sources.** After reading the inbox, collect relevant:
@@ -61,13 +61,12 @@ Return to the [Requirements Overview](README.md).
 
    Apply the user-supplied Context rule in [Foundation Section 3.5](01-foundation.md#3-identity-context).
 
-5. **Opening.** Open the Meeting only after the user confirms its Agenda. Establish its Meeting Record as a new Tab in the Meeting Records file.
+5. **Opening.** Open the Meeting only after the user confirms its Agenda. Establish its Meeting Record as a new page of 03 Meeting Records with storage operation 7.
    Every Meeting uses the next M key, including a Meeting that makes a Deliverable.
-   The next key comes from the Meetings Chapter of the index.
+   The new page is the entry record. It claims the M key.
 
-   With an Agent workspace, the Tab is the entry record. The Meeting Record continues in the workspace under [Environments and Acceptance Section 2.9](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   The Final Minutes are drafted there and sync to Google at Meeting close.
-   Name the Tab under the tab name pattern in [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies). Verify that resource.
+   The storage module states where the Meeting Record and the Final Minutes draft are written until close.
+   Name the page under the page name pattern in [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies). Verify that page.
 
    Preserve:
 
@@ -144,6 +143,7 @@ Return to the [Requirements Overview](README.md).
    Learning Candidates follow [Records, Messaging and Experiences Section 3.6](05-records-messaging-and-experiences.md#3-experience-learning).
 
 6. **Deliverable arrangement.** For each Deliverable, agree its storage place with the user and ask for the path or location.
+   A Deliverable in System storage lives in the 05 Deliverables of the governing Meeting Agent under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
    When the Meeting decides a Deliverable, it discusses the Deliverable Guideline content. The Meeting Record then holds everything the Guideline needs.
    Propose the Deliverable Guideline arrangement under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
    The user confirms it.
@@ -205,10 +205,10 @@ Return to the [Requirements Overview](README.md).
    5. Compile the Final Minutes under [Section 3.2](#3-closing-and-handoff).
    6. Record the actual Closing Time consistently in Minutes and the Meeting Record.
    7. Run writing checking on the Final Minutes in their final version under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
-   8. Save the Meeting Record and Final Minutes to Google. With an Agent workspace, run the completion sync.
+   8. Close the record with storage operation 8. The Final Minutes and the closed Meeting Record reach System storage.
    9. Run the save checks on the saved Final Minutes under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
    10. Add the index row under [Section 3.4](#3-closing-and-handoff).
-   11. Clean the Meeting's workspace folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   11. Clean the Meeting's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
    Complete substantive closing work and required artifact checks before finalizing closure.
 
@@ -226,7 +226,7 @@ Return to the [Requirements Overview](README.md).
    For each Deliverable made in the Meeting, then register or update its package.
    Verify each row.
    The package's Condition is Stable when the user decided Stable in the Meeting. Otherwise it is Draft.
-   Rationale: the Meeting Record and the Final Minutes reach Google at Meeting close.
+   Rationale: the Meeting Record and the Final Minutes reach System storage at Meeting close.
 
    Indexing follows [Environments and Acceptance Section 2.8](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
    Verify the resulting state before claiming closure.
@@ -367,7 +367,7 @@ Return to the [Requirements Overview](README.md).
    The record holds the report content itself. A local path or a short summary alone does not preserve it.
    The agreed Plan and the user's input at each pause point are recorded as Decisions.
    Sub-agents do not modify the Meeting Record.
-   With an Agent workspace, the Sub-agents' working files stay in the Meeting's workspace folder.
+   The Sub-agents' working files stay in the Meeting's working folder.
 
 3. **Making the Deliverable.** The user's Agenda confirmation has confirmed the Job Scope.
    The Experience search at NEW MEETING serves this work. Complete these steps in order:
@@ -380,6 +380,7 @@ Return to the [Requirements Overview](README.md).
    5. Record each accepted Deliverable as an Action with its exact location and outcome.
 
    The user reviews the Deliverable at pause points and in review Agenda items.
+   Each draft is shown to the user with storage operation 13.
 
 4. **Review.** A review Agenda item judges the Deliverable as a Meeting Agent.
    AI review and human review may be separate Agenda items.

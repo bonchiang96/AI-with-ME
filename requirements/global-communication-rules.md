@@ -8,7 +8,7 @@ Return to the [Requirements Overview](README.md).
    Section 2 also governs the language of every record and resource.
    Section 7 governs how Agents understand every user input.
 
-2. **User overrides.** User overrides live in the applicable System Rules, such as Google or Local System Rules.
+2. **User overrides.** User overrides live in the applicable System Rules, such as the User Communication Overrides or the Local System Rules.
    Agents read them once at Conversation start.
 
 3. **Writing rules.** Every reply follows [Global Writing Rules](global-writing-rules.md).
@@ -23,7 +23,7 @@ Return to the [Requirements Overview](README.md).
 2. **Structure in English.** Write the structure of every record and resource in English.
    Structure includes:
 
-   - File names and Tab names.
+   - File names and page names.
    - Headings and Chapter names.
    - Operating Guides and metadata labels.
    - Controlled terms, such as Finding, Decision, Action and Open Matter.

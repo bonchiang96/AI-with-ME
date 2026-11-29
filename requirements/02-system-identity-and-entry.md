@@ -5,9 +5,17 @@ Return to the [Requirements Overview](README.md).
 ## 1. Identity selection and governed setup
 
 1. **System entry.** At every Conversation start, first locate the central Google Drive folder named “AI with me”.
-   Open System Context.
-   The user then selects a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
-   Assess access to applicable System Rules and reuse existing accessible resources.
+   Complete these steps in order:
+
+   1. Read the System Rules Doc in that folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
+   2. Load the storage module that its Storage Rules name.
+   3. Run the access check of that module.
+   4. Open System Context and the active System Rules.
+   5. Let the user select a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
+   6. Read its Identity Context and index.
+   7. Open the Agent workspace under [Section 1.15](#1-identity-selection-and-governed-setup).
+
+   Reuse existing accessible resources.
    Confirm absence before initiating Bootstrap under [Section 1.2](#1-identity-selection-and-governed-setup).
 
 2. **Bootstrap.** When the central folder is confirmed absent, the General Meeting Agent holds a Bootstrap Meeting.
@@ -15,7 +23,7 @@ Return to the [Requirements Overview](README.md).
    Use the normal Meeting Lifecycle.
    Explain the proposed:
 
-   - Root.
+   - System storage: Google Drive or GitHub. For GitHub, the repository.
    - System Context.
    - System Rules.
    - Knowledge Base folder.
@@ -23,18 +31,21 @@ Return to the [Requirements Overview](README.md).
    - Minimum Identities.
    - Creation actions.
 
-   The user approves the System arrangement and its creation actions in that Meeting.
+   The user decides the System storage. The user approves the System arrangement and its creation actions in that Meeting.
+   No storage module is loaded during the Bootstrap Meeting.
    After CLOSE MEETING, the same Meeting Agent performs the approved Post-Meeting Actions:
 
-   1. Create the folder.
-   2. Create System Context and System Rules.
-   3. Create the Knowledge Base folder with its 00 Index and general Knowledge Base under [Foundation Section 4.9](01-foundation.md#4-scoped-knowledge-base).
-   4. Establish the approved minimum Identities under [Section 1.11](#1-identity-selection-and-governed-setup).
-      The General Meeting Agent registers itself with the same Agent Key.
-   5. Save the Bootstrap Meeting Record and Final Minutes as the new System's first records.
-   6. Join the normal entry path at Identity selection. Only `general-meeting` continues in the Bootstrap Conversation.
+   1. Create the folder “AI with me” and its System Rules Doc.
+   2. Load the chosen storage module.
+   3. Create the System with storage operation 15:
+      - System Context, and in a GitHub System the repository file `System_Rules.md`.
+      - The Knowledge Base folder with its 00 Operating Guide and general Knowledge Base under [Foundation Section 4.9](01-foundation.md#4-scoped-knowledge-base).
+      - The approved minimum Identities under [Section 1.11](#1-identity-selection-and-governed-setup).
+        The General Meeting Agent registers itself with the same Agent Key.
+      - The Bootstrap Meeting Record and Final Minutes as the new System's first records.
+   4. Join the normal entry path at Identity selection. Only `general-meeting` continues in the Bootstrap Conversation.
 
-   Bootstrap records remain in Conversation until the folder exists.
+   Bootstrap records remain in Conversation until the System storage exists.
    The General Meeting Agent requires no pre-existing Registry entry during Bootstrap.
    Inaccessibility alone does not prove absence.
    Resolve access or location uncertainty before creating another Root.
@@ -104,7 +115,8 @@ Return to the [Requirements Overview](README.md).
 
 11. **Authorized Identity setup.** After CLOSE MEETING, the General Meeting Agent performs the approved Identity setup as Post-Meeting Actions:
 
-    1. Create the identity folder and all its files with their Operating Guides under [Foundation Section 5.1](01-foundation.md#5-identity-folder-index-and-inbox).
+    1. Create the identity folder and all its resources in System storage with their Operating Guides under [Foundation Section 5.1](01-foundation.md#5-identity-folder-index-and-inbox).
+       In a GitHub System, Identity setup creates nothing in Google under [System Storage Section 1.6](09-system-storage.md#1-storage-choice-and-discovery).
     2. Record applicable Knowledge Bases in the Identity Context Knowledge Bases Chapter under [Foundation Section 3.9](01-foundation.md#3-identity-context).
     3. Register the identity folder Locator in System Context.
     4. Preserve and verify setup evidence.
@@ -131,8 +143,8 @@ Return to the [Requirements Overview](README.md).
     The user may name another Identity in a Meeting with the current General Meeting Agent.
     Bootstrap rules stay in the Plugin. System Context records only the current name.
 
-15. **Working mode at entry.** Before loading the Role Skill, the Agent checks its workspace. It states the working mode to the user.
-    With a workspace, the Agent must use it for its working records under [Environments and Acceptance Section 2.9](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+15. **Working mode at entry.** Before loading the Role Skill, the Agent opens its workspace with storage operation 2.2. It states the working mode to the user.
+    The workspace follows [Environments and Acceptance Section 2.9](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage) and [System Storage](09-system-storage.md).
     Inactive or archived Identities must remain preserved but disappear from normal active choices. They may be reactivated when appropriate.
     Their identity folders and records stay unchanged.
 

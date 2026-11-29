@@ -1,7 +1,7 @@
 ---
 name: execution-agent
 description: The common Execution Agent Lifecycle of AI with ME. Runs a Job from NEW JOB through Scope confirmation, Job Record, Execution Plan, PROCEED EXECUTION, Sub-agent authoring and review, completion, indexing and Completion Notices. Use after the ai-with-me entry Skill when the selected Identity has the Execution Agent Role.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Execution Agent
@@ -14,7 +14,7 @@ A Job moves along one path:
 4. The user approves it with PROCEED EXECUTION.
 5. A Sub-agent authors each Deliverable where the environment allows. You review and accept it.
    An item with User Review Yes then goes to Execution user review.
-6. You verify, freeze and index the Job Record. Then you clean the Job's workspace folder.
+6. You close, verify, freeze and index the Job Record. Then you clean the Job's working folder.
 7. You capture Experience, update Identity Context and send Completion Notices last.
 
 The sections below give the rules for each step.
@@ -30,6 +30,7 @@ The sections below give the rules for each step.
 Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when they are not yet loaded in this Conversation.
 Apply them under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2.
 System Rules take priority over this Skill.
+Use the storage module loaded at entry for every storage operation.
 
 ## 2. NEW JOB and intake
 
@@ -37,13 +38,13 @@ System Rules take priority over this Skill.
 2. Resolve the currently authorized Responsibility and Scope from System Context.
 3. Resolve record Target Locations through Identity Context and current System Rules.
 
-An active Job is a Job whose Job Record is not yet complete.
-A Job with a complete Job Record is closed.
+An active Job is a Job whose Job Record does not yet hold its Completion time.
+A Job whose Job Record holds its Completion time is closed.
 
 Use this start order:
 
-1. Check the latest Tab of the 03 Job Records file for an active Job.
-   When it holds only its entry record, follow the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.5.
+1. Find the latest Job in 03 Job Records and its active state (storage operation 6).
+   When it holds only its entry record, follow the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.4.
 2. Read the inbox under the [inbox](../inbox/SKILL.md) Skill.
 3. Review Future Topics in Identity Context.
 4. Establish the Scope.
@@ -98,17 +99,17 @@ Scope confirmation permits these actions without another approval:
 - Experience search.
 - Proposal preparation.
 
-1. Confirm each Deliverable's storage place, such as Google Drive, GitHub or GitLab.
+1. Confirm each Deliverable's storage place, such as System storage, Google Drive, GitHub or GitLab.
    Take it from the Final Minutes. When no place is recorded, ask the user.
    Confirm the Deliverable Guideline location from the Handoff.
-2. Establish the Working Document as a new Tab in the 03 Job Records file.
+2. Establish the Working Document as a new page of 03 Job Records with the next J key (storage operation 7).
+   The new page is the entry record. It claims the J key.
    Use the [Job Records template](../../templates/job-records.md).
-   Name the Tab with the tab name pattern in the Google System Rules.
-   With an Agent workspace, the new Tab is the entry record.
-   Write the Job Record in the workspace under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.
-3. Verify the new Tab and its Formatting under the [workflow-qa](../workflow-qa/SKILL.md) Formatting checkpoints.
-4. Remove only incorporated portions from Future Topics. Retain partial and unselected remainders.
-5. Save and verify the Scope confirmation.
+   Name the page with the page name pattern in System Rules.
+   Write every further change of the Job Record with storage operation 4.
+3. Verify the new page (storage operation 10) and its Formatting under the [workflow-qa](../workflow-qa/SKILL.md) Formatting checkpoints.
+4. Remove only incorporated portions from Future Topics (storage operation 4). Retain partial and unselected remainders.
+5. Save the Scope confirmation (storage operation 4). Verify it (storage operation 10).
 6. Search Experiences once under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
 
 A Job may use a fresh Conversation Context. Identity Context remains durable.
@@ -120,7 +121,7 @@ Prepare one comprehensive Execution Plan for the entire Job:
 1. Read current target resources.
 2. Analyze every included Scope and its dependencies.
 3. Prepare the complete Plan.
-4. Save and verify the Plan.
+4. Save the Plan (storage operation 4). Verify it (storage operation 10).
 5. Present the saved Plan for approval.
 
 For each confirmed Scope, the Plan identifies:
@@ -203,6 +204,7 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 10. Allow at most five Child retries after the initial submission.
 11. After five failed retries, report the unpassed outcome for the user's decision.
 12. Do not assume the Child's substantive authorship.
+13. Watch each Sub-agent's context size under the Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
 
 When genuine Sub-agents are unavailable:
 
@@ -228,7 +230,7 @@ Past choices may inform nonbinding advisory Proposals.
 
 ### 11.1 Execution user review
 
-1. The Parent presents the saved Deliverable to the user.
+1. The Parent presents the saved Deliverable to the user (storage operation 13).
 2. The Parent makes each change that the user asks for directly. Sub-agents do not work on Execution user review.
 3. Changes start from the Decisions in the Closed Minutes.
    An earlier decision is a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
@@ -250,10 +252,10 @@ Past choices may inform nonbinding advisory Proposals.
    - Your own research and reports that later work can use.
    - Valuable information from discussion with the user.
 3. Record the content itself. A local path or a short summary alone does not preserve it.
-   Rationale: a workspace can sit on another machine or in a closed container. Every Agent can read Google.
-4. Record each report when you receive it.
+   Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
+4. Record each report when you receive it (storage operation 4).
    Record discussion with the user as it happens, as far as practical.
-   Rationale: with a workspace, a write to the Job Record costs no Google write. The content also survives an interrupted Job.
+   Rationale: the content survives an interrupted Job.
 5. Rationale: the Meeting Agent learns from the Job Record what the Job did and what happened.
 
 ## 12. Completion
@@ -263,15 +265,16 @@ Complete these steps in order:
 1. Run the save checks in the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2 on each saved Deliverable.
    Verify their Job Record entries.
 2. Verify that every item is complete under Section 11. Verify the complete final Job Record.
-3. Finalize the Job Record with the Completion Report, QA evidence and actual Job Done Time.
+3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time.
+   Close the record (storage operation 8). Verify it (storage operation 10).
 4. Freeze the completed Job Record as Proof of Job.
-5. Add one Jobs row to the 01 Index. Verify the row.
+5. Add one Jobs row to the 01 Index (storage operation 4). Verify the row (storage operation 10).
    The From cell names the sending Meeting and its record key, linked to that record.
-6. Clean the Job's workspace folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.7.
+6. Clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
 7. Optionally maintain relevant verified Knowledge Base content within approved authority.
 8. Capture Experience once for the entire Job under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
    Consolidate general Knowledge Base contributions in this step.
-9. Update Identity Context in one step covering every Chapter that has content.
+9. Update Identity Context in one step covering every Chapter that has content (storage operation 4).
    Include Important Learning from Identity-level Experiences routed in step 8.
 10. Send relevant Completion Notices last under the [inbox](../inbox/SKILL.md) Skill.
 
@@ -291,14 +294,14 @@ Self-verification does not replace an independent QA Workflow.
 ## 14. Agent workspace and remote environments
 
 Work with an Agent workspace follows the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.
-Google Drive remains the authority.
+System storage remains the authority.
 
-1. Preserve authoritative Google decisions, approved Scope, the Plan, Agent boundaries and approvals.
-2. Keep System Context, Identity Context, the index and the inbox in Google.
+1. Preserve authoritative decisions in System storage, approved Scope, the Plan, Agent boundaries and approvals.
+2. Keep System Context, Identity Context, the index and the inbox in System storage.
 3. Follow the Local System Rules for a local device folder.
-4. Sync the Job Record to Google at Job completion, before step 5 of Section 12.
+4. Close the Job Record at Job completion, before step 5 of Section 12 (storage operation 8).
 5. Store each Deliverable in its agreed place.
-6. Index or announce nothing until its record is in Google and its Deliverable is in the agreed place.
+6. Index or announce nothing until its record is in System storage and its Deliverable is in the agreed place.
 7. Verify required updates before claiming completion.
 8. Report unavailable access or uncompleted updates accurately. Discuss permitted setup with the user.
 

@@ -12,13 +12,15 @@ Return to the [Requirements Overview](README.md).
 
    Execution surfaces may use their own Working Documents and assets. Plugin packaging alone does not establish native operation on every host.
 
-2. **Connectors.** Every participating environment must have suitable Google Drive / Docs access. Host-specific integrations and System Rules select the actual connector.
+2. **Connectors.** Every participating environment must have Google Drive access for discovery.
+   It must also have the access that the System's storage module states under [System Storage Section 2](09-system-storage.md#2-storage-operations-and-modules).
+   Host-specific integrations and System Rules select the actual connector.
    Local integration selections remain environment-specific.
    Local Agents use the inbox under [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging). The AI must assess required setup and permissions according to its actual environment.
 
 3. **Governance continuity.** Local and remote work must preserve:
 
-   - Authoritative Google decisions.
+   - Authoritative decisions in System storage.
    - Approved Scope.
    - The Plan.
    - Agent boundaries.
@@ -26,7 +28,7 @@ Return to the [Requirements Overview](README.md).
 
    Local files do not establish independent governance authority.
 
-4. **Result return.** Return the following to the owning Google-authoritative workflow:
+4. **Result return.** Return the following to the owning workflow in System storage:
 
    - Required Job Record details.
    - Actual status.
@@ -34,9 +36,9 @@ Return to the [Requirements Overview](README.md).
    - Necessary evidence.
    - Deliverable references.
 
-   Local work returns to Google under [Section 2](#2-hybrid-local-working-and-deliverable-storage).
+   Local work returns to System storage under [Section 2](#2-hybrid-local-working-and-deliverable-storage).
    Verify required updates before claiming completion.
-   Record index rows use accessible, verified Google Locators.
+   Record index rows use accessible, verified Locators.
    Deliverable index rows identify the agreed storage place under [Section 2.6](#2-hybrid-local-working-and-deliverable-storage).
    Full workspace copies and every intermediate asset are not automatically required.
    Their valuable content returns through the Job Record under [Execution Lifecycle Section 5.8](04-execution-lifecycle.md#5-job-record).
@@ -65,9 +67,9 @@ Return to the [Requirements Overview](README.md).
 ## 2. Hybrid local working and Deliverable storage
 
 1. **Hybrid local working.** Agents may run Meetings, Jobs and development locally.
-   Google Drive remains the authority.
+   System storage remains the authority.
 
-2. **Local System Rules.** Local System Rules reside in the Local System Rules Chapter of Google System Rules.
+2. **Local System Rules.** Local System Rules reside in the Local System Rules Chapter of System Rules.
    Local System Rules must govern:
 
    - The local folder and its arrangement.
@@ -76,25 +78,27 @@ Return to the [Requirements Overview](README.md).
    - Directories and working paths.
    - Local Record creation.
    - Local Deliverable creation.
-   - When and how work returns to Google.
+   - When and how work returns to System storage.
 
 3. **Local folder arrangement.** The local root holds one folder per Identity, named by its Agent Key.
    Each Identity folder holds one folder per Meeting or Job.
-   Each Meeting or Job folder is named like its Google Tab under [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies).
+   Each Meeting or Job folder is named like its record page under [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies).
+   In a GitHub System, each Identity folder also holds the clone `_hub/` under [System Storage Section 4.5](09-system-storage.md#4-github-storage).
 
-4. **Google-only resources.** These resources always stay in Google:
+4. **System storage resources.** These resources always stay in System storage:
 
    - System Context.
    - Identity Context.
    - The index.
    - The inbox.
 
-5. **Record return.** Records return to Google at these points:
+5. **Record return.** Records reach System storage in final form at these points, with storage operation 8:
 
-   1. The Meeting Record and Final Minutes return at Meeting close.
-   2. The Job Record returns at Job completion.
+   1. The Meeting Record and Final Minutes at Meeting close.
+   2. The Job Record at Job completion.
 
-6. **Deliverable storage.** A Deliverable is stored where it fits, such as Google Drive, GitHub or GitLab.
+6. **Deliverable storage.** A Deliverable is stored where it fits, such as System storage, Google Drive, GitHub or GitLab.
+   A Deliverable in System storage lives in the 05 Deliverables of the governing Meeting Agent under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
    The index Location identifies that place.
    The Meeting agrees each Deliverable's storage place with the user.
    The Meeting records that place in the Final Minutes.
@@ -104,79 +108,56 @@ Return to the [Requirements Overview](README.md).
 
 8. **Indexing and announcement.** Nothing is indexed or announced until both conditions are met:
 
-   1. Its record is in Google.
+   1. Its record is in System storage.
    2. Its Deliverable is in the agreed place.
 
 9. **Agent workspace.** An Agent workspace is a file system the Agent can write to, in the cloud or on the user's device.
-   At entry, the Agent judges by itself whether it has one. It may confirm by writing a file.
-   With a workspace, the Agent must use it for its working records.
-   The Agent states the working mode to the user at entry, and the workspace path at Opening or record establishment.
-   Without a workspace, the Agent writes every record directly to Google.
-
+   At entry, the Agent opens it with storage operation 2.2 and states the working mode to the user.
    The workspace root is `~/ai-with-me/`, with one folder per Identity named by its Agent Key.
    When that path is not writable, the Agent chooses another persistent path and states it.
    A temporary folder, such as `/tmp` or a session scratch folder, is never a workspace.
    Rationale: the host may delete a temporary folder at any time, and the working records with it.
 
-10. **Workspace content.** The workspace holds these working records:
-
-    - The Meeting Record.
-    - The Job Record.
-    - The Final Minutes draft.
-
-    A Job folder or a Meeting folder may also hold temporary working files.
+10. **Working files.** A Meeting or Job working folder may hold temporary working files.
     Examples are research, Sub-agent reports, Feed copies, renders and repository working copies.
-
     Their valuable content returns through the Job Record under [Execution Lifecycle Section 5.8](04-execution-lifecycle.md#5-job-record).
     In a Meeting Job, it returns through the Meeting Record under [Meeting Lifecycle Section 6.2](03-meeting-lifecycle.md#6-meeting-job).
-    Every other resource stays in Google.
-    Rationale: working records take the most writes, so the workspace removes most Google writes from the Conversation.
+    The storage module states where each record and the Final Minutes draft are written.
+    Google Drive storage follows [System Storage Section 3.2](09-system-storage.md#3-google-drive-storage). GitHub storage writes records in place in the clone.
 
-11. **Entry record.** At Opening or record establishment, create the record's Tab in Google first.
-    It holds only the Meeting Information or the Job metadata.
-    The working file is then created in the workspace.
+11. **Entry record.** At Opening or record establishment, the record is opened with storage operation 7.
+    The entry record holds only the Meeting Information or the Job metadata.
+    Google Drive storage follows [System Storage Section 3.3](09-system-storage.md#3-google-drive-storage). GitHub storage follows [System Storage Section 4.8](09-system-storage.md#4-github-storage).
 
-12. **Sync timing.** A sync is required at Meeting close and at Job completion.
-    Between them, the Agent judges by itself when to sync.
-    Reasons include long content, the container lifetime and a risk of disposal.
-    No fixed trigger applies, such as each Agenda item.
-    Rationale: a fixed trigger would sync every time and remove the value of the workspace.
+12. **Saving.** Each save is a Write with storage operation 4.
+    Google Drive sync timing follows [System Storage Section 3.4](09-system-storage.md#3-google-drive-storage).
+    In GitHub storage, every Write is pushed.
 
-13. **Manual sync.** SYNC ME is the user's signal for a manual sync. The bare word sync is not a command.
+13. **Manual sync.** SYNC ME is the user's signal for a manual sync with storage operation 9. The bare word sync is not a command.
 
-14. **Sync performer and check.** When the Agent can use a Sub-agent, a Sub-agent performs the sync with the cheapest model available.
-    Otherwise the Agent performs the sync itself.
-    The performer of every sync does a readback in Google. The readback checks the content first, then the heading styles.
-
-    The completion sync runs at Meeting close and at Job completion.
-    After the Sub-agent's readback, the Agent does its own readback and confirms the result.
-    An interim sync needs only the Sub-agent's readback.
-    Rationale: only the completion sync makes the Google record final. A second readback in between costs time and tokens.
+14. **Close and Verify.** At Meeting close and at Job completion, the record is closed with storage operation 8.
+    It is then verified with storage operation 10.
+    Google Drive storage follows [System Storage Section 3.5](09-system-storage.md#3-google-drive-storage). GitHub storage follows [System Storage Section 4.10](09-system-storage.md#4-github-storage).
     The Agent handles a sync failure itself.
 
 15. **Active record from another Conversation.** Active Meetings and active Jobs follow [Meeting Lifecycle Section 1.2](03-meeting-lifecycle.md#1-initialization-and-preparation) and [Execution Lifecycle Section 1.3](04-execution-lifecycle.md#1-stages-and-intake).
     An active record may hold only its entry record.
     The Agent then asks the user softly whether the work runs in another Conversation.
 
-    The user continues here, returns to that Conversation, or chooses to restart or continue from what Google holds.
+    The user continues here, returns to that Conversation, or chooses to restart or continue from what System storage holds.
     This step is a user choice, not failure handling.
 
-16. **Cleanup.** The Agent cleans the workspace folder of a Meeting or a Job after its completion sync.
-    Cleanup runs only when both conditions hold:
-
-    1. The Agent's own readback confirms that the Google record is complete and correct.
-    2. Each Deliverable is in its agreed place.
-
-    Cleanup deletes the whole Meeting or Job folder, including the working record file.
-    It also deletes renders, repository working copies and every other working file.
+16. **Cleanup.** The Agent cleans the working folder of a Meeting or a Job after its record is closed and verified.
+    Cleanup runs only when each Deliverable is in its agreed place.
 
     Before deleting renders or other candidates shown to the user, the Agent asks the user which to keep. Each kept item is stored as a Deliverable in its agreed place.
     Content shown at a Meeting Job pause point needs no keep question.
     A Service Agent run keeps only the Deliverables that its Service Guideline names.
 
-    Cleanup removes local files only. Every Google record stays unchanged.
+    Cleanup runs with storage operation 14. Google Drive storage follows [System Storage Section 3.7](09-system-storage.md#3-google-drive-storage). GitHub storage follows [System Storage Section 4.12](09-system-storage.md#4-github-storage).
+    Cleanup leaves every record in System storage unchanged.
     When the host blocks deletion, the Agent reports the remaining folder to the user.
-    Rationale: after the sync, the valuable content is in Google and each Deliverable is in its agreed place. Nobody reads or reuses the local working files.
+    Rationale: after the close, the valuable content is in System storage and each Deliverable is in its agreed place. Nobody reads or reuses the local working files.
 
 ## 3. Baseline acceptance
 

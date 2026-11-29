@@ -1,30 +1,45 @@
-# Google System Rules
+# System Rules
 
 ## 1. Operating Guide
 
-1. **Purpose.** Google System Rules express the user's shared operating conventions for the Google environment.
-   They govern Google-side document creation, locations and storage structure, and resource maintenance.
+1. **Purpose.** System Rules express the user's shared operating conventions for the System.
+   They govern document creation, locations and storage structure, and resource maintenance.
    Chapter 4 holds the Local System Rules for local working.
    System Rules take priority over the Plugin.
 
-2. **Names.** The file name is Google System Rules.
-   It resides in the System Root, the Google Drive folder named “AI with me”.
+   The Doc “System Rules” in the Google Drive folder “AI with me” is the entry point of every Conversation.
+   Its Storage Rules name the System storage.
+   - Google Drive System: this Doc holds every active rule.
+   - GitHub System: this Doc holds only Chapter 1 and Storage Rules rules 1 and 2. The repository file `System_Rules.md` holds every active rule.
+
+   In a GitHub System, the folder “AI with me” holds only this Doc and one folder per Agent Key for review copies.
+
+2. **Names.**
+   - Google Drive: the file name is System Rules. It resides in the Google Drive folder named “AI with me”.
+   - GitHub: the Doc System Rules in “AI with me”, and the file `System_Rules.md` in the repository root.
 
 3. **Metadata.** The file needs no metadata beyond its title.
 
 4. **Sections.** The file has these Chapters:
 
    1. Operating Guide.
-   2. Google Rules.
+   2. Storage Rules.
    3. User Communication Overrides.
    4. Local System Rules.
 
-   Chapter 2 starts with the starter rules. The user may add rules, such as a further inbox Type.
+   Chapter 2 starts with the starter rules for the System storage, numbered in sequence.
+   - Google Drive System: System storage, Documents, Page names, and Date and time.
+   - GitHub System: System storage, Repository, Branch, Documents, Page names, and Date and time.
+
+   The user may add rules, such as a further inbox Type.
    Chapter 3 holds user overrides of the Global Communication Rules. Agents read them once at Conversation start.
    Chapter 4 starts with the decided local rules.
    Local Bootstrap adds the local root path and other local rules to Chapter 4, following Environments and Acceptance Section 2.2.
 
-5. **Formatting.** Use a Google Docs file.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file.
+   - GitHub: use Markdown under the Documents rule in Chapter 2.
+
    Use numbered rules.
    Keep one rule per point.
 
@@ -33,13 +48,24 @@
    1. Each rule is a user-defined convention.
    2. Each rule belongs to the Chapter that owns its meaning.
    3. The file holds only current truth.
+   4. In a GitHub System, the Doc and `System_Rules.md` name the same storage and repository.
 
-## 2. Google Rules
+## 2. Storage Rules
 
-1. **Documents.** Create documents as Google Docs. Use native tables for tables.
-2. **Tab names.** Name each Tab with the pattern date — Topic — key.
-   An example is 2026-10-27 — Plugin Build — J-0256.
-3. **Date and time.** Write each date and time as YYYY-MM-DD HH:MM in 24-hour time.
+1. **System storage:** 
+2. **Repository (GitHub only):** 
+3. **Branch (GitHub only).** Every Agent commits straight to `main`.
+4. **Documents.**
+   - Google Drive: create documents as Google Docs. Use heading styles for headings and native tables for tables.
+   - GitHub: create documents as Markdown files. Each file starts with one `#` title.
+     Numbered Chapters are `##` headings and Sections are `###` headings. Use pipe tables for tables.
+     Write metadata as `Name: value`.
+5. **Page names.**
+   - Google Drive: name each Tab with the pattern date — Topic — key. An example is 2026-10-27 — Plugin Build — J-0256.
+   - GitHub: a number prefix ends with a dash, such as `00-` and `01-`. Words inside one part are joined with an underscore.
+     The parts of a page name are separated by a dash: date, time, Topic and key.
+     An example is `2026-10-27-Plugin_Build-J-0256.md`. An Agent Key keeps its registered form, such as `general-meeting`.
+6. **Date and time.** Write each date and time as YYYY-MM-DD HH:MM in 24-hour time.
    Add the time-zone abbreviation. An example is 2026-10-27 19:45 MYT.
 
 ## 3. User Communication Overrides
@@ -48,9 +74,10 @@
 
 1. **Local folder arrangement.** The local root holds one folder per Identity, named by its Agent Key.
    Each Identity folder holds one folder per Meeting or Job.
-   Name each Meeting or Job folder like its Google Tab.
-2. **Google-only resources.** Keep System Context, Identity Context, the index and the inbox in Google.
-3. **Record return.** Return the Meeting Record and Final Minutes to Google at Meeting close.
-   Return the Job Record to Google at Job completion.
-4. **Indexing and announcement.** Index or announce work only after its record is in Google.
+   Name each Meeting or Job folder like its record page.
+   In a GitHub System, each Identity folder also holds the clone `_hub/`.
+2. **System storage resources.** Keep System Context, Identity Context, the index and the inbox in System storage.
+3. **Record return.** Return the Meeting Record and Final Minutes to System storage at Meeting close.
+   Return the Job Record to System storage at Job completion.
+4. **Indexing and announcement.** Index or announce work only after its record is in System storage.
    Its Deliverable must also be in the agreed storage place.

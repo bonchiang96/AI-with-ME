@@ -1,16 +1,17 @@
 # 03 Job Records
 
-## Tab 1. Operating Guide
+## Operating Guide
 
 1. **Purpose.** Each Job Record is the Working Document of one Job.
    Once completed and frozen, it is the concise Proof of Job.
    The Execution Parent exclusively owns and writes it.
 
-2. **Names.** The file name is 03 Job Records.
-   It resides in an Execution Agent's identity folder.
-   Each Job has one Tab.
-   Name each Tab with the tab name pattern in the Google System Rules.
-   An example is 2026-10-27 — Plugin Build — J-0256.
+2. **Names.** It resides in an Execution Agent's identity folder. Each Job has one page.
+   Name each page with the page name pattern in System Rules.
+   - Google Drive: the file name is 03 Job Records. This Operating Guide is the first Tab. Each page is one Tab.
+     An example page name is 2026-10-27 — Plugin Build — J-0256.
+   - GitHub: the folder is `03-Job_Records/`. This Operating Guide is `00-Operating_Guide.md`. Each page is one file.
+     An example page name is `2026-10-27-Plugin_Build-J-0256.md`.
 
 3. **Metadata.** Chapter 1 centralizes essential Job Metadata.
    It holds actual times for:
@@ -21,9 +22,9 @@
    - Completion.
 
    It does not repeat Responsibility or the Record's own Locator.
-   A Job is active until its Job Record is complete. Then it is closed.
+   A Job is active until its Job Record holds its Completion time. Then it is closed.
 
-4. **Sections.** Each new Job Tab starts with these five Chapter headings:
+4. **Sections.** Each new Job page starts with these five Chapter headings:
 
    1. Job Information.
    2. Confirmed Scope & Sources.
@@ -31,9 +32,10 @@
    4. Execution & QA Log.
    5. Completion & Handoff.
 
-5. **Formatting.** Use a Google Docs file.
-   This Operating Guide is the first Tab.
-   Each new Job is a new Tab after the latest Tab.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file. Each new Job is a new Tab after the latest Tab.
+   - GitHub: use Markdown under the Documents rule of System Rules. Each new Job is a new file.
+
    The record is append-oriented.
    Chapter 4 is chronological.
 
@@ -48,8 +50,8 @@
    Add a remark when its change differs from an earlier decision.
    An earlier decision is a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
 
-   Write each time in the Google System Rules date and time format.
-   With an Agent workspace, this Tab starts as the entry record. The Job Record syncs to Google at Job completion.
+   Write each time in the System Rules date and time format.
+   The page starts as the entry record with the Job metadata only.
 
 6. **Local QA criteria.** Verify Content, Writing and Formatting separately. Check these points:
 
@@ -64,10 +66,10 @@
 
 7. **Service Agent.** A Service Agent uses this file with these differences:
 
-   1. The file name is 02 Job Records.
-   2. Each Service Job has one Tab. Name it with the date, the time and the Job key, without a status.
-      An example is 2026-11-17 0900 — S-0001.
-   3. Each new Tab starts with these five Chapter headings:
+   1. Google Drive: the file name is 02 Job Records. GitHub: the folder is `02-Job_Records/`.
+   2. Each Service Job has one page. Name it with the date, the time and the Job key, without a status.
+      A Google Drive example is 2026-11-17 0900 — S-0001. A GitHub example is `2026-11-17-0900-S-0001.md`.
+   3. Each new page starts with these five Chapter headings:
       1. Job Information.
       2. Intake.
       3. Execution Plan.

@@ -6,11 +6,12 @@
    It holds the current System configuration.
    Routine progress belongs in its owning records or current Identity references.
 
-2. **Names.** The file name is System Context.
-   It resides in the System Root, the Google Drive folder named “AI with me”.
+2. **Names.** It resides in the System Root.
+   - Google Drive: the file name is System Context. The System Root is the Google Drive folder named “AI with me”.
+   - GitHub: the file name is `System_Context.md`. The System Root is the repository root.
 
 3. **Metadata.** The file needs no metadata beyond its title.
-   Google Docs version history records changes.
+   Version history records changes.
 
 4. **Sections.** The file has these Chapters:
 
@@ -19,13 +20,16 @@
    3. Knowledge Base Folder.
    4. Governance.
 
-5. **Formatting.** Use a Google Docs file.
-   Use a native table for the Identity Registry. Each Identity has one row with five fields:
+5. **Formatting.**
+   - Google Drive: use a Google Docs file. Use a native table for the Identity Registry.
+   - GitHub: use Markdown under the Documents rule of System Rules. Use a pipe table for the Identity Registry.
+
+   Each Identity has one Registry row with five fields:
 
    1. Agent Key: the exact Agent Key.
    2. Role: Meeting Agent, Execution Agent or Service Agent.
    3. Responsibility and Scope: one line or a few sentences.
-   4. Location: the Google Locator of the identity folder.
+   4. Location: the Locator of the identity folder.
    5. Status: Active, Inactive or Archived.
 
    Keep the directory compact.
@@ -36,7 +40,7 @@
    The Responsibility and Scope of a Service Agent begins with the Meeting Identity it serves.
    When a Service Agent becomes Inactive or Archived, its governing Meeting Agent stops or removes its scheduled task.
 
-   Chapter 3 holds the Google Locators of the Knowledge Base folder and its 00 Index.
+   Chapter 3 holds the Locators of the Knowledge Base folder and its 00 Operating Guide.
    Chapter 4 names the General Meeting Agent: the Identity that owns System Governance.
    Bootstrap fills the Registry, Chapter 3 and Chapter 4.
 
@@ -45,7 +49,7 @@
    1. Each Identity has exactly one registration.
    2. Each registration has every Registry field.
    3. Each Location opens the registered identity folder.
-   4. The Knowledge Base Folder Chapter opens the folder and its index.
+   4. The Knowledge Base Folder Chapter opens the folder and its 00 Operating Guide.
    5. Chapter 4 names exactly one registered Identity with Status Active.
    6. The file holds only current truth.
 

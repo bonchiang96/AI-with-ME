@@ -6,8 +6,9 @@
    It holds current working information, future work and operating references.
    Complete historical evidence belongs in the original Records and Minutes.
 
-2. **Names.** The file name is 00 Identity Context.
-   It resides in the Identity's identity folder.
+2. **Names.** It resides in the Identity's identity folder.
+   - Google Drive: the file name is 00 Identity Context.
+   - GitHub: the file name is `00-Identity_Context.md`.
 
 3. **Metadata.** Record these items under this Operating Guide:
 
@@ -30,11 +31,13 @@
    The Identity controls content organization within each Chapter.
    Keep each Chapter's meaning within its purpose.
 
-5. **Formatting.** Use a Google Docs file.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file. Use a native table for Knowledge Bases.
+   - GitHub: use Markdown under the Documents rule of System Rules. Use a pipe table for Knowledge Bases.
+
    Use Standard Mode under the Global Writing Rules.
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Use one readable list for Future Topics.
-   Use a native table for Knowledge Bases.
 
 6. **Local QA criteria.** Check these points after each change:
 

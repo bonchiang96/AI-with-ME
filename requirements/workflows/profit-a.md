@@ -80,14 +80,25 @@ Return to the [Requirements Overview](../README.md).
 
 8. **Global Writing Rules for Sub-agents.** A Sub-agent that writes a Deliverable needs the Global Writing Rules.
    A Sub-agent that checks or reviews written content needs them as well.
-   A Sub-agent that only copies text to Google does not.
+   A Sub-agent that only copies text to System storage does not.
 
    The Insight tells such a Sub-agent to load the Global Writing Rules Skill.
    It tells the Sub-agent to write or check under the Global Writing Rules.
    The Insight also names the Writing Mode.
    When the Sub-agent cannot read Plugin Skills, the Parent copies the full Global Writing Rules into the Feed.
 
-9. **Content language for Sub-agents.** The instructions in a Sub-agent Prompt may use English.
-   Content in the Feed and the Insight keeps its original language and is not translated.
-   A Sub-agent that reads a source by path reads the original.
-   The Sub-agent keeps the content language of its output under [Global Communication Rules Section 2](../global-communication-rules.md#2-language).
+9. **Storage steps for Sub-agents.** A Sub-agent that performs a storage step gets the storage module and the storage operation in its Feed.
+
+10. **Sub-agent context size.** This requirement is a Rule. An Agent that uses a Sub-agent must watch the Sub-agent's context size.
+    The Rule applies wherever Sub-agents are assigned, including Execution Jobs, Meeting Jobs and Service runs.
+      - When a Sub-agent's context grows too large, the Agent compacts it or starts a fresh Sub-agent.
+      - The Agent starts a fresh Sub-agent when the next step needs none of the earlier work.
+        It carries the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
+      - The Agent reuses the earlier Sub-agent only when its earlier thinking matters for the next step.
+
+    Rationale: context size matters to the quality of the work.
+
+11. **Content language for Sub-agents.** The instructions in a Sub-agent Prompt may use English.
+    Content in the Feed and the Insight keeps its original language and is not translated.
+    A Sub-agent that reads a source by path reads the original.
+    The Sub-agent keeps the content language of its output under [Global Communication Rules Section 2](../global-communication-rules.md#2-language).

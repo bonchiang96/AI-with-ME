@@ -1,7 +1,7 @@
 ---
 name: workflow-book
 description: The standard AI with ME Book Development Workflow. Guides one Book from purpose, Book Idea and Ideal Reader through architecture and a rough manuscript. Continues through Author Review, Content Edit and Copy Edit to a finished Base Edition and later Language Editions. Use when the user selects the Book Workflow for a Task.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Book Development Workflow
@@ -27,7 +27,7 @@ Flow, part 2: revisions → Content Edit → Copy Edit → finished manuscript.
    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 9.
 3. The executing Agent drafts the manuscript with complete QA.
    It is the shared Execution Agent or the Book Meeting Agent in a Meeting Job.
-4. The user reviews the draft in a Meeting.
+4. The user reviews the draft in a Meeting. Show the draft with storage operation 13 of the storage module loaded at entry.
 5. Apply revisions under the user review and revision rule in [meeting-agent](../meeting-agent/SKILL.md). Continue until the rough manuscript is complete.
 6. Complete Content Edit and Copy Edit. Apply the same revision rule to both edits.
 

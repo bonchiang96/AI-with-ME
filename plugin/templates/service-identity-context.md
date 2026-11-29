@@ -7,8 +7,9 @@
    The governing Meeting Agent writes and maintains this file.
    The Service Agent reads it at the start of each run and does not change it.
 
-2. **Names.** The file name is 00 Identity Context.
-   It resides in the Service Agent's identity folder.
+2. **Names.** It resides in the Service Agent's identity folder.
+   - Google Drive: the file name is 00 Identity Context.
+   - GitHub: the file name is `00-Identity_Context.md`.
 
 3. **Metadata.** Record these items under this Operating Guide:
 
@@ -28,7 +29,10 @@
    4. Important Learning.
    5. Important Things or High-Priority Items.
 
-5. **Formatting.** Use a Google Docs file.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file.
+   - GitHub: use Markdown under the Documents rule of System Rules.
+
    Write the Service Guideline in Strict Mode under the Global Writing Rules.
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
 

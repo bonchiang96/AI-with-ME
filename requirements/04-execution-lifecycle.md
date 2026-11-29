@@ -28,10 +28,10 @@ Return to the [Requirements Overview](README.md).
    - Proposal preparation.
 
 3. **Intake identity and sources.** Resolve identity during Initialization.
-   An active Job is a Job whose Job Record is not yet complete. A Job with a complete Job Record is closed.
+   An active Job is a Job whose Job Record does not yet hold its Completion time. A Job whose Job Record holds its Completion time is closed.
    At NEW JOB, use this start order:
 
-   1. Check the latest Tab of the Job Records file for an active Job.
+   1. Find the latest page of 03 Job Records and its active state with storage operation 6.
    2. Read the inbox under [Records, Messaging and Experiences Section 2.6](05-records-messaging-and-experiences.md#2-messaging).
    3. Review Future Topics.
    4. Establish the Scope.
@@ -91,8 +91,8 @@ Return to the [Requirements Overview](README.md).
    Assign substantive execution under [Section 4](#4-execution-parent-and-sub-agents).
 
 9. **Scope transition.** At Scope confirmation, confirm each Deliverable's storage place under [Environments and Acceptance Section 2.7](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   After Scope confirmation, establish and verify the Working Document. In Google Docs, the Working Document is a new Tab in the Job Records file.
-   Name the Tab under the tab name pattern in [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies). Remove only incorporated portions from the retained future work after successful establishment. Retain partial and unselected remainders.
+   After Scope confirmation, establish and verify the Working Document. The Working Document is a new page of 03 Job Records, opened with storage operation 7.
+   Name the page under the page name pattern in [Foundation Section 2.4](01-foundation.md#2-governance-resources-and-dependencies). Remove only incorporated portions from the retained future work after successful establishment. Retain partial and unselected remainders.
 
 10. **Working Document.** Use “Working Document” as an environment-neutral term. Its physical form may differ by execution environment. A Job may use a fresh Conversation Context while preserving the durable Execution Identity Context.
     Apply the authoritative result-return requirements in [Environments and Acceptance Section 1](07-environments-and-acceptance.md#1-environments-result-return-and-governed-changes).
@@ -169,7 +169,7 @@ Return to the [Requirements Overview](README.md).
 
 6. **Deliverable recording.** Record each Deliverable in the Job Record as soon as it is accepted and saved.
    Include its exact location, source and originating Identity.
-   Result return and verified Google Locators follow [Environments and Acceptance Section 1.4](07-environments-and-acceptance.md#1-environments-result-return-and-governed-changes).
+   Result return and verified Locators follow [Environments and Acceptance Section 1.4](07-environments-and-acceptance.md#1-environments-result-return-and-governed-changes).
    The originating Meeting Agent registers the Deliverable under [Foundation Section 5.4](01-foundation.md#5-identity-folder-index-and-inbox).
 
 7. **Decision gaps.** A missing substantive decision must return to the Meeting process. Suspend the affected action until authoritative Closed Minutes resolve it. Preserve completed in-scope work. Deliverable organization and permitted implementation methods remain execution judgments.
@@ -202,11 +202,11 @@ Return to the [Requirements Overview](README.md).
 
    1. Verify actual saved Deliverables and their Job Record entries.
    2. Verify that every item is complete. Verify the complete final Job Record.
-   3. Finalize the Job Record with the Completion Report, QA evidence and actual Job Done Time.
+   3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time. Close the record with storage operation 8.
    4. Freeze the completed Job Record.
    5. Add one Jobs row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox). Verify the row.
       Indexing follows [Environments and Acceptance Section 2.8](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   6. Clean the Job's workspace folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   6. Clean the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
    7. Optionally maintain relevant verified Knowledge Base content within approved authority.
    8. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
    9. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
@@ -321,6 +321,7 @@ Return to the [Requirements Overview](README.md).
    3. Return the complete candidate.
 
    Each Sub-agent Prompt uses [PROFIT + A](workflows/profit-a.md). The A is optional.
+   The Parent watches each Sub-agent's context size under the Rule in [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework).
    The Parent gives each writing or reviewing Sub-agent the Global Writing Rules under PROFIT + A.
 
 6. **Independent review.** The Parent independently reviews the entire candidate at every submission and revision.
@@ -415,5 +416,5 @@ Return to the [Requirements Overview](README.md).
 
    The Job Record holds the content itself. A local path or a short summary alone does not preserve it.
    The Parent records each report when it arrives. It records discussion with the user as it happens, as far as practical.
-   Rationale: a workspace can sit on another machine or in a closed container, and every Agent can read Google.
+   Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
    The Meeting Agent learns from the Job Record what the Job did and what happened.

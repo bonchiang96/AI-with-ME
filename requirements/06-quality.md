@@ -35,8 +35,8 @@ Return to the [Requirements Overview](README.md).
 
    1. It applies to Final Minutes, Knowledge Bases and text Deliverables, under [Global Writing Rules Section 8](global-writing-rules.md#8-follow-and-checking).
    2. Other outputs follow the Global Writing Rules without separate checking. Examples are Meeting Records, Job Records, Deliverable Guidelines, Identity Context and inbox messages.
-   3. It runs on the complete final version. In Workspace mode, it runs before the sync.
-      In Google mode, the final version is written to Google first. The checking then runs on the Google version.
+   3. It runs on the complete final version. Each storage module states which saved version the checking runs on.
+      Google Drive storage follows [System Storage Section 3.6](09-system-storage.md#3-google-drive-storage).
    4. For Final Minutes and Knowledge Bases, the Parent writes. A new reviewer Sub-agent receives only the final version, its Writing Mode and the Global Writing Rules.
    5. The reviewer checks and enhances the text and replies with feedback. It never translates the content.
    6. The Parent applies feedback about the Global Writing Rules. The Parent ignores feedback that changes the meaning. The Parent makes the final judgment.
@@ -57,7 +57,7 @@ Return to the [Requirements Overview](README.md).
    1. Read back the complete saved artifact. A draft in the Conversation is not evidence.
    2. Content: check each Local QA criterion in the artifact's Operating Guide.
    3. Writing: confirm that writing checking ran and that the saved text matches the checked version. Changes from user review under writing checking item 13 also match.
-   4. Formatting: check each heading style against the Operating Guide. Check the Easy to Read rule in Section 1.5.
+   4. Formatting: check each heading level against the Operating Guide. Check the Easy to Read rule in Section 1.5.
    5. Correct every failure. Read back the saved artifact again.
    6. Record PASS or FAIL for each dimension with the findings. Record PASS only for a check actually performed.
 

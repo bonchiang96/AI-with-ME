@@ -58,7 +58,7 @@ Return to the [Requirements Overview](README.md).
 
 4. **Inbox reading.** Inbox reading follows the start order in [Meeting Lifecycle Section 1.1](03-meeting-lifecycle.md#1-initialization-and-preparation) and [Execution Lifecycle Section 1.3](04-execution-lifecycle.md#1-stages-and-intake).
 
-5. **Sending.** The sender adds one row to the recipient's inbox file under [Foundation Section 5.5](01-foundation.md#5-identity-folder-index-and-inbox).
+5. **Sending.** The sender adds one row to the recipient's inbox under [Foundation Section 5.5](01-foundation.md#5-identity-folder-index-and-inbox).
    Ref follows [Foundation Section 5.5](01-foundation.md#5-identity-folder-index-and-inbox) and names a closed record. An Information row may leave Ref empty.
    Announcement follows [Environments and Acceptance Section 2.8](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 

@@ -13,7 +13,7 @@ Return to the [Requirements Overview](../README.md).
    The user makes final decisions under [System, Identity and Entry Section 2.19](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
    The Meeting that decides the document discusses its Guideline content.
    After the Meeting closes, the Meeting Agent creates the document's Deliverable Guideline under [Foundation Section 4.12](../01-foundation.md#4-scoped-knowledge-base).
-   By default, the Guideline is Tab 1 of the Deliverable file and the drafts follow it.
+   By default, the Guideline is the first page of the Deliverable and the numbered drafts follow it.
 
 2. **Full draft and QA.** The executing Agent writes one full draft.
    It is the shared Execution Agent or the Meeting Agent in a Meeting Job under [Meeting Lifecycle Section 6](../03-meeting-lifecycle.md#6-meeting-job).

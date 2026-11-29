@@ -20,7 +20,7 @@ Return to the [Requirements Overview](README.md).
 
    1. Create the identity folder with 00 Identity Context, 01 Index and 02 Job Records.
    2. Write the Service Guideline in the 00 Identity Context.
-   3. State the run log Tab arrangement in the 01 Index Operating Guide.
+   3. State the run log page arrangement in the 01 Index Operating Guide.
    4. Register the Identity in System Context under [Section 1.4](#1-role-and-setup).
    5. Create the scheduled task that triggers each run.
       When the Meeting Agent cannot create it, it arranges the step with the user.
@@ -92,6 +92,7 @@ Return to the [Requirements Overview](README.md).
 
 5. **Execution.** The Service Agent performs only the work that the Service Guideline authorizes.
    It runs the tasks of the Plan through Sub-agents where the environment allows.
+   The Sub-agent context size Rule in [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework) applies.
    The Parent coordinates and performs a task itself only when a Sub-agent cannot.
    Each item has its own status.
 
@@ -110,15 +111,15 @@ Return to the [Requirements Overview](README.md).
    - Description.
    - Job: the Job key, only for executed.
 
-   The governing Meeting Agent decides the Tab arrangement.
+   The governing Meeting Agent decides the page arrangement.
 
-2. **Job Record.** Each Job has one Tab in the 02 Job Records file.
-   The Tab name holds the date, the time and the Job key, without a status.
+2. **Job Record.** Each Job has one page in 02 Job Records.
+   The page name holds the date, the time and the Job key, without a status.
    A Service Job key uses S and a number in sequence.
 
    The Parent records every report and every valuable result when it returns, under [Execution Lifecycle Section 5.8](04-execution-lifecycle.md#5-job-record).
    The Parent consolidates every result into one complete Job Record after execution.
-   After the completion sync, the Parent cleans the Job's workspace folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   The Parent closes the record with storage operation 8. It then cleans the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
    A Service Job needs no other index row.
 
 3. **Review.** The governing Meeting Agent learns the outcome of the runs by reading the run log and the Job Records.
@@ -126,6 +127,7 @@ Return to the [Requirements Overview](README.md).
    The Service Agent sends no notice for a normal run.
 
 4. **Cleaning.** The governing Meeting Agent owns cleaning of the run log and the Job Records.
-   It decides how long to keep the run log Tabs. All Job Records are kept for now.
+   It decides how long to keep the run log pages. All Job Records are kept for now.
+   Cleaning always keeps the newest Service Job Record. Rationale: the next S key follows it.
    It may first conclude a period into a report and then clean the records of that period.
-   The Service Agent must not clean or remove any record in Google. Workspace cleanup removes local files only.
+   The Service Agent must not clean or remove any record in System storage. Workspace cleanup removes working files only.

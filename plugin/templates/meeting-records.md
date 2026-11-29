@@ -1,16 +1,17 @@
 # 03 Meeting Records
 
-## Tab 1. Operating Guide
+## Operating Guide
 
 1. **Purpose.** Each Meeting Record supports durable Agent continuity.
    It preserves accepted outcomes, not a conversation transcript.
    It is internal to the Meeting Agent.
 
-2. **Names.** The file name is 03 Meeting Records.
-   It resides in a Meeting Agent's identity folder.
-   Each Meeting has one Tab.
-   Name each Tab with the tab name pattern in the Google System Rules.
-   An example is 2026-10-27 — Plugin Branch Comparison — M-0257.
+2. **Names.** It resides in a Meeting Agent's identity folder. Each Meeting has one page.
+   Name each page with the page name pattern in System Rules.
+   - Google Drive: the file name is 03 Meeting Records. This Operating Guide is the first Tab. Each page is one Tab.
+     An example page name is 2026-10-27 — Plugin Branch Comparison — M-0257.
+   - GitHub: the folder is `03-Meeting_Records/`. This Operating Guide is `00-Operating_Guide.md`. Each page is one file.
+     An example page name is `2026-10-27-Plugin_Branch_Comparison-M-0257.md`.
 
 3. **Metadata.** Each Meeting Record identifies:
 
@@ -24,7 +25,7 @@
    - Opening Time.
    - Closing Time.
 
-4. **Sections.** Each new Meeting Tab starts with these five Chapter headings:
+4. **Sections.** Each new Meeting page starts with these five Chapter headings:
 
    1. Meeting Information.
    2. Confirmed Agenda.
@@ -32,9 +33,10 @@
    4. Post-Meeting Action Log.
    5. Authoritative Sources.
 
-5. **Formatting.** Use a Google Docs file.
-   This Operating Guide is the first Tab.
-   Each new Meeting is a new Tab after the latest Tab.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file. Each new Meeting is a new Tab after the latest Tab.
+   - GitHub: use Markdown under the Documents rule of System Rules. Each new Meeting is a new file.
+
    The record is append-oriented and primarily follows the confirmed Agenda.
    Record Learning Candidates in Chapter 3 when they happen.
 
@@ -48,8 +50,8 @@
    Sub-agent reports enter the record without user acceptance.
    A review Agenda item holds each edit round and the Stable Decision.
 
-   Write each time in the Google System Rules date and time format.
-   With an Agent workspace, this Tab starts as the entry record. The Meeting Record syncs to Google at Meeting close.
+   Write each time in the System Rules date and time format.
+   The page starts as the entry record with the Meeting Information only.
 
 6. **Local QA criteria.** Check these points:
 

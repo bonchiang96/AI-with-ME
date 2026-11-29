@@ -1,7 +1,7 @@
 ---
 name: meeting-agent
 description: The common Meeting Agent Lifecycle of AI with ME. Runs a Meeting from NEW MEETING through Agenda, discussion, CLOSE MEETING, Post-Meeting Actions, Final Minutes, indexing and Handoff. Covers the Meeting Job, where a Meeting makes a Deliverable with its own Sub-agents. Covers Identity definition and setup by the General Meeting Agent. Use after the ai-with-me entry Skill when the selected Identity has the Meeting Agent Role.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Meeting Agent
@@ -26,6 +26,7 @@ Load the [global-communication-rules](../global-communication-rules/SKILL.md) an
 Apply them under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2.
 Choose the interaction mode under Global Communication Rules Section 5.
 System Rules take priority over this Skill.
+Use the storage module loaded at entry for every storage operation.
 
 Flow, part 1: NEW MEETING → Agenda → Opening → Discussion → CLOSE MEETING.
 Flow, part 2: Post-Meeting Actions → Final Minutes → Index → post-closure consolidation → Experience capture → Identity Context update → Handoff.
@@ -47,9 +48,9 @@ A Meeting with Final Minutes is closed.
 
 Use this start order:
 
-1. Check the latest Tab of the 03 Meeting Records file for an active Meeting.
-   Prioritize continuing it. Only one Meeting may be active per Meeting Identity.
-   When it holds only its entry record, follow the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.5.
+1. Find the latest Meeting in 03 Meeting Records and its active state (storage operation 6).
+   Prioritize continuing an active Meeting. Only one Meeting may be active per Meeting Identity.
+   When it holds only its entry record, follow the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.4.
 2. Read the inbox under the [inbox](../inbox/SKILL.md) Skill.
    Keep every row until its matter has a place under Section 4 item 9.
 3. Review Future Topics in Identity Context.
@@ -58,7 +59,7 @@ Use this start order:
 5. Establish the Agenda under Section 4.
 
 Before you ask the user for information, discover it yourself.
-Read the current Identity Context and the 01 Index first. Read Knowledge Bases on demand under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
+Read the current Identity Context and the 01 Index first (storage operation 3). Read Knowledge Bases on demand under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
 Ask the user only for what these sources do not hold.
 
 Guidance: when the Identity Context is empty and no Knowledge Base exists, start with information gathering about the Scope.
@@ -104,23 +105,22 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
 ## 6. Opening
 
 1. Open the Meeting only after the user confirms its Agenda.
-2. Establish the Meeting Record as a new Tab in the 03 Meeting Records file.
-   Use the next M key. Take it from the Meetings Chapter of the 01 Index.
+2. Establish the Meeting Record as a new page of 03 Meeting Records with the next M key (storage operation 7).
+   The new page is the entry record. It claims the M key.
 3. Use the [Meeting Records template](../../templates/meeting-records.md).
-   Name the Tab with the tab name pattern in the Google System Rules.
-4. With an Agent workspace, the new Tab is the entry record.
-   Write the Meeting Record in the workspace under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.
-5. Verify the new Tab.
+   Name the page with the page name pattern in System Rules.
+4. Write every further change of the Meeting Record with storage operation 4.
+5. Verify the new page (storage operation 10).
 6. Preserve the Identity, Scope, actual Opening Time, confirmed Agenda and authoritative source references.
    For each Deliverable on the Agenda, copy its Job Scope sources into Authoritative Sources:
    - The latest Closed Minutes link about the Deliverable.
    - The Deliverable Guideline link.
    - The Deliverable storage place.
-7. After the Tab is verified, complete these steps:
-   1. Remove the selected Future Topics from Identity Context.
+7. After the page is verified, complete these steps:
+   1. Remove the selected Future Topics from Identity Context (storage operation 4).
    2. Record each matter chosen for Future Topics in Confirmed Agenda, with its Ref and From values.
-   3. Delete each inbox row whose matter is in the Agenda.
-   4. Delete each inbox row whose matter the user said is not needed.
+   3. Delete each inbox row whose matter is in the Agenda (storage operation 5).
+   4. Delete each inbox row whose matter the user said is not needed (storage operation 5).
 
    Delete a row whose matter goes to Future Topics at Section 10 step 3.
 8. Preserve unselected Future Topics.
@@ -144,12 +144,14 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
    It also keeps its supported Rationale, Design Intent, Assumptions, Conditions, Qualifications and material trade-offs.
 8. A Rationale may hold the Agent's own reasoning.
    When the Agent is unsure whether a Rationale or a point matches the user's meaning, ask the user.
-9. At the end of each Agenda item, save and verify all accepted outcomes in the Meeting Record.
+9. At the end of each Agenda item, save all accepted outcomes in the Meeting Record (storage operation 4).
+   Verify them (storage operation 10).
 10. Record each user correction or stated success as a Learning Candidate in the Meeting Record when it happens.
     Keep User's words under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
     Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.2.
-11. For each Deliverable, agree its storage place with the user, such as Google Drive, GitHub or GitLab.
+11. For each Deliverable, agree its storage place with the user, such as System storage, Google Drive, GitHub or GitLab.
     Ask the user for the path or location.
+    A Deliverable in System storage lives in the 05 Deliverables of this Identity's folder, under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.4.
 12. When the Meeting decides a Deliverable, discuss its Deliverable Guideline content in this Meeting.
     The Meeting Record then holds everything the Guideline needs.
     Propose the Guideline arrangement under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.4. The user confirms it.
@@ -193,8 +195,8 @@ CLOSE MEETING starts Closing. Complete these steps in order:
 3. Search Experiences near completion under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
 4. Perform every approved Post-Meeting Action that this Identity owns.
    Record each actual outcome in the Meeting Record Post-Meeting Action Log.
-5. Compile self-contained Final Minutes as a new Tab in the 04 Minutes file.
-   With an Agent workspace, draft them in the workspace first.
+5. Compile self-contained Final Minutes as a new page of 04 Minutes.
+   Draft them where storage operation 4 writes the Final Minutes draft.
    Use the [Minutes template](../../templates/minutes.md). Write in Strict Mode under the Global Writing Rules.
    Include these items:
    - The Handoff Plan.
@@ -206,15 +208,15 @@ CLOSE MEETING starts Closing. Complete these steps in order:
    When a later Meeting makes a Deliverable decided here, the Handoff Plan names its Future Topic as the Handoff.
    Identify material gaps without speculation.
 6. Record the actual Closing Time in the Minutes and the Meeting Record.
-   Use the user's local date, time and time-zone abbreviation in the Google System Rules date and time format.
+   Use the user's local date, time and time-zone abbreviation in the System Rules date and time format.
 7. Run writing checking on the Final Minutes in their final version under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.1.
-8. Save the Meeting Record and Final Minutes to Google.
-   With an Agent workspace, run the completion sync under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.4.
+8. Close the record (storage operation 8).
+   The Final Minutes page and the Meeting Record with Status Closed and Closing Time reach System storage.
 9. Run the save checks on the saved Final Minutes under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2.
-10. After verification, add one Meetings row to the 01 Index with the M key. Verify the row.
+10. After verification, add one Meetings row to the 01 Index with the M key (storage operation 4). Verify the row (storage operation 10).
     For each Deliverable made here, then register or update its package under Section 11. Verify each row.
 11. Verify the resulting state before claiming closure.
-12. Clean the Meeting's workspace folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.7.
+12. Clean the Meeting's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
 
 Closed Meeting Records and Final Minutes are immutable.
 
@@ -228,19 +230,19 @@ Complete these steps in order:
    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Sections 7 and 12.
 
    In the same step, create the Deliverable Guideline for each Deliverable this Meeting decided.
-   Write it from the Closed Minutes in its agreed place under the knowledge-base Skill Section 12.4.
+   Write it from the Closed Minutes in its agreed place under the knowledge-base Skill Section 12.4 (storage operation 4).
 
    Consolidate each other affected Deliverable Guideline in the same step.
    Each Decision of this Meeting that affects a Guideline reaches it in this step.
 2. Capture Experience once for the full Lifecycle under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
    Consolidate general Knowledge Base contributions in this step.
-3. Update Identity Context in one step covering every Chapter that has content:
+3. Update Identity Context in one step covering every Chapter that has content (storage operation 4):
    1. Future Topics: confirmed carry-forward topics, each with a Topic Name, a short Description and a precise source reference.
       Include each matter recorded for Future Topics at Section 6 item 7.
       When a later Meeting makes a Deliverable decided here, name its Future Topic "Meeting Job: <Deliverable>".
       Its source references are the Closed Minutes, the Deliverable Guideline link and the storage place.
       This Future Topic hands the Deliverable work to a later Meeting.
-      After the Future Topics are saved, delete each inbox row whose matter they now hold.
+      After the Future Topics are saved, delete each inbox row whose matter they now hold (storage operation 5).
    2. Working Group: peer Identities, Handoff pairings and collaboration patterns from this Meeting.
    3. Important Learning: Identity-level Experiences routed in step 2.
    4. Important Things or High-Priority Items: what the Closed Minutes confirm as important within the Scope.
@@ -256,16 +258,16 @@ Each recipient applies its own Role Lifecycle, Scope selection and approval gate
 
 1. As the originating Meeting Agent, register a Deliverable package from a Completion Notice.
    Register it in the Agenda item that holds the notice.
-   Register it only after its record is in Google and the Deliverable is in the agreed place.
+   Register it only after its record is in System storage and the Deliverable is in the agreed place.
 2. Register a package when it first appears. Changes inside an indexed package need no index change.
 3. Register packages that this Meeting Agent creates itself, including Deliverables made in its Meetings.
    Register a Deliverable made in a Meeting at Section 9 step 10.
-   Rationale: the Meeting Record and the Final Minutes reach Google at Meeting close.
+   Rationale: the Meeting Record and the Final Minutes reach System storage at Meeting close.
 4. The From cell names the sender Identity and its record key, linked to that record.
    The From cell of this Meeting's own Deliverable names this Identity and the M key, linked to the Final Minutes.
 5. The Location identifies the agreed storage place.
    The Deliverable Guideline needs no separate row.
-6. Google version history shows when a row changed.
+6. Version history shows when a row changed (storage operation 12).
 7. Judge when an index or Identity Context update is needed.
 8. The Condition of a package made in a Meeting is Stable when the user decided Stable in this Meeting.
    Otherwise it is Draft.
@@ -280,6 +282,7 @@ Review every other document in two passes:
 
 1. Perform your own AI review first. Cover fidelity, the Global Writing Rules and presentation style.
 2. Then give the user separate Agenda space for the user's own review.
+   Show the document to the user with storage operation 13.
 3. Consolidate both reviews.
 
 In Book and Business Document Workflows, apply this rule after user review:
@@ -319,23 +322,28 @@ Guidance for defining an Identity:
 - Ask questions that find which Scope of the hub the Identity is responsible for.
 - Keep the Responsibility and Scope short. State only what the Identity does.
 - Leave the details to the Minutes and to the Identity's own later Meetings.
-- Identity setup only defines the Identity and creates and registers its files.
+- Identity setup only defines the Identity and creates and registers its resources.
 - The Identity's own Meetings plan its Future Topics, Workflows and work.
 
 After CLOSE MEETING, perform the approved setup as Post-Meeting Actions:
 
-1. Create the identity folder and its files, each with its Operating Guide:
+1. Create the identity folder and its resources in System storage, each with its Operating Guide (storage operation 4):
    - 00 Identity Context from the [Identity Context template](../../templates/identity-context.md).
    - 01 Index from the [Index template](../../templates/index.md).
    - 02 Inbox from the [Inbox template](../../templates/inbox.md).
    - For a Meeting Agent: 03 Meeting Records from the [Meeting Records template](../../templates/meeting-records.md).
    - For a Meeting Agent: 04 Minutes from the [Minutes template](../../templates/minutes.md).
    - For an Execution Agent: 03 Job Records from the [Job Records template](../../templates/job-records.md).
+
+   Each template's Names item gives the name and form in each System storage.
+   A Meeting Agent's 05 Deliverables is created with its first Deliverable.
 2. Record applicable Knowledge Bases in the Identity Context Knowledge Bases Chapter.
 3. Record the Agent Key, the Role and the identity folder location as Identity Context metadata.
 4. Register the Identity in System Context with Agent Key, Role, Responsibility and Scope, the identity folder Location and Status Active.
    Responsibility and Scope stay only in System Context.
-5. Preserve and verify setup evidence.
+5. Preserve and verify setup evidence (storage operation 10).
+
+Identity setup creates resources only in System storage.
 
 To retire or reactivate an Identity, the user decides its new Status in a Meeting with the General Meeting Agent.
 Update the Status field in System Context as a Post-Meeting Action. Keep the identity folder and its records unchanged.
@@ -362,14 +370,14 @@ Any Meeting Agent may set up a Service Agent Identity for its own Scope. It is t
    - blocked: work existed, but an intake requirement was not met.
    - executed: intake passed and a Job ran. Each item's status is in the Job Record.
 3. After CLOSE MEETING, perform the approved setup as Post-Meeting Actions:
-   1. Create the identity folder with three files, each with its Operating Guide:
+   1. Create the identity folder in System storage with three resources, each with its Operating Guide (storage operation 4):
       - 00 Identity Context from the [Service Identity Context template](../../templates/service-identity-context.md).
       - 01 Index from the [Service Index template](../../templates/service-index.md).
       - 02 Job Records from the [Job Records template](../../templates/job-records.md).
       A Service Agent has no inbox.
    2. Write the Service Guideline in the 00 Identity Context.
-   3. State the run log Tab arrangement in the 01 Index Operating Guide.
-      Examples are one Tab for each day or one Tab for all runs.
+   3. State the run log page arrangement in the 01 Index Operating Guide.
+      Examples are one page for each day or one page for all runs.
    4. Register the Identity in System Context yourself. The Role is Service Agent.
       Begin its Responsibility and Scope with the Meeting Identity it serves.
       This authority covers only a Service Agent for your own Scope.
@@ -392,8 +400,10 @@ Any Meeting Agent may set up a Service Agent Identity for its own Scope. It is t
    Read the blocked rows first. They show what needs attention.
 2. A fallback arrives as Information in your inbox. Read the Job Record and propose an Agenda item.
 3. You own cleaning of the run log and the Job Records. The Service Agent removes nothing.
-4. Decide how long to keep the run log Tabs. Keep all Job Records for now.
+4. Decide how long to keep the run log pages. Keep all Job Records for now.
    One option is to conclude a period into a report first, and then clean the records of that period.
+5. Clean a run log page or a Job Record with storage operation 5.
+   Always keep the newest Service Job Record. Rationale: the next S key follows it.
 
 ## 14. Governance refinement
 
@@ -441,7 +451,7 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
 5. Record the user's input at each pause point as a Decision.
 6. Sub-agents do not modify the Meeting Record.
 7. Record Learning Candidates in the Meeting Record.
-8. With an Agent workspace, the Sub-agents' working files stay in this Meeting's workspace folder.
+8. The Sub-agents' working files stay in this Meeting's working folder.
 
 ### 16.3 Making the Deliverable
 
@@ -456,6 +466,7 @@ The Experience search at NEW MEETING serves this work.
 5. Run the save checks on each saved Deliverable under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2.
 6. Record each accepted Deliverable as an Action with its exact location and outcome.
 7. The user reviews the Deliverable at pause points and in review Agenda items.
+   Show each draft to the user with storage operation 13.
 
 ## 17. Review of a Deliverable made in a Meeting
 
@@ -470,6 +481,7 @@ AI review and human review may be separate Agenda items.
 4. Until Section 10 consolidates them, the review Decisions of this Meeting stand in for the consolidated Guideline.
 5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
 6. Save each edited Deliverable that is accepted. Run the save checks on it.
+   Show each edited draft to the user with storage operation 13.
 7. Record each edit round in the Meeting Record.
    A round holds the time, the Decision reference, the instruction and the Sub-agent report content.
 8. The review ends when the user says the Deliverable is OK.

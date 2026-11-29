@@ -1,7 +1,7 @@
 ---
 name: knowledge-base
-description: Discovers, creates, consolidates and maintains AI with ME scoped Knowledge Bases and Deliverable Guidelines, and runs Experience search, Learning Candidates and Experience capture. Covers semantic routing of Closed Minutes, the routing test for Experiences, the Knowledge Base folder index and the Identity Context Knowledge Bases Chapter. Use when a Lifecycle needs subject knowledge, post-closure consolidation, a Deliverable Guideline or Experience learning.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+description: Discovers, creates, consolidates and maintains AI with ME scoped Knowledge Bases and Deliverable Guidelines, and runs Experience search, Learning Candidates and Experience capture. Covers semantic routing of Closed Minutes and the routing test for Experiences. Also covers the Knowledge Base folder 00 Operating Guide with its Index, and the Identity Context Knowledge Bases Chapter. Use when a Lifecycle needs subject knowledge, post-closure consolidation, a Deliverable Guideline or Experience learning.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Knowledge Base
@@ -18,33 +18,46 @@ There are two kinds:
    Each Experience must improve the System across projects, not serve one project only.
 
 Several Identities may use or maintain the same Knowledge Base. No Knowledge Base belongs to an Identity.
+Use the storage module loaded at entry for every storage operation.
 
 ## 2. Location
 
 1. Every Knowledge Base resides in the Knowledge Base folder under the System Root.
-2. The folder holds a [00 Index](../../templates/knowledge-base-index.md) with one line per Knowledge Base.
-   Its three columns are Name, Location and Description.
+2. The folder holds one [00 Operating Guide](../../templates/knowledge-base-operating-guide.md) for the whole folder. It has two Chapters:
+   1. Operating Guide: the format, the writing and the Local QA criteria of every Knowledge Base.
+   2. Index: one line per Knowledge Base, with the three columns Name, Location and Description.
 3. It holds the [general Knowledge Base](../../templates/general-knowledge-base.md) to which every Identity contributes Experience.
 4. It holds every scoped Knowledge Base.
+5. When the folder holds a 00 Index and no 00 Operating Guide, rename the 00 Index to 00 Operating Guide.
+   Make the rename with storage operation 4.
+   Replace its Operating Guide Chapter with the Operating Guide Chapter of the template.
+   Rename its Knowledge Bases Chapter to Index.
+   Tell the user about the rename in one line.
 
 ## 3. Format
 
-A Knowledge Base has a free format. Its headings must be numbered. Use Heading styles, not bold text.
+A Knowledge Base has a free format. Its headings must be numbered. Use heading levels, not bold text.
+A Knowledge Base holds only its Contents Chapter and its content.
 Create a new Knowledge Base from the [general Knowledge Base](../../templates/general-knowledge-base.md) layout.
 
-The Operating Guide always keeps the six template items: Purpose, Names, Metadata, Sections, Formatting and Local QA criteria.
-Put Scope and authority statements inside Purpose. Never replace the Operating Guide with another structure.
+The folder 00 Operating Guide governs every Knowledge Base. Read it before you write a Knowledge Base.
+It always keeps the six template items: Purpose, Names, Metadata, Sections, Formatting and Local QA criteria.
+The Index Description states the Scope of each Knowledge Base.
 
 ## 4. Discovery
 
 Read each level only when needed:
 
 1. The Knowledge Bases Chapter of Identity Context.
-2. The Knowledge Base folder index.
+2. The Index Chapter of the Knowledge Base folder 00 Operating Guide.
 3. The contents list of each Knowledge Base.
 
-Read Knowledge Bases on demand. A relevant topic, a circumstance or a user request decides when.
+Read Knowledge Bases on demand (storage operation 3). A relevant topic, a circumstance or a user request decides when.
 Reuse content already loaded in the Conversation. Read it again only when it is not enough or the user asks.
+
+Several Identities write Knowledge Bases, so a Knowledge Base in use can change while you work.
+Judge by yourself when to check that the version you use is still current.
+Check it with storage operation 3.2.
 
 Execution uses relevant scoped Knowledge Bases for current subject knowledge.
 Execution uses the Deliverable Guideline for current Deliverable guidance.
@@ -107,26 +120,30 @@ Experience is handled separately under Section 11.
 
 ## 8. Consolidation method
 
-1. Read the complete current Knowledge Base.
+1. Read the complete current Knowledge Base (storage operation 3).
+   Several Identities write Knowledge Bases. Read the current version right before you write it.
 2. For Closed-Minutes-based work, also read the new verified Closed Minutes.
 3. Consolidate throughout the complete resource. Do not append. Keep every heading numbered.
+   Remove an Operating Guide Chapter that the Knowledge Base still holds. The folder 00 Operating Guide governs it.
 4. Retain all valid knowledge.
 5. Integrate newly confirmed subject matter.
 6. Replace only genuinely superseded content. Replace its Rationale and Design Intent with those of the new truth.
 7. Write in Standard Mode under the [global-writing-rules](../global-writing-rules/SKILL.md) Skill.
+   Save the result with storage operation 4.
 8. Include useful paragraph-level source references where helpful.
    Place each reference inside its paragraph. Never continue a block with new content after its source line.
 9. Scan for duplicates. Each fact appears in one place. Other places use a short cross-reference.
 10. Run writing checking on the complete consolidated text under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.1.
-11. After the last change, read the complete saved Knowledge Base and verify it.
-    Check the Operating Guide against the template, the heading styles and the contents list.
-12. Verify its line in the 00 Index.
+11. After the last change, read the complete saved Knowledge Base and verify it (storage operation 10).
+    Check it against the folder 00 Operating Guide, its heading levels and its contents list.
+12. Verify its line in the Index Chapter of the folder 00 Operating Guide.
 
 Ordinary updates do not require the full Historical Minutes collection.
 
 ## 9. Index and Identity Context lines
 
-1. When an Identity creates a Knowledge Base, it adds the index line with Name, Location and Description.
+1. When an Identity creates a Knowledge Base, it adds the Knowledge Base's Index line.
+   The Index is Chapter 2 of the folder 00 Operating Guide. The line holds Name, Location and Description.
 2. The Description tells an Agent or a person what the Knowledge Base covers.
    When the Knowledge Base's Topic changes, any Identity may update the Description.
    The Description changes only then.
@@ -209,7 +226,7 @@ Every Deliverable has a Guideline, whatever its Workflow, including work done wi
    The one exception is writing checking under Section 8 item 10 of this Skill. The Guideline follows the Global Writing Rules without writing checking.
 2. It holds current truth only. Exclude historical and superseded content.
 3. Keep Rationale and Design Intent with each guidance point.
-4. Use the Knowledge Base format in Section 3.
+4. Use the Knowledge Base format in Section 3. The Guideline holds its Contents and its guidance.
 5. Its content depends on the Deliverable. No Workflow fixes a Guideline content template.
 6. When a Meeting Agent executes the Deliverable, the Guideline may hold the Execution arrangement.
    The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 14 lists its content.
@@ -228,17 +245,23 @@ The arrangement is guidance, not a hard rule.
 The Meeting Agent proposes the arrangement for each Deliverable. The user confirms it.
 
 1. **Default.** One Deliverable has one Guideline.
-   In a Google Docs Deliverable, Tab 1 is the Guideline and the following Tabs hold the drafts.
-   In another storage place, such as local, the Guideline is a file beside the Deliverable.
-2. **Many Guidelines.** A Deliverable may need many Guidelines, such as a Book drafted Chapter by Chapter.
-   One Guideline document may then hold them all. The Deliverable is a separate file.
-3. The Guideline resides in the Deliverable's agreed storage place.
-4. The 01 Index registers the Deliverable only. The Guideline needs no separate index entry.
+   The Guideline is the first page of the Deliverable. Each following page holds one numbered draft.
+   - In a Google Docs Deliverable, Tab 1 is the Guideline and the following Tabs hold the drafts.
+   - In a folder, such as a GitHub repository, `00-Guideline.md` comes first. Each draft follows as `01-…`, `02-…`.
+     The number prefix is fixed. The rest of a draft name is free, such as `01-Draft.md` or `02-Draft_GPT.md`.
+   - In another storage place, such as local, the Guideline is a file beside the Deliverable.
+2. **System storage.** A Deliverable in System storage lives in the governing Meeting Agent's 05 Deliverables folder.
+   The governing Meeting Agent writes the Guideline. The executing Identity writes the drafts.
+   Storage operation 11 states the form of the Deliverable in each System storage.
+3. **Many Guidelines.** A Deliverable may need many Guidelines, such as a Book drafted Chapter by Chapter.
+   One Guideline document may then hold them all. The Deliverable is a separate resource.
+4. The Guideline resides in the Deliverable's agreed storage place.
+5. The 01 Index registers the Deliverable only. The Guideline needs no separate index entry.
 
 ### 12.5 Use in execution
 
 1. The Handoff to the Execution Agent names the Guideline link and the latest Closed Minutes.
-   In Google, the link is the Guideline Tab link.
+   The link is the Locator of the Guideline page (storage operation 11).
 2. The Execution Agent produces the Deliverable from the Guideline and the relevant Knowledge Bases.
 3. In a Meeting Job, the Meeting Agent reads the Guideline link from Authoritative Sources in the Meeting Record.
    The Sub-agents produce the Deliverable from the Guideline and the relevant Knowledge Bases.

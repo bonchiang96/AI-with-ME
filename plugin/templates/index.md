@@ -7,8 +7,9 @@
    A Meeting Agent index also lists registered Deliverables.
    Rows reference authoritative content and do not duplicate document bodies.
 
-2. **Names.** The file name is 01 Index.
-   It resides in the Identity's identity folder.
+2. **Names.** It resides in the Identity's identity folder.
+   - Google Drive: the file name is 01 Index.
+   - GitHub: the file name is `01-Index.md`.
 
 3. **Metadata.** The file needs no metadata beyond its title.
 
@@ -21,7 +22,10 @@
    Delete the Chapters that the Role does not use.
    Each Identity may amend its columns through Minutes.
 
-5. **Formatting.** Use a Google Docs file with native tables.
+5. **Formatting.**
+   - Google Drive: use a Google Docs file with native tables.
+   - GitHub: use Markdown under the Documents rule of System Rules, with pipe tables.
+
    Each key uses a letter and a number, such as M-0003:
 
    - D for Deliverable.
@@ -34,15 +38,16 @@
    A From cell names the sender Identity and its record key, linked to that record.
    In the Jobs Chapter, the From cell names the sending Meeting the same way.
    The From cell of a Meeting's own Deliverable names this Identity and the M key, linked to the Final Minutes.
-   The index lists what exists. Google version history shows when a row changed.
+   The index lists what exists. Version history shows when a row changed.
+   A Deliverable in System storage has the Locator of its container in 05 Deliverables as its Location.
 
 6. **Local QA criteria.** Check these points after each new row:
 
    1. The key is verified and follows its sequence.
-   2. Each record location is an exact, accessible Google Locator.
+   2. Each record location is an exact, accessible Locator.
    3. Each Deliverable Location identifies its agreed storage place.
    4. A Deliverable row records a package or set, not every file.
-   5. A row is added only after its record is in Google and its Deliverable is in the agreed place.
+   5. A row is added only after its record is in System storage and its Deliverable is in the agreed place.
 
 ## 2. Deliverables
 

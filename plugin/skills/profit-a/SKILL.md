@@ -1,7 +1,7 @@
 ---
 name: profit-a
 description: The AI with ME PROFIT + A Framework for defining AI tasks and Prompts. PROFIT defines the task through Persona, Result, Objective, Feed, Insight and Template. A defines the readiness Acknowledgement for the selected Feed Mode. Use for every Sub-agent Prompt, every Plugin Development Prompt and any AI task or Prompt the user wants defined.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # PROFIT + A Framework
@@ -59,13 +59,27 @@ It defines what the user needs to prepare or provide to use the Prompt.
 
 1. A Sub-agent that writes a Deliverable needs the Global Writing Rules.
    A Sub-agent that checks or reviews written content needs them as well.
-   A Sub-agent that only copies text to Google does not.
+   A Sub-agent that only copies text to System storage does not.
 2. The Insight tells such a Sub-agent to load the [global-writing-rules](../global-writing-rules/SKILL.md) Skill.
    It tells the Sub-agent to write or check under the Global Writing Rules.
    The Insight also names the Writing Mode.
 3. When the Sub-agent cannot read Plugin Skills, the Parent copies the full Global Writing Rules into the Feed.
 
-## 8. Content language for Sub-agents
+## 8. Storage steps for Sub-agents
+
+A Sub-agent that performs a storage step gets the storage module and the storage operation in its Feed.
+
+## 9. Sub-agent context size
+
+This Section is a Rule. Watch the context size of each Sub-agent you use.
+
+- When a Sub-agent's context grows too large, compact it or start a fresh Sub-agent.
+  - Start a fresh Sub-agent when the next step needs none of the earlier work. Carry the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
+  - Reuse the earlier Sub-agent only when its earlier thinking matters for the next step.
+
+Rationale: context size matters to the quality of the work.
+
+## 10. Content language for Sub-agents
 
 1. The instructions in a Sub-agent Prompt may use English.
 2. Content in the Feed and the Insight keeps its original language. Do not translate it.

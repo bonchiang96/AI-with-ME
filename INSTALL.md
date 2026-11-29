@@ -11,7 +11,7 @@ The folder contains:
 
 1. [plugin.json](plugin/plugin.json): the Agent Plugins manifest.
 2. [.claude-plugin/plugin.json](plugin/.claude-plugin/plugin.json): the Claude plugin manifest.
-3. [skills](plugin/skills/): the thirteen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
+3. [skills](plugin/skills/): the fifteen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
 4. [templates](plugin/templates/): the standard file templates with their Operating Guides.
 5. [LICENSE](plugin/LICENSE): the MIT License.
 
@@ -32,11 +32,11 @@ Give your AI the Repository URL and the commit you choose. The AI completes thes
 2. Locate the plugin folder and this guide.
 3. Assess dependencies in its actual environment.
 4. Install the whole plugin folder through the host's own Private Plugin mechanism, within granted permissions.
-5. Verify that the host lists all thirteen Skills.
+5. Verify that the host lists all fifteen Skills.
 
 When the AI cannot install the Plugin itself, it explains the limitation and guides the permitted next step.
 
-The thirteen Skills are:
+The fifteen Skills are:
 
 1. ai-with-me, the System entry.
 2. meeting-agent.
@@ -51,6 +51,8 @@ The thirteen Skills are:
 11. global-writing-rules.
 12. global-communication-rules.
 13. execution-in-meeting, the Execution in Meeting guideline.
+14. storage-google, the storage module for a Google Drive System.
+15. storage-github, the storage module for a GitHub System.
 
 ## 3. Install on each host
 
@@ -71,23 +73,30 @@ The Codex CLI installs the Plugin in that environment, not in a ChatGPT account.
 
 ## 4. Dependencies
 
-The Plugin needs Google Drive and Google Docs access at run time.
-The Plugin does not ship these connectors. Your host's integrations select the connector.
-Each Skill that uses Google declares this need in its compatibility line.
+The Plugin needs Google Drive access at run time for discovery.
+The System storage is Google Drive or GitHub, as System Rules name it.
 
-Missing Google access never blocks installation.
+- A Google Drive System needs Google Drive and Google Docs access.
+- A GitHub System needs git and the gh CLI, or a GitHub connector, and push access to the System repository.
+  It also needs Google Docs access for review copies.
+
+The Plugin does not ship these connectors. Your host's integrations select the connector.
+Each Skill declares its need in its compatibility line.
+
+Missing Google or GitHub access never blocks installation.
 At each Conversation start, the ai-with-me Skill checks actual access.
 It explains any missing connector, capability or permission and discusses the next authorized step.
 
 ## 5. After installation
 
 Start a Conversation and enter the System through the ai-with-me Skill. In Claude, type `/ai-with-me`.
-It locates the Google Drive folder named “AI with me”.
+It locates the Google Drive folder named “AI with me” and reads System Rules there.
+It then loads the storage module that System Rules name.
 When that folder is confirmed absent, it starts Bootstrap.
 
 ## 6. Updates
 
 An update reinstalls the whole plugin folder from a chosen commit of this Repository.
-Verify again that the host lists all thirteen Skills.
-Installation and updates never change your Google records or governance resources.
+Verify again that the host lists all fifteen Skills.
+Installation and updates never change your records or governance resources.
 The installed Plugin runs normal work without routine GitHub reads.

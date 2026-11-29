@@ -78,7 +78,7 @@ Return to the [Requirements Overview](README.md).
 
    It must discuss the next authorized step. It must perform or guide permitted setup within its capabilities.
 
-9. **Installed operation.** The installed Plugin must contain shared instructions and resources required for normal Agent operation without routine GitHub reads. GitHub supplies intentional updates and source distribution. Current governance and records must be obtained from their Google authority.
+9. **Installed operation.** The installed Plugin must contain shared instructions and resources required for normal Agent operation without routine GitHub reads. GitHub supplies intentional updates and source distribution. Current governance and records must be obtained from their System storage authority.
 
 10. **Installation design boundary.** AI-native installation guidance is required. Public Plugin publication and automatic GitHub synchronization are outside the adopted distribution design.
 
@@ -92,7 +92,8 @@ Return to the [Requirements Overview](README.md).
 
 ## 2. Governance resources and dependencies
 
-1. **Google authority.** Google Drive / Docs is the authority for governance, records, indexes and inbox messages.
+1. **System storage authority.** System storage is the authority for governance, records, indexes and inbox messages.
+   A System has one System storage, Google Drive or GitHub, under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
    Hybrid local working and Deliverable storage follow [Environments and Acceptance Section 2](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
    This authority applies across:
@@ -101,8 +102,9 @@ Return to the [Requirements Overview](README.md).
    - Local environments.
    - Future independent AI execution.
 
-2. **System Root.** The central Google Drive System Root must be named “AI with me”.
-   It must provide access to:
+2. **System Root.** Discovery starts in the central Google Drive folder named “AI with me”.
+   The System Root is that folder in a Google Drive System and the repository root in a GitHub System.
+   The System Root must provide access to:
 
    - Central System Context.
    - Applicable System Rules.
@@ -112,9 +114,11 @@ Return to the [Requirements Overview](README.md).
 
    Environment System Rules govern their actual storage structure.
    Local environments must use this central Root rather than create another System Root.
+   In a GitHub System, the folder “AI with me” holds only System Rules and the Agent Key folders for review copies.
+   This follows [System Storage Section 1.6](09-system-storage.md#1-storage-choice-and-discovery).
    Bootstrap follows [System, Identity and Entry Section 1.2](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 
-3. **System Context.** Google System Context must provide central authority for Identity registration.
+3. **System Context.** System Context must provide central authority for Identity registration.
    Its Registry must list one Locator per Identity: its identity folder under [Section 5.1](#5-identity-folder-index-and-inbox).
    System Context must also reference the Knowledge Base folder and its index under [Section 4.9](#4-scoped-knowledge-base).
    Maintain one authoritative registration per Identity, including its assigned Responsibility and Scope.
@@ -124,18 +128,32 @@ Return to the [Requirements Overview](README.md).
    Routine progress belongs in its owning records or current Identity references.
 
 4. **System Rules.** System Rules must express user-defined shared operating conventions.
-   Google System Rules must govern Google-side:
+   The file is named System Rules. System Rules must govern:
 
    - Document creation.
    - Locations and storage structure.
    - Resource maintenance.
 
-   Google System Rules start with these starter rules:
+   The System Rules Doc in the folder “AI with me” is a navigation under [System Storage Section 1.4](09-system-storage.md#1-storage-choice-and-discovery).
+   In a GitHub System, every active rule lives in the repository file `System_Rules.md`.
 
-   1. Create documents as Google Docs with native tables.
-   2. Name each Tab with the pattern date — Topic — key, such as 2026-10-27 — Plugin Build — J-0256.
-   3. Write each date and time as YYYY-MM-DD HH:MM in 24-hour time with the time-zone abbreviation.
+   Chapter 2 is named Storage Rules. It starts with the starter rules for the System storage, numbered in sequence.
+   A Google Drive System starts with these rules:
+
+   1. System storage: Google Drive.
+   2. Documents: Google Docs with heading styles and native tables.
+   3. Page names: date — Topic — key, such as 2026-10-27 — Plugin Build — J-0256.
+   4. Date and time: YYYY-MM-DD HH:MM in 24-hour time with the time-zone abbreviation.
       An example is 2026-10-27 19:45 MYT.
+
+   A GitHub System starts with these rules:
+
+   1. System storage: GitHub.
+   2. Repository: the repository URL.
+   3. Branch: every Agent commits to `main`.
+   4. Documents: Markdown with pipe tables.
+   5. Page names: the names follow [System Storage Section 4.3](09-system-storage.md#4-github-storage), such as `2026-10-27-Plugin_Build-J-0256.md`.
+   6. Date and time: the same rule as in a Google Drive System.
 
    Local System Rules contents follow [Environments and Acceptance Section 2.2](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
@@ -188,16 +206,16 @@ Return to the [Requirements Overview](README.md).
 9. **Source loading.** Agents should reuse static instructions available in the effective Conversation Context unless their applicability changes.
    They must read dynamic context and working data when current information is needed.
    Load applicable Plugin Skills selectively at the relevant Lifecycle stage.
-   Local Agents need not reread Google for each ordinary file operation.
+   Local Agents need not reread System storage for each ordinary file operation.
 
 10. **Meaningful resources.** Every maintained resource should serve an identified purpose. Resource creation must follow authorized Responsibility, Scope and actual operating needs.
 
-11. **Indexes.** Each Identity keeps its index as a Google Docs file under [Section 5.2](#5-identity-folder-index-and-inbox).
+11. **Indexes.** Each Identity keeps its index in System storage under [Section 5.2](#5-identity-folder-index-and-inbox).
 
-12. **Handoff.** Agents exchange Work Requests and Completion Notices through inbox files.
+12. **Handoff.** Agents exchange Work Requests and Completion Notices through inboxes.
     Deliverable work handed to a later Meeting has its Handoff in a Future Topic under [Meeting Lifecycle Section 3.5](03-meeting-lifecycle.md#3-closing-and-handoff).
     Inbox use follows [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging).
-    Identity discovery and essential governance must remain possible through Google resources.
+    Identity discovery and essential governance must remain possible through System storage resources.
 
 13. **Integration expression.** Integration requirements must identify:
 
@@ -217,14 +235,16 @@ Return to the [Requirements Overview](README.md).
     - Status: Active, Inactive or Archived.
 
     Add fields only when they serve a genuine directory purpose. Keep each directory compact. Identity Context current references follow [Section 3](#3-identity-context).
-    Index files, the Knowledge Base folder index and Identity Context lists follow their own templates.
+    Index files, the Knowledge Base folder Index and Identity Context lists follow their own templates.
 
-15. **Google Locator.** A Google Locator is the Google Docs link of a file.
-    For a Tab, the Google Locator is the Tab link.
+15. **Locator.** A Locator is the exact link of a resource or a page in System storage.
+    Each storage module defines the Locator form under storage operation 11.
+    In Google Drive, it is the Google Docs link, or the Tab link for a Tab.
+    In GitHub, it is the path from the repository root with a leading `/`.
 
 ## 3. Identity Context
 
-1. **Starting context.** Every Identity must maintain one consolidated central Google Identity Context as its starting context for work.
+1. **Starting context.** Every Identity must maintain one consolidated central Identity Context in System storage as its starting context for work.
    It contains current working information, future work and operating references.
    It is not described as memory.
    Complete historical evidence belongs in its original Records and Minutes.
@@ -420,26 +440,39 @@ Return to the [Requirements Overview](README.md).
 9. **Knowledge Base folder.** Every Knowledge Base resides in the Knowledge Base folder under the System Root.
    The folder holds:
 
-   - A 00 Index with one line per Knowledge Base.
-     Its three columns are Name, Location and Description.
-     The index tells an Agent or a person which Knowledge Bases exist and what each covers.
+   - One 00 Operating Guide for the whole folder, with two Chapters:
+     1. Operating Guide: the format, the writing and the Local QA criteria of every Knowledge Base.
+     2. Index: one line per Knowledge Base. Its three columns are Name, Location and Description.
+        The Index tells an Agent or a person which Knowledge Bases exist and what each covers.
+
+     Rationale: the Operating Guide and the Index rarely change. One file lets an Agent read them once.
    - A general Knowledge Base to which every Identity contributes.
      It holds cross-Identity Experiences that improve the System.
      Each Experience must help the user and other Identities, not one project only.
    - Every scoped Knowledge Base.
 
+   When the folder holds a 00 Index and no 00 Operating Guide, the Agent renames it to 00 Operating Guide.
+   It replaces the Operating Guide Chapter with the template's Chapter.
+   It renames the Knowledge Bases Chapter to Index.
+   It tells the user about the rename in one line.
+
 10. **Knowledge Base discovery.** Discovery uses three levels. Read each level only when needed:
 
     1. The Knowledge Bases Chapter of Identity Context under [Section 3.9](#3-identity-context).
-    2. The Knowledge Base folder index.
+    2. The Index Chapter of the Knowledge Base folder 00 Operating Guide.
     3. The contents list of each Knowledge Base.
 
     Agents read Knowledge Bases on demand. A relevant topic, a circumstance or a user request decides when.
     Agents reuse content already loaded in the Conversation. They read it again only when it is not enough or the user asks.
+    The Agent judges by itself when to check that a Knowledge Base in use is still current.
+    Before an Agent writes a Knowledge Base, it reads the current version. Several Identities write Knowledge Bases.
 
 11. **Knowledge Base format.** A Knowledge Base has a free format.
-    Its headings must be numbered and use Heading styles.
-    Its Operating Guide keeps the six template items. Scope and authority statements sit inside Purpose.
+    Its headings must be numbered and use heading levels.
+    A Knowledge Base holds only its Contents Chapter and its content.
+    The next consolidation of a Knowledge Base removes an Operating Guide Chapter that it still holds.
+    The folder 00 Operating Guide keeps the six template items for every Knowledge Base.
+    The Index Description states the Scope of each Knowledge Base.
 
     A Knowledge Base never holds these items:
 
@@ -465,7 +498,7 @@ Return to the [Requirements Overview](README.md).
        The one exception is writing checking. The Guideline follows the Global Writing Rules without writing checking.
     2. It holds current truth only. Exclude historical and superseded content.
     3. Keep Rationale and Design Intent with each guidance point.
-    4. It uses the Knowledge Base format under [Section 4.11](#4-scoped-knowledge-base).
+    4. It uses the Knowledge Base format under [Section 4.11](#4-scoped-knowledge-base). It holds its Contents and its guidance.
     5. Its content depends on the Deliverable. No Workflow fixes a Guideline content template.
     6. When a Meeting Agent executes the Deliverable, the Guideline may hold the Execution arrangement under [Meeting Lifecycle Section 2.6](03-meeting-lifecycle.md#2-discussion-and-outcomes).
 
@@ -481,31 +514,37 @@ Return to the [Requirements Overview](README.md).
     The Meeting Agent proposes the arrangement for each Deliverable. The user confirms it.
 
     1. By default, one Deliverable has one Guideline.
+       The Guideline is the first page of the Deliverable. Each following page holds one numbered draft.
        In a Google Docs Deliverable, Tab 1 is the Guideline and the following Tabs hold the drafts.
+       In a folder, such as a GitHub repository, `00-Guideline.md` comes first and the numbered drafts follow.
        In another storage place, such as local, the Guideline is a file beside the Deliverable.
-    2. A Deliverable may need many Guidelines, such as a Book drafted Chapter by Chapter.
-       One Guideline document may then hold them all. The Deliverable is a separate file.
-    3. The Guideline resides in the Deliverable's agreed storage place.
-    4. The index registers the Deliverable only. The Guideline needs no separate index entry.
+    2. A Deliverable in System storage lives in the 05 Deliverables of the governing Meeting Agent's identity folder.
+       The governing Meeting Agent writes the Guideline. The executing Identity writes the drafts.
+       The form follows [System Storage Section 3.8](09-system-storage.md#3-google-drive-storage) and [Section 4.4](09-system-storage.md#4-github-storage).
+    3. A Deliverable may need many Guidelines, such as a Book drafted Chapter by Chapter.
+       One Guideline document may then hold them all. The Deliverable is a separate resource.
+    4. The Guideline resides in the Deliverable's agreed storage place.
+    5. The index registers the Deliverable only. The Guideline needs no separate index entry.
 
     The Handoff to the Execution Agent names the Guideline link and the latest Closed Minutes.
-    In Google, the link is the Guideline Tab link.
+    The link is the Locator of the Guideline page.
     The Execution Agent produces the Deliverable from the Guideline and the relevant Knowledge Bases.
     In a Meeting Job, the Meeting Agent reads the Guideline link from the Meeting Record under [Meeting Lifecycle Section 6](03-meeting-lifecycle.md#6-meeting-job).
 
 ## 5. Identity folder, index and inbox
 
-1. **Identity folder.** Each Identity has one identity folder. The folder holds these numbered files:
+1. **Identity folder.** Each Identity has one identity folder. The folder holds these numbered resources:
 
    1. 00 Identity Context under [Section 3](#3-identity-context).
    2. 01 Index under [Section 5.2](#5-identity-folder-index-and-inbox).
    3. 02 Inbox under [Section 5.5](#5-identity-folder-index-and-inbox).
 
    A Meeting Agent folder also holds 03 Meeting Records and 04 Minutes.
+   It holds 05 Deliverables for its Deliverables in System storage. 05 Deliverables is created with its first Deliverable.
    An Execution Agent folder also holds 03 Job Records.
    A Service Agent folder is the exception. It holds 00 Identity Context, 01 Index and 02 Job Records under [Service Lifecycle Section 1.2](08-service-lifecycle.md#1-role-and-setup).
-   Index and inbox files are Google Docs with native tables.
-   Identity setup creates every file with its Operating Guide under [System, Identity and Entry Section 1.11](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
+   Each resource's form and names follow its template under [Section 6](#6-templates-and-operating-guides).
+   Identity setup creates every resource with its Operating Guide under [System, Identity and Entry Section 1.11](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 
 2. **Index file.** Each Identity has its own index file, separate from Identity Context.
    The index lists only closed records: Final Minutes and closed Job Records.
@@ -533,7 +572,7 @@ Return to the [Requirements Overview](README.md).
    The From cell of a Meeting's own Deliverable names this Identity and the M key, linked to the Final Minutes.
 
    The index lists what exists. It is not a live tracker.
-   Google version history shows when a row changed.
+   Version history shows when a row changed.
    Each Identity may amend its columns through Minutes.
 
 4. **Deliverable rows.** A Deliverable row records a package or set rather than every file.
@@ -548,7 +587,7 @@ Return to the [Requirements Overview](README.md).
    Changes inside an indexed package need no index change.
    The Agent judges when an index or Identity Context update is needed.
 
-5. **Inbox file.** Each inbox row has five columns:
+5. **Inbox.** One message is one row of the inbox table. Each row has five columns:
 
    1. Sent.
    2. From, which names the sender Identity.
@@ -556,17 +595,23 @@ Return to the [Requirements Overview](README.md).
    4. Ref, which is the key in the sender's index. An Information row may leave Ref empty.
    5. Message.
 
+   The receiver deletes the row after its matter has its place.
    Inbox Types are Work Request, Completion Notice and Information.
    A further Type is a customization added through System Rules.
    Inbox use follows [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging).
 
 ## 6. Templates and Operating Guides
 
-1. **Operating Guide placement.** Every file has an Operating Guide. Place it as follows:
+1. **Operating Guide placement.** Every resource has an Operating Guide. Place it as follows:
 
-   - The first Chapter of System Context, System Rules, Identity Context, index and inbox files.
-   - The first Tab of Meeting Record, Final Minutes and Job Record files.
-   - A 00 Operating Guide file in the folder for any other file.
+   - The first Chapter of System Context, System Rules, Identity Context, the index and the inbox.
+   - The first page of Meeting Records, Minutes, Job Records and a Service Agent index.
+     In Google Drive, the first page is the first Tab. In GitHub, it is `00-Operating_Guide.md` in the folder.
+   - The 00 Operating Guide of the Knowledge Base folder, which governs every Knowledge Base in the folder.
+   - A 00 Operating Guide in the folder for any other resource.
+
+   A Deliverable in 05 Deliverables starts with its Guideline, which guides the Deliverable.
+   Each template's Names and Formatting items give a Google Drive form and a GitHub form.
 
    Operating Guide content follows [Quality Section 1.6](06-quality.md#1-deliverable-quality-and-independent-qa).
 

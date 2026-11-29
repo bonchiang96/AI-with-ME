@@ -7,8 +7,10 @@ This Overview is the main file of the Requirements. It links every Requirements 
 1. **Framework identity.** The name “AI with ME - Operating Framework” covers:
 
    - The Plugin.
-   - Google governance resources.
+   - The governance resources in System storage.
    - Their operating relationships.
+
+   System storage is Google Drive or GitHub under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
 
    AI with ME is a documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target.
 
@@ -160,6 +162,15 @@ These Non-functional Requirements bind relevant design and maintenance of:
     Meeting Records and Job Records keep their chronological history.
     Every other file holds only current truth, kept light and accurate.
 
+11. **Single Lifecycle rule.** Every Lifecycle, flow and Workflow exists once and is storage-neutral.
+    It names storage operations and never storage mechanics.
+    Only the storage modules hold storage mechanics, and every module implements the same storage operations.
+    A change to a Lifecycle or a Workflow is made once and applies to every storage.
+    A change that needs a new storage behaviour adds or changes the storage operation in every module in the same Plugin version.
+    No Lifecycle or Workflow has a Google version and a GitHub version.
+    A System that uses only Google Drive keeps its current behaviour.
+    Rationale: two lines of a Lifecycle would drift apart.
+
 ## 3. Requirements modules
 
 The Requirements consist of this Overview and the files below. Each file links back to this Overview.
@@ -172,14 +183,16 @@ The Requirements consist of this Overview and the files below. Each file links b
 6. [Quality](06-quality.md) — Deliverable verification and independent QA.
 7. [Environments and Acceptance](07-environments-and-acceptance.md) — Execution environments, hybrid local working, Deliverable storage, result return, governed changes and baseline acceptance.
 8. [Service Lifecycle](08-service-lifecycle.md) — Service Agent setup, the run from intake to recording, the run log and the Job Record.
-9. [Book Development Workflow](workflows/book-development.md) — The standard Workflow for one Book from foundation to Language Editions.
-10. [Business Document Development Workflow](workflows/business-document-development.md) — The standard Workflow for business documents from brief to Stable version.
-11. [PROFIT + A Framework](workflows/profit-a.md) — The reusable Framework for defining AI tasks and Prompts.
-12. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
-13. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
-14. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
+9. [System Storage](09-system-storage.md) — The storage choice, discovery, the storage operations and modules, Google Drive storage and GitHub storage.
+10. [Book Development Workflow](workflows/book-development.md) — The standard Workflow for one Book from foundation to Language Editions.
+11. [Business Document Development Workflow](workflows/business-document-development.md) — The standard Workflow for business documents from brief to Stable version.
+12. [PROFIT + A Framework](workflows/profit-a.md) — The reusable Framework for defining AI tasks and Prompts.
+13. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
+14. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
+15. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
 
-The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without Google Drive reads.
+The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.
+The Plugin packages the two storage modules as the storage-google and storage-github Skills.
 
 Language defaults and user overrides follow [Global Communication Rules](global-communication-rules.md).

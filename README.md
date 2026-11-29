@@ -2,13 +2,13 @@
 
 [![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
 
-AI with ME is a documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. It lets you work with a team of AI Agents the way you work with a team of people. You organise AI Agents into Identities, each responsible for one area, like the departments of a company. You discuss and decide in Meetings. Execution Agents turn those decisions into finished work, such as a book, a business document, a website or a plan. Every decision and record stays in your own Google Drive, so the work continues across conversations and AI platforms.
+AI with ME is a documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. It lets you work with a team of AI Agents the way you work with a team of people. You organise AI Agents into Identities, each responsible for one area, like the departments of a company. You discuss and decide in Meetings. Execution Agents turn those decisions into finished work, such as a book, a business document, a website or a plan. Every decision and record stays in your own System storage, Google Drive or a private GitHub repository, so the work continues across conversations and AI platforms.
 
 ## Core ideas
 
 - **Identity.** Each AI Agent works as an Identity: a named assignment with its own Scope. Identities work side by side and hand work to each other.
 - **Meetings and Jobs.** Meeting Agents explore ideas with you and record confirmed decisions in Final Minutes, Knowledge Bases and Deliverable Guidelines. Execution Agents produce the agreed work from them, with quality checks.
-- **Records you own.** System Context, each Identity's context, the records, the indexes and the inboxes live in your Google Drive. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
+- **Records you own.** System Context, each Identity's context, the records, the indexes and the inboxes live in your System storage: Google Drive or a private GitHub repository. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
 - **Knowledge Transfer.** What you know becomes clear written knowledge that people and AI can read, keep and use. Knowledge Bases hold it by subject.
 - **Experience.** The System learns from your corrections and from what works. Every Identity can use those lessons.
 - **Writing Rules.** Every Agent writes under shared Global Writing Rules. Final Minutes, Knowledge Bases and text Deliverables are checked against them before they are saved.
@@ -89,9 +89,10 @@ A Service Agent sends no notice for a normal run. When you ask, its Meeting Agen
 
 | Dependency | Need | Purpose |
 | --- | --- | --- |
-| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its thirteen Skills. |
-| Google Drive and Google Docs connectors | Required | Hold the System, each Identity's context and every record. The Plugin does not ship them. |
-| An Agent workspace | Optional | A writable folder, in the cloud or on your device, where Agents keep working records before they sync to Google. |
+| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its fifteen Skills. |
+| Google Drive and Google Docs connectors | Required | Find the System in the folder **AI with me**. In a Google Drive System, they hold the System and every record. In a GitHub System, they hold review copies. The Plugin does not ship them. |
+| git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
+| An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
 | GitHub, GitLab or another store | Optional | Holds a Deliverable when Google Drive does not fit it. |
 
 ## Installation
@@ -111,7 +112,7 @@ The plugin is ready to use. It also syncs to Claude Code under the same account.
 
 1. Give ChatGPT the repository URL: `https://github.com/bonchiang96/AI-with-ME`.
 2. Ask it to create a private plugin with **Plugin Creator** from every file in the `plugin/` folder, keeping the folder structure.
-3. Check that the private plugin lists all thirteen Skills.
+3. Check that the private plugin lists all fifteen Skills.
 
 Do not use the Codex CLI for this. It installs into that environment, not your account.
 
@@ -119,16 +120,18 @@ Do not use the Codex CLI for this. It installs into that environment, not your a
 
 Follow [INSTALL.md](INSTALL.md).
 
-Missing Google access never blocks installation.
+Missing Google or GitHub access never blocks installation.
 
 ## Configuration
 
-Your settings live in **Google System Rules**, inside the Google Drive folder named **AI with me**. The first run creates the file with starter rules for documents, Tab names and the date format. Add your own rules there. They take priority over the Plugin.
+Your settings live in **System Rules**. Every conversation starts at the System Rules Doc inside the Google Drive folder named **AI with me**. It names the System storage: Google Drive or GitHub. In a Google Drive System, that Doc holds every rule. In a GitHub System, it names the repository, and the repository file `System_Rules.md` holds every rule.
+
+The first run creates System Rules with starter rules for storage, documents, page names and the date format. Add your own rules there. They take priority over the Plugin.
 
 ## Quick start
 
-1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill checks Google access and looks for the **AI with me** folder.
-2. If the folder does not exist, a first Meeting builds the System with you. It creates System Context, Google System Rules, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
+1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill looks for the **AI with me** folder, reads System Rules and checks access to your System storage.
+2. If the folder does not exist, a first Meeting builds the System with you. You choose Google Drive or GitHub as the System storage. It creates System Rules, System Context, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
 3. Choose an Identity. Say `NEW MEETING` to a Meeting Agent or `NEW JOB` to an Execution Agent.
 4. Keep one Identity per conversation. To work as another Identity, start a new conversation.
 
@@ -142,8 +145,9 @@ Your settings live in **Google System Rules**, inside the Google Drive folder na
 | Workflows | `workflow-book`, `workflow-business-document`, `workflow-qa`, `profit-a` |
 | Rules | `global-writing-rules`, `global-communication-rules` |
 | Guidelines | `execution-in-meeting` |
+| Storage | `storage-google`, `storage-github` |
 
-The Plugin also ships ten Google Docs templates.
+The Plugin also ships twelve templates. Each gives a Google Docs form and a GitHub Markdown form.
 
 ## Resources
 
@@ -153,7 +157,7 @@ The Plugin also ships ten Google Docs templates.
 | [requirements/](requirements/README.md) | The full Framework specification. |
 | [INSTALL.md](INSTALL.md) | Installation, dependencies and updates. |
 
-To update, reinstall the Plugin from a chosen commit. Updates never change your Google records. GitHub commit history records every change.
+To update, reinstall the Plugin from a chosen commit. Updates never change your records. GitHub commit history records every change.
 
 ## License
 

@@ -1,7 +1,7 @@
 ---
 name: service-agent
 description: The common Service Agent Lifecycle of AI with ME. Runs schedule-triggered or event-triggered work for one Meeting Identity without a person. Covers intake with the idle, blocked and executed outcomes, the Execution Plan from the Service Guideline and the proceed gate. Also covers Sub-agent execution, the fallback Handoff, the run log and the Job Record. Use after the ai-with-me entry Skill when the selected Identity has the Service Agent Role.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Service Agent
@@ -14,7 +14,7 @@ A run moves along one path:
 4. An executed run opens a Job. You prepare and save the Execution Plan for every item.
 5. The proceed gate passes without a person. You execute, mainly through Sub-agents.
 6. Any problem follows the fallback plan. The Job is handed back to the governing Meeting Agent.
-7. You consolidate everything into one complete Job Record. Then you clean the Job's workspace folder.
+7. You consolidate everything into one complete Job Record. Then you clean the Job's working folder.
 
 The sections below give the rules for each step.
 
@@ -33,6 +33,7 @@ The sections below give the rules for each step.
 
 Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when they are not yet loaded in this Conversation.
 System Rules take priority over this Skill.
+Use the storage module loaded at entry for every storage operation.
 
 ## 2. Start of a run
 
@@ -40,8 +41,8 @@ System Rules take priority over this Skill.
    The governing Meeting Agent triggers a test run.
 2. Each run is a new Conversation. Take nothing from an earlier run except what the records hold.
 3. Resolve the Identity from the Agent Key in the trigger.
-4. Read the 00 Identity Context: the Service Guideline, Important Learning and Important Things.
-5. Read the Operating Guide of the 01 Index. It states how the governing Meeting Agent arranges the run log Tabs.
+4. Read the 00 Identity Context: the Service Guideline, Important Learning and Important Things (storage operation 3).
+5. Read the Operating Guide of the 01 Index. It states how the governing Meeting Agent arranges the run log pages.
 6. A change to the Service Guideline applies from the next run.
 
 ## 3. Intake
@@ -58,7 +59,7 @@ System Rules take priority over this Skill.
 5. Blocked concerns the whole run, not single items.
    A run whose items fail during execution is still executed. Each item's status belongs in the Job Record.
 6. For idle or blocked, add the run log row under Section 8.1 and stop. Open no Job.
-7. For executed, take the next Job key, add the run log row and continue.
+7. For executed, open the Job Record with the next Job key (storage operation 7). Add the run log row and continue.
 
 ## 4. Execution Plan
 
@@ -87,6 +88,7 @@ System Rules take priority over this Skill.
    Rationale: the Parent's context stays free of execution detail.
 3. The Service Guideline states how to assign Sub-agents, such as one Sub-agent for each item.
 4. Write each Sub-agent Prompt with the [PROFIT + A Framework](../profit-a/SKILL.md).
+   Watch each Sub-agent's context size under the Rule in the PROFIT + A Framework Section 9.
 5. Sub-agents return their results to the Parent. They do not write the run log or the Job Record.
    Record each returned report under Section 8.2 item 7.
 6. Give each item its own status, such as success, failed or fallback. The Service Guideline may set the values.
@@ -100,9 +102,9 @@ System Rules take priority over this Skill.
    - Execution meets any problem.
 3. Record the item as fallback in the Job Record, with the reason.
 4. Hand the Job back to the governing Meeting Agent.
-   First save the Job Record.
+   First save the Job Record (storage operation 4).
    Then add one Information row to the governing Meeting Agent's 02 Inbox under the [inbox](../inbox/SKILL.md) Skill.
-   Ref is the Job key. The Message names the fallback items and links the Job Record Tab.
+   Ref is the Job key. The Message names the fallback items and links the Job Record page.
    Send one row for each Job, not one for each item.
 5. Notify the user only when the Service Guideline says so, through the channel it names.
 6. A run may be unable to follow the Service Guideline at all.
@@ -114,26 +116,26 @@ System Rules take priority over this Skill.
 
 Records exist for knowledge transfer under Global Communication Rules Section 2.
 Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
-Write each time in the Google System Rules date and time format.
+Write each time in the System Rules date and time format.
 
 ### 8.1 Run log
 
-1. The 01 Index is the run log. Every run adds exactly one row.
+1. The 01 Index is the run log. Every run adds exactly one row (storage operation 4).
 2. The row holds:
    - Time.
    - Status: idle, blocked or executed.
    - Description. For blocked, name the requirement that is not met. For executed, state what the Job processed, such as the number of items.
    - Job: the Job key, only for executed.
-3. Arrange the Tabs the way the 01 Index Operating Guide states.
-4. Verify the saved row.
+3. Arrange the pages the way the 01 Index Operating Guide states.
+4. Verify the saved row (storage operation 10).
 
 ### 8.2 Job Record
 
-1. Each Job has one Tab in the 02 Job Records file.
-2. Name the Tab with the date, the time and the Job key. An example is 2026-11-17 0900 — S-0001.
-   The Tab name carries no status. Rationale: one Job holds many items, each with its own status.
+1. Each Job has one page in 02 Job Records.
+2. Name the page with the date, the time and the Job key, as the 02 Job Records Operating Guide shows.
+   The page name carries no status. Rationale: one Job holds many items, each with its own status.
 3. A Service Job key uses S and a number in sequence, such as S-0001.
-4. The Tab starts with these five Chapter headings:
+4. The page starts with these five Chapter headings:
    1. Job Information.
    2. Intake.
    3. Execution Plan.
@@ -144,15 +146,15 @@ Write each time in the Google System Rules date and time format.
 7. Record every report and every valuable result in the Job Record when it returns.
    Follow the Job Record content rules in the [execution-agent](../execution-agent/SKILL.md) Skill Section 11.2.
 8. The Parent consolidates every result into the complete Job Record after execution.
-9. Verify the saved Job Record.
-10. After the completion sync, clean the Job's workspace folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.7.
+9. Close the record (storage operation 8). Verify it (storage operation 10).
+10. Then clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
 
 ## 9. Boundaries
 
 1. Do not send a Completion Notice. The governing Meeting Agent reads the run log and the Job Records directly.
 2. Do not change the Service Guideline or any other Chapter of the Identity Context.
    The governing Meeting Agent maintains them.
-3. Do not clean or remove any run log row or Job Record in Google. The governing Meeting Agent owns that cleaning.
-   Workspace cleanup under Section 8.2 item 10 removes local files only.
+3. Do not clean or remove any run log row or Job Record in System storage. The governing Meeting Agent owns that cleaning.
+   Workspace cleanup under Section 8.2 item 10 removes working files only.
 4. The 01 Index holds the run log only. A Service Job needs no other index row.
 5. Report unavailable access or an incomplete update accurately in the records. Do not claim that an incomplete action succeeded.

@@ -49,6 +49,7 @@ Return to the [Requirements Overview](../README.md).
 
 1. **Workers.** Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms under [Execution Lifecycle Section 4](../04-execution-lifecycle.md#4-execution-parent-and-sub-agents).
+   The Sub-agent context size Rule under [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) applies to every worker and reviewer.
    Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
 
 2. **Reviewer.** A reviewer Sub-agent should review each candidate.
@@ -71,6 +72,7 @@ Return to the [Requirements Overview](../README.md).
 
 3. **Revision.** Each review Decision that changes the Deliverable becomes an edit instruction.
    Send it to the original worker or to a new worker.
+   The Sub-agent context size Rule in [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) decides which.
    The Prompt carries the Deliverable Guideline, the current Deliverable and the review Decisions of the Meeting.
    A reviewer Sub-agent checks the edited candidate. It checks again after its findings are applied.
    Continue with AI review and human review of the edited Deliverable.

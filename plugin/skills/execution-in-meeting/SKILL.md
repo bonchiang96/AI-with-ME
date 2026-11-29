@@ -1,7 +1,7 @@
 ---
 name: execution-in-meeting
 description: The AI with ME Execution in Meeting guideline. Suggests how a Meeting Agent makes a Deliverable with its own Sub-agents inside a Meeting. Covers the suggested Agenda, the Plan, how Sub-agents divide the work, AI review and human review. Use in a Meeting Job when the Deliverable Guideline sets no way of working.
-compatibility: Requires the Google Drive and Google Docs connectors through the host. The Plugin does not ship the connectors.
+compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Execution in Meeting guideline
@@ -11,6 +11,7 @@ compatibility: Requires the Google Drive and Google Docs connectors through the 
 1. This Skill is a guideline. It tells you what you can do. Adapt it to the situation.
 2. Rules stay fixed. Apply the [global-writing-rules](../global-writing-rules/SKILL.md) and [global-communication-rules](../global-communication-rules/SKILL.md) Skills unchanged.
 3. The Meeting runs the Meeting flow of the [meeting-agent](../meeting-agent/SKILL.md) Skill. This guideline works inside that flow.
+   Use the storage module loaded at entry for every storage operation.
 4. When the Deliverable Guideline sets the way of working, follow its way.
    It sets arrangements such as the Agenda items, the number of workers and the number of reviewers.
 5. When the Deliverable Guideline sets no way of working, follow this guideline.
@@ -44,12 +45,13 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms of the [execution-agent](../execution-agent/SKILL.md) Skill Section 10 items 1 to 6.
+   Watch each Sub-agent's context size under the Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
 2. Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
 3. A reviewer Sub-agent should review each candidate.
    You should accept each candidate on the reviewer's last report, without your own review.
    Rationale: your context holds the whole Meeting. A reviewer Sub-agent has a clean context.
 4. Send the reviewer's findings to the worker. The reviewer then checks again.
-5. At each pause point, show the worker's work to the user before any acceptance review.
+5. At each pause point, show the worker's work to the user before any acceptance review (storage operation 13).
    Pass the user's input to the same worker. The worker continues.
 
 ## 5. Review
@@ -63,7 +65,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 ### 5.2 Human review
 
-1. Present the saved Deliverable and the reviewer's report to the user.
+1. Present the saved Deliverable and the reviewer's report to the user (storage operation 13).
 2. Give the user Agenda space for the user's own review.
 3. Consolidate the reviewer's report and the user's review.
 
@@ -71,6 +73,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Turn each review Decision that changes the Deliverable into an edit instruction.
 2. Send the instruction to the original worker to continue, or to a new worker.
+   Choose between them under the Sub-agent context size Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
 3. The Prompt carries the Deliverable Guideline, the current Deliverable and the review Decisions of this Meeting.
 4. A reviewer Sub-agent checks the edited candidate. It checks again after its findings are applied.
 5. Continue with AI review and human review of the edited Deliverable.
