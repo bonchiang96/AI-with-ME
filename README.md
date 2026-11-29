@@ -90,7 +90,7 @@ A Service Agent sends no notice for a normal run. When you ask, its Meeting Agen
 | Dependency | Need | Purpose |
 | --- | --- | --- |
 | Claude or ChatGPT with plugin support | Required | Runs the Plugin and its fifteen Skills. |
-| Google Drive and Google Docs connectors | Required | Find the System in the folder **AI with me**. In a Google Drive System, they hold the System and every record. In a GitHub System, they hold review copies. The Plugin does not ship them. |
+| Google Drive and Google Docs connectors | Required | Find the System in the folder **AI with me**. In a Google Drive System, they hold the System and every record. In a GitHub System, they hold review copies and assets. The Plugin does not ship them. |
 | git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
 | An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
 | GitHub, GitLab or another store | Optional | Holds a Deliverable when Google Drive does not fit it. |

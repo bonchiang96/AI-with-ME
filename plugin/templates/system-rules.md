@@ -12,7 +12,7 @@
    - Google Drive System: this Doc holds every active rule.
    - GitHub System: this Doc holds only Chapter 1 and Storage Rules rules 1 and 2. The repository file `System_Rules.md` holds every active rule.
 
-   In a GitHub System, the folder “AI with me” holds only this Doc and one folder per Agent Key for review copies.
+   In a GitHub System, the folder “AI with me” holds only this Doc and one folder per Agent Key. The Agent Key folder holds review copies and assets. The Agent trashes a review copy after the agreed changes are committed. An asset stays in Google Drive.
 
 2. **Names.**
    - Google Drive: the file name is System Rules. It resides in the Google Drive folder named “AI with me”.

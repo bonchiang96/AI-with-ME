@@ -1,7 +1,7 @@
 ---
 name: storage-github
-description: The AI with ME storage module for a System whose storage is a GitHub repository. Implements the fifteen storage operations with git and the gh CLI. Covers the partial clone, the Write rule, active records and key claims, Verify against origin/main and review copies in Google Docs. Load it at entry when the Storage Rules of System Rules name GitHub as the System storage.
-compatibility: Requires git and the gh CLI with a writable file system, or a GitHub connector. Also requires Google Drive and Google Docs for discovery and review copies. The Plugin does not ship the connectors.
+description: The AI with ME storage module for a System whose storage is a GitHub repository. Implements the fifteen storage operations with git and the gh CLI. Covers the partial clone, the Write rule, active records and key claims, Verify against origin/main, review copies and assets in Google Drive. Load it at entry when the Storage Rules of System Rules name GitHub as the System storage.
+compatibility: Requires git and the gh CLI with a writable file system, or a GitHub connector. Also requires Google Drive and Google Docs for discovery, review copies and assets. The Plugin does not ship the connectors.
 ---
 
 # Storage module: GitHub
@@ -18,7 +18,11 @@ The repository root file `System_Rules.md` holds every active rule.
 The Google Drive folder “AI with me” holds only two kinds of resources:
 
 1. The Doc “System Rules”. It states that the System storage is GitHub and names the repository.
-2. One folder per Agent Key for review copies under Section 13. Section 13 creates it when the Identity first needs a review copy.
+2. One folder per Agent Key. It has two uses:
+   - Review copies under Section 13. Each is a copy of a draft, and the draft in the repository is its authority.
+   - Assets under Section 11.2 item 4. An asset is a binary file of the Identity, such as an image, a subtitle (.srt) file or an SVG. Google Drive is its authority.
+
+   The Agent creates the folder when the Identity first needs a review copy or holds assets.
 
 A page is one Markdown file inside a record folder, such as one Meeting in `03-Meeting_Records/`.
 A resource without pages is one Markdown file.
@@ -235,6 +239,8 @@ Read a resource's Operating Guide before you write the resource. It states the f
    GitHub renders this path from the repository root. The Agent uses the same path in its clone.
 2. **A place inside a file.** Add the heading anchor to the path.
 3. **Outside the System repository.** Use the full GitHub URL on the named branch.
+4. **An asset in Google Drive.** The Locator is the Google Drive link of the file in the Agent Key folder.
+   A Deliverable or record in the repository links to the asset by this Locator.
 
 ## 12. Version history
 
@@ -256,7 +262,7 @@ Run this operation wherever a Lifecycle or Workflow shows a text draft to the us
    Whether the Agent reads Doc edits back is agreed with the user at that time.
 6. Each agreed change is applied to the draft in its agreed place. It is pushed and recorded as the Lifecycle states.
 7. A record never cites a review copy.
-8. When the review of this draft ends, trash the Doc, unless the user wants to keep it.
+8. After the agreed changes of the review are committed and pushed, move the Doc to the Google Drive trash.
 9. A Deliverable in Google Drive is reviewed in place. A non-text Deliverable is reviewed in its own form.
 
 ## 14. Workspace cleanup
@@ -265,7 +271,7 @@ Run this operation wherever a Lifecycle or Workflow shows a text draft to the us
 2. Delete the working folder of the Meeting or Job with the files generated in it.
    Examples are media renders, Sub-agent reports, Feed copies and clones of other repositories.
 3. Keep the clone `_hub/` for the next Conversation. Confirm that it is clean and pushed under Section 9.
-4. Leave no review copy of a finished review under Section 13 item 8.
+4. Every review Doc of a finished review is in the Google Drive trash under Section 13 item 8. Assets stay in the Agent Key folder.
 
 ## 15. Create System
 
@@ -286,3 +292,4 @@ The Bootstrap Post-Meeting Actions have created the folder “AI with me” and 
 5. Verify every file under Section 10.
 
 Identity creation happens wholly in the repository. Nothing is created in Google for it.
+The Agent Key folder appears when the Identity first needs a review copy or holds assets.

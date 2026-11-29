@@ -25,9 +25,11 @@ Return to the [Requirements Overview](README.md).
 6. **Google folder in a GitHub System.** The folder “AI with me” holds only two kinds of resources:
 
    1. The System Rules Doc.
-   2. One folder per Agent Key for review copies under [Section 4.9](#4-github-storage).
+   2. One folder per Agent Key. It has two uses:
+      - Review copies under [Section 4.9](#4-github-storage).
+      - Assets: binary files of the Identity, such as images, subtitle (.srt) files and SVG files. Google Drive is their authority. A Deliverable or record in the repository links to an asset by its Google Drive Locator.
 
-   An Agent Key folder is created only when its Identity first needs a review copy.
+   An Agent Key folder is created when its Identity first needs a review copy or holds assets.
    Identity creation happens wholly in the repository. Nothing is created in Google for it.
    Every other resource lives in the repository. Examples are System Context, Knowledge Bases and all records.
 
@@ -192,6 +194,8 @@ Return to the [Requirements Overview](README.md).
    The Agent creates a Google Doc copy in `AI with me/<agent-key>/` and gives the user the link.
    How the user reviews the copy, and whether the Agent reads Doc edits back, is agreed with the user at the time.
    Every agreed change reaches the draft in its agreed place. A record never cites a review copy.
+   After the agreed changes are committed and pushed, the Agent moves the review Doc to the Google Drive trash.
+   Assets are originals. They stay in the Agent Key folder.
    Rationale: many commits make GitHub inconvenient for user review. Google Docs suits review.
 
 10. **Sync and Verify.** Every Write is pushed, so every save is also a sync.

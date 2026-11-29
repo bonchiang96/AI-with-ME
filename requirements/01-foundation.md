@@ -114,7 +114,7 @@ Return to the [Requirements Overview](README.md).
 
    Environment System Rules govern their actual storage structure.
    Local environments must use this central Root rather than create another System Root.
-   In a GitHub System, the folder “AI with me” holds only System Rules and the Agent Key folders for review copies.
+   In a GitHub System, the folder “AI with me” holds only System Rules and the Agent Key folders. An Agent Key folder holds review copies and assets. A review copy is trashed after the agreed changes are committed. An asset stays in Google Drive.
    This follows [System Storage Section 1.6](09-system-storage.md#1-storage-choice-and-discovery).
    Bootstrap follows [System, Identity and Entry Section 1.2](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 
