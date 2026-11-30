@@ -416,7 +416,7 @@ Return to the [Requirements Overview](README.md).
       Replace its Rationale and Design Intent with those of the new truth.
    4. Apply [Global Writing Rules](global-writing-rules.md) Standard Mode.
    5. Useful paragraph-level source references may be included.
-   6. Run writing checking under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
+   6. Run C1 Writing checking under [Quality Section 1.4](06-quality.md#1-quality-checks).
 
 6. **Execution sources.** Execution must use relevant scoped Knowledge Bases for current subject knowledge.
    It must use the Deliverable Guideline for current Deliverable guidance.
@@ -613,8 +613,15 @@ Return to the [Requirements Overview](README.md).
    A Deliverable in 05 Deliverables starts with its Guideline, which guides the Deliverable.
    Each template's Names and Formatting items give a Google Drive form and a GitHub form.
 
-   Operating Guide content follows [Quality Section 1.6](06-quality.md#1-deliverable-quality-and-independent-qa).
+   Operating Guide content follows [Quality Section 1.10](06-quality.md#1-quality-checks).
 
 2. **Standard templates.** The Plugin ships standard templates and Operating Guides.
    Agents adjust them with the user rather than inventing them.
    No template or created file may hold placeholder text.
+
+3. **Decision layout.** The Formatting item of the Meeting Records, Minutes and Job Records templates sets the layout of Decisions and Learning Candidates.
+   Each Decision and each Learning Candidate is one numbered item.
+   Its details, User's words, Rationale and Design Intent sit below it as indented bullets.
+   Each bullet aligns with the start of the item text.
+   The indent is 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
+   Rationale: without the aligned indent, Markdown does not place the bullets under their item.

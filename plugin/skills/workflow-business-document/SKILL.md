@@ -35,8 +35,9 @@ By default, the Guideline is the first page of the Deliverable and the numbered 
 ## 3. Full draft and QA
 
 1. The executing Agent writes one full draft.
-   It is the shared Execution Agent or the Meeting Agent in a Meeting Job.
-2. Every draft includes its own complete QA under the [workflow-qa](../workflow-qa/SKILL.md) quality dimensions.
+   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 13 decides who executes.
+2. Every draft includes its own complete QA under the [quality-check](../quality-check/SKILL.md) Skill checks C1, C3 and C4.
+   C2 Save check runs at save time where the Lifecycle names it.
 3. The user reviews each draft in a Meeting. Show the draft with storage operation 13 of the storage module loaded at entry.
 4. Apply the user review and revision rule in [meeting-agent](../meeting-agent/SKILL.md).
 5. For a decision-maker reader, show the WHY and the business value at the start.

@@ -44,6 +44,10 @@
    Record valuable information from discussion with the user in Chapter 4.
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Keep User's words in each Learning Candidate.
+   Write each Decision and each Learning Candidate as one numbered item.
+   Write its details, User's words, Rationale and Design Intent below it as indented bullets.
+   Align each bullet with the start of the item text.
+   Indent 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
 
    Record each Execution user review round as an edit record in Chapter 4.
    An edit record holds the item, the time, the User's words and the change.
@@ -53,7 +57,8 @@
    Write each time in the System Rules date and time format.
    The page starts as the entry record with the Job metadata only.
 
-6. **Local QA criteria.** Verify Content, Writing and Formatting separately. Check these points:
+6. **Local QA criteria.** Verify these points when you verify the Job Record (storage operation 10) at creation and at completion.
+   Run C3 Formatting check of the quality-check Skill at the same points.
 
    1. Each confirmed Scope lists its exact Work Requests, Closed Minutes, sources and dependencies.
    2. The comprehensive Plan and its approval are preserved.

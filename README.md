@@ -89,7 +89,7 @@ A Service Agent sends no notice for a normal run. When you ask, its Meeting Agen
 
 | Dependency | Need | Purpose |
 | --- | --- | --- |
-| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its fifteen Skills. |
+| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its sixteen Skills. |
 | Google Drive and Google Docs connectors | Required | Find the System in the folder **AI with me**. In a Google Drive System, they hold the System and every record. In a GitHub System, they hold review copies and assets. The Plugin does not ship them. |
 | git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
 | An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
@@ -112,7 +112,7 @@ The plugin is ready to use. It also syncs to Claude Code under the same account.
 
 1. Give ChatGPT the repository URL: `https://github.com/bonchiang96/AI-with-ME`.
 2. Ask it to create a private plugin with **Plugin Creator** from every file in the `plugin/` folder, keeping the folder structure.
-3. Check that the private plugin lists all fifteen Skills.
+3. Check that the private plugin lists all sixteen Skills.
 
 Do not use the Codex CLI for this. It installs into that environment, not your account.
 
@@ -143,6 +143,7 @@ The first run creates System Rules with starter rules for storage, documents, pa
 | Roles | `meeting-agent`, `execution-agent` |
 | Records and knowledge | `inbox`, `knowledge-base` |
 | Workflows | `workflow-book`, `workflow-business-document`, `workflow-qa`, `profit-a` |
+| Quality | `quality-check` |
 | Rules | `global-writing-rules`, `global-communication-rules` |
 | Guidelines | `execution-in-meeting` |
 | Storage | `storage-google`, `storage-github` |

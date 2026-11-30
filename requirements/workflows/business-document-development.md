@@ -16,8 +16,9 @@ Return to the [Requirements Overview](../README.md).
    By default, the Guideline is the first page of the Deliverable and the numbered drafts follow it.
 
 2. **Full draft and QA.** The executing Agent writes one full draft.
-   It is the shared Execution Agent or the Meeting Agent in a Meeting Job under [Meeting Lifecycle Section 6](../03-meeting-lifecycle.md#6-meeting-job).
-   Every draft includes its own complete QA under [Quality Section 1](../06-quality.md#1-deliverable-quality-and-independent-qa).
+   [Meeting Lifecycle Section 2.6](../03-meeting-lifecycle.md#2-discussion-and-outcomes) decides who executes.
+   Every draft includes its own complete QA under [Quality Section 1](../06-quality.md#1-quality-checks), checks C1, C3 and C4.
+   C2 Save check runs at save time where the Lifecycle names it.
    The user reviews each draft in a Meeting.
    Apply the revision ownership rule in [System, Identity and Entry Section 2.19](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
 

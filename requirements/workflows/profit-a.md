@@ -89,14 +89,30 @@ Return to the [Requirements Overview](../README.md).
 
 9. **Storage steps for Sub-agents.** A Sub-agent that performs a storage step gets the storage module and the storage operation in its Feed.
 
-10. **Sub-agent context size.** This requirement is a Rule. An Agent that uses a Sub-agent must watch the Sub-agent's context size.
-    The Rule applies wherever Sub-agents are assigned, including Execution Jobs, Meeting Jobs and Service runs.
-      - When a Sub-agent's context grows too large, the Agent compacts it or starts a fresh Sub-agent.
-      - The Agent starts a fresh Sub-agent when the next step needs none of the earlier work.
-        It carries the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
-      - The Agent reuses the earlier Sub-agent only when its earlier thinking matters for the next step.
+10. **Running Sub-agents.** This Section applies wherever you run Sub-agents, including Execution Jobs, Meeting Jobs and Service runs.
 
-    Rationale: context size matters to the quality of the work.
+    1. **Sub-agent context size.** This requirement is a Rule. An Agent that uses a Sub-agent must watch the Sub-agent's context size.
+       - When a Sub-agent's context grows too large, the Agent compacts it or starts a fresh Sub-agent.
+       - The Agent starts a fresh Sub-agent when the next step needs none of the earlier work.
+         It carries the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
+       - The Agent reuses the earlier Sub-agent only when its earlier thinking matters for the next step.
+
+       Rationale: context size matters to the quality of the work.
+
+    2. **Heavy work and models.** The Agent gives heavy work to Sub-agents and keeps only their conclusions in the main Conversation.
+       Heavy work includes reading many files, inventories and mechanical conversion.
+       The Agent chooses each Sub-agent's model by the difficulty of its work.
+       Reading, export and script runs fit a low-cost model.
+       Writing a Plugin or a specification, Strict Mode review and design judgment need a stronger model.
+
+    3. **Number at a time.** The Agent starts at most two or three Sub-agents at a time.
+       When a usage limit stops a Sub-agent, the Agent first checks the target for partial writes.
+       It then resumes the stopped Sub-agent with a message instead of starting a new one.
+       Rationale: many Sub-agents in parallel can exhaust the account's usage limit within minutes.
+
+    4. **Retry instructions.** A retry instruction that restates a Decision or a rule quotes its source wording with its modality.
+       It does not paraphrase it.
+       Rationale: a paraphrase can turn "may" into a rule and make the corrected file contradict another rule.
 
 11. **Content language for Sub-agents.** The instructions in a Sub-agent Prompt may use English.
     Content in the Feed and the Insight keeps its original language and is not translated.

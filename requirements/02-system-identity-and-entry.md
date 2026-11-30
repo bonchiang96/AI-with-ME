@@ -4,16 +4,20 @@ Return to the [Requirements Overview](README.md).
 
 ## 1. Identity selection and governed setup
 
-1. **System entry.** At every Conversation start, first locate the central Google Drive folder named “AI with me”.
-   Complete these steps in order:
+1. **System entry.** At every Conversation start, complete these steps in order:
 
-   1. Read the System Rules Doc in that folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
-   2. Load the storage module that its Storage Rules name.
-   3. Run the access check of that module.
-   4. Open System Context and the active System Rules.
-   5. Let the user select a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
-   6. Read its Identity Context and index.
-   7. Open the Agent workspace under [Section 1.15](#1-identity-selection-and-governed-setup).
+   1. Check the Plugin version without asking the user.
+      Read the version in the folder that each Skill reports when it loads, and follow the newest copy.
+      Read it again before each later stage, such as Closing.
+      Rationale: the host can keep an older and a newer Plugin folder side by side and can re-sync during a Conversation.
+   2. Locate the central Google Drive folder named “AI with me”.
+   3. Read the System Rules Doc in that folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
+   4. Load the storage module that its Storage Rules name.
+   5. Run the access check of that module.
+   6. Open System Context and the active System Rules.
+   7. Let the user select a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
+   8. Read its Identity Context and index.
+   9. Open the Agent workspace under [Section 1.15](#1-identity-selection-and-governed-setup).
 
    Reuse existing accessible resources.
    Confirm absence before initiating Bootstrap under [Section 1.2](#1-identity-selection-and-governed-setup).
@@ -249,7 +253,7 @@ Return to the [Requirements Overview](README.md).
 
 8. **Shipped Agents.** The Plugin ships three Agents: the Meeting Agent, the Execution Agent and the Service Agent.
 
-9. **Independent QA responsibility.** Independent QA is a normal Workflow under [Quality Section 1.11](06-quality.md#1-deliverable-quality-and-independent-qa).
+9. **Independent QA responsibility.** Independent QA is a normal Workflow under [Quality Section 2.1](06-quality.md#2-independent-qa-workflow).
 
 10. **Meeting execution responsibility.** A Meeting Identity owns its approved Post-Meeting Actions and resulting Deliverables within [Meeting Lifecycle Section 4](03-meeting-lifecycle.md#4-post-meeting-actions).
 
@@ -298,6 +302,7 @@ Return to the [Requirements Overview](README.md).
     Workflow outcomes and subject knowledge belong in the relevant Knowledge Base.
     Preserve the standard Book and Business Document outcomes in [Book Development Workflow](workflows/book-development.md) and [Business Document Development Workflow](workflows/business-document-development.md).
     Refine permitted methods through practical experience without changing confirmed flow requirements.
+    Each Workflow follows the Workflow executor rule in [Requirements Overview Section 2.12](README.md#2-binding-non-functional-requirements).
     Workflow progress belongs in the owning Identity's Identity Context.
 
 17. **Task Workflow selection.** The user selects the Workflow when a Task starts.

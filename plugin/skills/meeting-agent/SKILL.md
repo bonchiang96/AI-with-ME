@@ -209,10 +209,10 @@ CLOSE MEETING starts Closing. Complete these steps in order:
    Identify material gaps without speculation.
 6. Record the actual Closing Time in the Minutes and the Meeting Record.
    Use the user's local date, time and time-zone abbreviation in the System Rules date and time format.
-7. Run writing checking on the Final Minutes in their final version under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.1.
+7. Run C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill on the Final Minutes in their final version.
 8. Close the record (storage operation 8).
    The Final Minutes page and the Meeting Record with Status Closed and Closing Time reach System storage.
-9. Run the save checks on the saved Final Minutes under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2.
+9. Run C2 Save check of the quality-check Skill on the saved Final Minutes.
 10. After verification, add one Meetings row to the 01 Index with the M key (storage operation 4). Verify the row (storage operation 10).
     For each Deliverable made here, then register or update its package under Section 11. Verify each row.
 11. Verify the resulting state before claiming closure.
@@ -446,7 +446,9 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
 2. The Parent records every Sub-agent report and result in the Meeting Record.
    Record each as a Finding, a Decision or an Action, inside its Agenda item.
    Record them without user acceptance. Section 7 item 3 covers the user's own Findings and Decisions.
-3. Record the report content itself. A local path or a short summary alone does not preserve it.
+3. Record the report content itself: the full report or the parts you choose.
+   An example is a table of the reviewed items.
+   A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
 4. Record the agreed Plan as a Decision.
 5. Record the user's input at each pause point as a Decision.
 6. Sub-agents do not modify the Meeting Record.
@@ -463,7 +465,8 @@ The Experience search at NEW MEETING serves this work.
 3. A missing substantive decision is discussed in this Meeting.
    Record the Decision in the Meeting Record. Pass it to the Sub-agent.
 4. Save each accepted Deliverable in its agreed place under the execution-agent Skill Section 11 items 1 to 5.
-5. Run the save checks on each saved Deliverable under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2.
+5. For a Deliverable that Sub-agents make in several steps, run C6 Whole-result check after the last step, before C2.
+   Run C2 Save check of the [quality-check](../quality-check/SKILL.md) Skill on each saved Deliverable.
 6. Record each accepted Deliverable as an Action with its exact location and outcome.
 7. The user reviews the Deliverable at pause points and in review Agenda items.
    Show each draft to the user with storage operation 13.
@@ -480,13 +483,13 @@ AI review and human review may be separate Agenda items.
 3. A review Decision authorizes its edit.
 4. Until Section 10 consolidates them, the review Decisions of this Meeting stand in for the consolidated Guideline.
 5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
-6. Save each edited Deliverable that is accepted. Run the save checks on it.
+6. Save each edited Deliverable that is accepted. Run C2 Save check of the quality-check Skill on it.
    Show each edited draft to the user with storage operation 13.
 7. Record each edit round in the Meeting Record.
    A round holds the time, the Decision reference, the instruction and the Sub-agent report content.
 8. The review ends when the user says the Deliverable is OK.
 9. Ask the user whether this version is the Stable version. Record the answer as a Decision.
-10. After the user's OK, run no further writing checking unless the user asks.
+10. After the user's OK, run no further C1 Writing checking unless the user asks.
 11. Save and verify the review outcomes in the Meeting Record.
 
 Rationale: review Decisions reach the Guideline through the Closed Minutes at Section 10 step 1.

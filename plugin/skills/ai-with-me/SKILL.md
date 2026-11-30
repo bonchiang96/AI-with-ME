@@ -16,7 +16,7 @@ Flow, part 2: select Identity → open Identity Context and index → open works
 
 ## 2. Rules for every reply
 
-1. Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills at entry step 10.
+1. Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills at entry step 14.
    Load them as Plugin Skills through the host, such as the Skill tool. Do not read them from System storage.
    Rationale: the rules shape the Agent's thinking, so they load before any work.
 2. Apply global-communication-rules to every reply.
@@ -87,29 +87,33 @@ Each resource's Operating Guide states its form and names. Storage operation 11 
 
 ## 5. Entry flow
 
-1. Locate the central Google Drive folder named “AI with me”.
-2. When the folder holds a Doc named “Google System Rules” and none named “System Rules”, rename it to “System Rules”.
+1. Check the Plugin version yourself. Do not ask the user.
+   Read the version in the folder that each Skill reports when it loads. Follow the newest copy.
+   Before each later stage, such as Closing, read the version in the current folder again.
+   Rationale: the host can keep an older and a newer Plugin folder side by side. It can re-sync during a Conversation.
+2. Locate the central Google Drive folder named “AI with me”.
+3. When the folder holds a Doc named “Google System Rules” and none named “System Rules”, rename it to “System Rules”.
    Tell the user about the rename in one line.
-3. Read the System Rules Doc. Storage Rules rule 1 names the System storage.
-4. Load the storage module under Section 4 item 5.
-5. Run the access check (storage operation 1).
-6. Open System Context and the active System Rules (storage operation 2.1).
-7. Read the user overrides in the active System Rules once.
-8. Reuse existing accessible resources.
-9. Present the registered Identities with Status Active from System Context.
-   Leave out every Identity with the Service Agent Role.
-   Rationale: a Service Agent runs without a person. Its governing Meeting Agent triggers a test run.
-10. The user selects one Identity.
+4. Read the System Rules Doc. Storage Rules rule 1 names the System storage.
+5. Load the storage module under Section 4 item 5.
+6. Run the access check (storage operation 1).
+7. Open System Context and the active System Rules (storage operation 2.1).
+8. Read the user overrides in the active System Rules once.
+9. Reuse existing accessible resources.
+10. Present the registered Identities with Status Active from System Context.
+    Leave out every Identity with the Service Agent Role.
+    Rationale: a Service Agent runs without a person. Its governing Meeting Agent triggers a test run.
+11. The user selects one Identity.
     When a trigger starts the Conversation and names a Service Agent's Agent Key, select that Identity. Do not ask the user.
-11. Read the Identity's 00 Identity Context and 01 Index through its registered identity folder (storage operation 3).
-12. Open the Agent workspace (storage operation 2.2). State the working mode to the user. Skip the statement in a Service Agent run.
-13. Load the global-communication-rules and global-writing-rules Skills under Section 2.
-14. Load the Skill for that Identity's Role:
+12. Read the Identity's 00 Identity Context and 01 Index through its registered identity folder (storage operation 3).
+13. Open the Agent workspace (storage operation 2.2). State the working mode to the user. Skip the statement in a Service Agent run.
+14. Load the global-communication-rules and global-writing-rules Skills under Section 2.
+15. Load the Skill for that Identity's Role:
     - Meeting Agent: [meeting-agent](../meeting-agent/SKILL.md).
     - Execution Agent: [execution-agent](../execution-agent/SKILL.md).
     - Service Agent: [service-agent](../service-agent/SKILL.md).
-15. Load applicable System Rules and Plugin Skills for the assignment.
-16. Discover current information before asking the user for it again.
+16. Load applicable System Rules and Plugin Skills for the assignment.
+17. Discover current information before asking the user for it again.
 
 The Identity is then ready for NEW MEETING, NEW JOB or a Service Agent run.
 
@@ -177,7 +181,7 @@ System storage remains the authority.
 
 ### 8.1 Workspace
 
-1. Open the workspace at entry step 12 (storage operation 2.2).
+1. Open the workspace at entry step 13 (storage operation 2.2).
 2. The workspace root is `~/ai-with-me/`. Each Identity has one folder there, named by its Agent Key.
    Each Meeting or Job has one working folder inside it, named like its record page.
 3. When `~/ai-with-me/` is not writable, choose another persistent path and state it to the user.
@@ -221,6 +225,7 @@ System storage remains the authority.
 ### 8.6 Cleanup
 
 1. Clean the working folder of a Meeting or a Job after its record is closed and verified.
+   Each Sub-agent report is then in the record. Its working copy needs no keeping.
 2. Clean only when each Deliverable is in its agreed place.
 3. Before deleting renders or other candidates shown to the user, ask the user which to keep.
    Store each kept item as a Deliverable in its agreed place.

@@ -49,14 +49,14 @@ Return to the [Requirements Overview](../README.md).
 
 1. **Workers.** Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms under [Execution Lifecycle Section 4](../04-execution-lifecycle.md#4-execution-parent-and-sub-agents).
-   The Sub-agent context size Rule under [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) applies to every worker and reviewer.
+   [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) applies to every worker and reviewer, including the Sub-agent context size Rule.
    Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
 
-2. **Reviewer.** A reviewer Sub-agent should review each candidate.
-   The Parent should accept each candidate on the reviewer's last report, without its own review.
+2. **Reviewer.** A reviewer Sub-agent should review each candidate under C4 in [Quality Section 1.7](../06-quality.md#1-quality-checks).
+   The Parent does not redo the reviewer's review. It checks the report under [Quality Section 1.2](../06-quality.md#1-quality-checks).
    Rationale: the Parent's context holds the whole Meeting. A reviewer Sub-agent has a clean context.
 
-3. **Findings.** The worker acts on the reviewer's findings. The reviewer then checks again.
+3. **Findings.** The Parent sends the worker each finding that it judges needs a fix. The reviewer then checks again.
 
 4. **Pause points.** At each pause point, show the worker's work to the user before any acceptance review.
    Pass the user's input to the same worker. The worker continues.
@@ -64,6 +64,7 @@ Return to the [Requirements Overview](../README.md).
 ## 5. Review
 
 1. **AI review.** A reviewer Sub-agent reviews the saved Deliverable for fidelity, the Global Writing Rules and presentation style.
+   It uses checks C4 and C1. The Parent runs C3. The checks follow [Quality Section 1](../06-quality.md#1-quality-checks).
    Its Feed holds the Deliverable, the Deliverable Guideline, the Closed Minutes and the review Decisions of the Meeting.
    Rationale: the Parent's context holds the whole Meeting. A reviewer Sub-agent has a clean context.
 

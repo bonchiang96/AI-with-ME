@@ -31,6 +31,8 @@ The inbox Types are Work Request, Completion Notice and Information.
 A further Type is a customization added through System Rules.
 
 1. A Work Request identifies its authorized origin, bounded Scope, exact recipient and authoritative sources.
+   When the user names a version, keep the user's exact reference. Resolve it against the current version series.
+   Give the exact source locator of that version in the Handoff.
 2. The recipient applies its own Scope selection and execution approvals.
 3. A Completion Notice reports verified completed work, the outcome, the authoritative record, Deliverable references and recipient relevance.
 4. Send a Completion Notice only after the full assigned Protocol completes.

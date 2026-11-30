@@ -133,7 +133,7 @@ Experience is handled separately under Section 11.
 8. Include useful paragraph-level source references where helpful.
    Place each reference inside its paragraph. Never continue a block with new content after its source line.
 9. Scan for duplicates. Each fact appears in one place. Other places use a short cross-reference.
-10. Run writing checking on the complete consolidated text under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.1.
+10. Run C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill on the complete consolidated text.
 11. After the last change, read the complete saved Knowledge Base and verify it (storage operation 10).
     Check it against the folder 00 Operating Guide, its heading levels and its contents list.
 12. Verify its line in the Index Chapter of the folder 00 Operating Guide.

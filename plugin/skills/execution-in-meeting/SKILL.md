@@ -45,12 +45,12 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms of the [execution-agent](../execution-agent/SKILL.md) Skill Section 10 items 1 to 6.
-   Watch each Sub-agent's context size under the Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
+   Run the Sub-agents under the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9, including its context size Rule.
 2. Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
-3. A reviewer Sub-agent should review each candidate.
-   You should accept each candidate on the reviewer's last report, without your own review.
+3. A reviewer Sub-agent should review each candidate under C4 Content and fidelity check of the [quality-check](../quality-check/SKILL.md) Skill.
+   Do not redo the reviewer's review. Check its report as the Parent under the quality-check Skill Section 2 item 5.
    Rationale: your context holds the whole Meeting. A reviewer Sub-agent has a clean context.
-4. Send the reviewer's findings to the worker. The reviewer then checks again.
+4. Send the worker each finding that you judge needs a fix. The reviewer then checks again.
 5. At each pause point, show the worker's work to the user before any acceptance review (storage operation 13).
    Pass the user's input to the same worker. The worker continues.
 
@@ -60,6 +60,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Assign a reviewer Sub-agent to review the saved Deliverable.
    It covers fidelity, the Global Writing Rules and presentation style.
+   Use the quality-check Skill checks C4 and C1. The Parent runs C3.
 2. Its Feed holds the Deliverable, the Deliverable Guideline, the Closed Minutes and the review Decisions of this Meeting.
 3. Rationale: your context holds the whole Meeting. A reviewer Sub-agent has a clean context.
 

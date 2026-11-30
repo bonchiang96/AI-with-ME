@@ -19,8 +19,9 @@ Return to the [Requirements Overview](../README.md).
    1. The Book Meeting Agent develops Book Foundation and Outline with the user.
    2. It saves confirmed outcomes to the Book Knowledge Base.
       It creates the Book Knowledge Base at the first Book Meeting that confirms Foundation outcomes.
-   3. The executing Agent drafts the manuscript with complete QA.
-      It is the shared Execution Agent or the Book Meeting Agent in a Meeting Job.
+   3. The executing Agent drafts the manuscript with complete QA under [Quality Section 1](../06-quality.md#1-quality-checks), checks C1, C3 and C4.
+      C2 Save check runs at save time where the Lifecycle names it.
+      [Meeting Lifecycle Section 2.6](../03-meeting-lifecycle.md#2-discussion-and-outcomes) decides who executes.
    4. The user reviews the draft in a Meeting.
    5. Apply revisions under [System, Identity and Entry Section 2.19](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows) and continue until the rough manuscript is complete.
    6. Complete Content Edit and Copy Edit under [Section 3](#3-manuscript-completion-and-review).

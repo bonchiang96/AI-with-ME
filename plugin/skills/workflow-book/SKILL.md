@@ -25,8 +25,9 @@ Flow, part 2: revisions → Content Edit → Copy Edit → finished manuscript.
 2. It saves confirmed outcomes to the Book Knowledge Base.
    It creates the Book Knowledge Base at the first Book Meeting that confirms Foundation outcomes.
    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 9.
-3. The executing Agent drafts the manuscript with complete QA.
-   It is the shared Execution Agent or the Book Meeting Agent in a Meeting Job.
+3. The executing Agent drafts the manuscript with complete QA under the [quality-check](../quality-check/SKILL.md) Skill checks C1, C3 and C4.
+   C2 Save check runs at save time where the Lifecycle names it.
+   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 13 decides who executes.
 4. The user reviews the draft in a Meeting. Show the draft with storage operation 13 of the storage module loaded at entry.
 5. Apply revisions under the user review and revision rule in [meeting-agent](../meeting-agent/SKILL.md). Continue until the rough manuscript is complete.
 6. Complete Content Edit and Copy Edit. Apply the same revision rule to both edits.

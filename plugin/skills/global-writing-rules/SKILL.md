@@ -208,34 +208,6 @@ A sentence that contains Chinese follows Section 7.2. Every other sentence follo
 1. **Follow.** Apply these rules while writing every output.
 
 2. **Writing checking.** Writing checking means checking and enhancing the text.
-   Check the complete final version against these rules and its Writing Mode. Then correct and improve it.
-
-   Check the output in its final language.
-   When Global Communication Rules apply, check against them as well.
-   Check the content language and the placement of User's words under Global Communication Rules Section 2.
-   Do not check the wording of User's words.
-   Writing checking applies to Final Minutes, Knowledge Bases and text Deliverables.
-   The [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2 holds the checking procedure.
-
-3. **Mechanical scan.** When the Agent can run a script, writing checking includes a mechanical scan:
-
-   - Strict Mode: every semicolon, including "；", and every sentence over its length limit.
-     Count words in English sentences. Count units in Chinese and mixed Chinese-English sentences.
-   - Standard Mode: every paragraph over six sentences.
-
-4. **Evidence.** An earlier source, draft or pre-translation version is not evidence of compliance.
+   It checks the complete final version against these rules and its Writing Mode. Then it corrects and improves the text.
    The final delivered content must satisfy every applicable rule.
-
-5. **Correction.** Correct every found item:
-
-   - Wording.
-   - Structure.
-   - Terminology.
-   - Ambiguity.
-   - Sentence construction.
-   - Paragraph structure.
-   - Negative echo and defensive thinking.
-   - Strict Mode rules.
-   - Content language and the placement of User's words.
-
-   A writing checking result is PASS only after every found item is corrected.
+   C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill holds the checking procedure.

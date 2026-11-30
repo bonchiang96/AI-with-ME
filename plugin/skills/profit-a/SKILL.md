@@ -69,15 +69,32 @@ It defines what the user needs to prepare or provide to use the Prompt.
 
 A Sub-agent that performs a storage step gets the storage module and the storage operation in its Feed.
 
-## 9. Sub-agent context size
+## 9. Running Sub-agents
 
-This Section is a Rule. Watch the context size of each Sub-agent you use.
+This Section applies wherever you run Sub-agents, including Execution Jobs, Meeting Jobs and Service runs.
 
-- When a Sub-agent's context grows too large, compact it or start a fresh Sub-agent.
-  - Start a fresh Sub-agent when the next step needs none of the earlier work. Carry the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
-  - Reuse the earlier Sub-agent only when its earlier thinking matters for the next step.
+1. **Context size.** This item is a Rule. Watch the context size of each Sub-agent you use.
+   - When a Sub-agent's context grows too large, compact it or start a fresh Sub-agent.
+     - Start a fresh Sub-agent when the next step needs none of the earlier work. Carry the earlier Sub-agent's progress into the new Sub-agent's Feed. The progress is its results so far and the points it settled.
+     - Reuse the earlier Sub-agent only when its earlier thinking matters for the next step.
 
-Rationale: context size matters to the quality of the work.
+   Rationale: context size matters to the quality of the work.
+
+2. **Heavy work and models.** Give heavy work to Sub-agents. Keep only their conclusions in the main Conversation.
+   Heavy work includes reading many files, inventories and mechanical conversion.
+   Choose each Sub-agent's model by the difficulty of its work:
+   - Reading, export and script runs fit a low-cost model.
+   - Writing a Plugin or a specification, Strict Mode review and design judgment need a stronger model.
+
+3. **Number at a time.** Start at most two or three Sub-agents at a time.
+   Rationale: many Sub-agents in parallel can exhaust the account's usage limit within minutes.
+
+   When a usage limit stops a Sub-agent, check the target for partial writes first.
+   Then resume the stopped Sub-agent with a message. Do not start a new one.
+
+4. **Retry instructions.** When a retry instruction restates a Decision or a rule, quote its source wording with its modality.
+   Do not paraphrase it.
+   Rationale: a paraphrase can turn "may" into a rule. The corrected file can then contradict another rule.
 
 ## 10. Content language for Sub-agents
 

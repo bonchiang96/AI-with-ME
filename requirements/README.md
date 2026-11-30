@@ -131,7 +131,7 @@ These Non-functional Requirements bind relevant design and maintenance of:
    - Deterministic, repeatable verification of individual AI behavior.
    - A universal AI-response Verification stage.
 
-   Actual Deliverable QA follows [Quality Section 1](06-quality.md#1-deliverable-quality-and-independent-qa).
+   Actual Deliverable QA follows [Quality Section 1](06-quality.md#1-quality-checks).
 
 6. **Writing, design and operating preferences.** Preserve the following as binding Non-functional Requirements:
 
@@ -156,7 +156,7 @@ These Non-functional Requirements bind relevant design and maintenance of:
    When the required outcome is stated, the executing AI selects the implementation method under [Section 2.2](#2-binding-non-functional-requirements).
 
 9. **Requirements inspection.** After all modifications, independently inspect the complete Requirements artifact.
-   Cover the three quality dimensions in [Quality Section 1.2](06-quality.md#1-deliverable-quality-and-independent-qa).
+   Cover C1 Writing checking, C3 Formatting check and C4 Content and fidelity check in [Quality Section 1](06-quality.md#1-quality-checks).
 
 10. **Consolidated maintenance.** Maintain every file by consolidation rather than appending.
     Meeting Records and Job Records keep their chronological history.
@@ -171,6 +171,18 @@ These Non-functional Requirements bind relevant design and maintenance of:
     A System that uses only Google Drive keeps its current behaviour.
     Rationale: two lines of a Lifecycle would drift apart.
 
+12. **Workflow executor rule.** A Workflow names no Agent kind as the executor of a Deliverable.
+    It says "the executing Agent" and points to [Meeting Lifecycle Section 2.6](03-meeting-lifecycle.md#2-discussion-and-outcomes), where the user agrees who executes each Deliverable.
+    Every new Workflow follows this rule.
+    Rationale: a Meeting Agent can make a Deliverable in a Meeting. A Workflow that names an Agent kind limits who can execute it.
+
+13. **Self-contained Plugin rule.** A Plugin Skill, template or other Agent Instruction is read by a runtime Agent that has only the Plugin.
+    Write each rule into the step itself.
+    Do not point to sources that the runtime Agent cannot open.
+    Examples are a Knowledge Base section, Minutes, a Decision, a Job or a gap key.
+    Links to files inside the Plugin stay.
+    When a writer removes such a reference, the writer reads its source and keeps the rule it carried.
+
 ## 3. Requirements modules
 
 The Requirements consist of this Overview and the files below. Each file links back to this Overview.
@@ -180,7 +192,7 @@ The Requirements consist of this Overview and the files below. Each file links b
 3. [Meeting Lifecycle](03-meeting-lifecycle.md) — Meeting stages from preparation to closing, handoff, Meeting artifacts and the Meeting Job.
 4. [Execution Lifecycle](04-execution-lifecycle.md) — Execution Parent stages from intake to completion, Sub-agents and the Job Record.
 5. [Records, Messaging and Experiences](05-records-messaging-and-experiences.md) — Durable records, indexes, inbox messaging and Experience learning.
-6. [Quality](06-quality.md) — Deliverable verification and independent QA.
+6. [Quality](06-quality.md) — The quality checks C1 to C6 and the Independent QA Workflow.
 7. [Environments and Acceptance](07-environments-and-acceptance.md) — Execution environments, hybrid local working, Deliverable storage, result return, governed changes and baseline acceptance.
 8. [Service Lifecycle](08-service-lifecycle.md) — Service Agent setup, the run from intake to recording, the run log and the Job Record.
 9. [System Storage](09-system-storage.md) — The storage choice, discovery, the storage operations and modules, Google Drive storage and GitHub storage.
@@ -193,6 +205,7 @@ The Requirements consist of this Overview and the files below. Each file links b
 
 The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.
+The Plugin packages [Quality Section 1](06-quality.md#1-quality-checks) as the quality-check Skill and Quality Section 2 as the workflow-qa Skill.
 The Plugin packages the two storage modules as the storage-google and storage-github Skills.
 
 Language defaults and user overrides follow [Global Communication Rules](global-communication-rules.md).

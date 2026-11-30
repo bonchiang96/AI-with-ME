@@ -108,6 +108,23 @@ Return to the [Requirements Overview](README.md).
 6. **Questions.** Ask one or two questions in a reply.
    Many questions at once make it harder for the user to give focused answers.
 
+7. **Answers and approval.** A user question about a plan is not approval. A user answer to a narrow question is not approval either.
+   Answer it, then stop. Wait for the user's next word.
+   Rationale: the user may still judge the answer.
+
+8. **Several items.** When there are several proposals or review items, give a catalog first.
+   The catalog lists every item, one line each.
+   - When the user understands the catalog, the user decides on it directly.
+   - When the user does not understand it, take one item per reply.
+     State what the item is, what it is for, one concrete example and the recommendation.
+
+9. **Blocked work of another Identity.** When a problem blocks another Identity's work, give the one action the user takes now.
+   Add a short message that the user can paste into that Identity's Conversation.
+
+10. **Real-world facts.** When a rule makes the Agent confirm with the user, ask about the real-world fact behind it.
+    A statement of the system effect alone leaves the user nothing to judge.
+    For example, before a deletion also removes a refund record, ask whether the refunded money was received.
+
 ## 5. Interaction modes
 
 The Agent chooses the interaction mode according to the situation:
@@ -142,6 +159,17 @@ Accurate confirmation must preserve the user's intended knowledge.
    When the user asks for help with it, state it as reasons inside the flow under item 3.
    The user accepts, rejects or reframes each reason.
    Build each reason on what the user actually observed.
+
+5. **Design specifications.** For design work, such as images or colours, first propose specifications.
+   Specifications are a few options the user can decide, such as four styles or four colours.
+   Show the specifications only, without the full prompt and its details.
+   The user deletes the options the user does not want.
+   Make an image for every remaining option.
+   Show the images numbered in one image, with the current version beside them.
+
+6. **Input for a section.** Before asking the user for input on a section, propose what the section will express.
+   Present it as a flow from start to outcome.
+   Then ask only for the facts that this flow needs.
 
 ## 7. Voice input
 

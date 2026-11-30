@@ -45,11 +45,15 @@
 
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Keep User's words with each material Decision the user expressed.
+   Write each Decision and each Learning Candidate as one numbered item.
+   Write its details, User's words, Rationale and Design Intent below it as indented bullets.
+   Align each bullet with the start of the item text.
+   Indent 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
    Write each time in the System Rules date and time format.
    The Final Minutes page enters this resource when the Meeting closes.
 
-6. **Local QA criteria.** Verify Content, Writing and Formatting separately.
-   Record PASS or FAIL for each dimension in Chapter 5. Check these points:
+6. **Local QA criteria.** C2 Save check of the quality-check Skill checks these points.
+   Record PASS or FAIL for C1, C2 and C3 in Chapter 5 Sources & Quality Verification.
 
    1. Every Metadata item is present.
    2. Each Finding keeps its observation, evidence, Scope and limitations.

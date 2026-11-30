@@ -189,7 +189,7 @@ Return to the [Requirements Overview](README.md).
    Each round is an edit record in the Job Record. An edit record holds the item, the time, the User's words and the change.
    A remark is added to the edit record when its change differs from an earlier decision.
 
-   After the user's OK, no further writing checking runs unless the user asks.
+   After the user's OK, no further C1 Writing checking runs unless the user asks.
    An edit record is not a Learning Candidate. The Execution Agent does not capture it as Experience.
    Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
 
@@ -200,7 +200,8 @@ Return to the [Requirements Overview](README.md).
 
 1. **Completion sequence.** Complete these actions in order:
 
-   1. Verify actual saved Deliverables and their Job Record entries.
+   1. For a Deliverable made in several steps, run C6 under [Quality Section 1.9](06-quality.md#1-quality-checks) after the last step, before C2.
+      Run C2 Save check under [Quality Section 1.5](06-quality.md#1-quality-checks) on each saved Deliverable. Verify their Job Record entries.
    2. Verify that every item is complete. Verify the complete final Job Record.
    3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time. Close the record with storage operation 8.
    4. Freeze the completed Job Record.
@@ -235,7 +236,7 @@ Return to the [Requirements Overview](README.md).
 
 3. **Distinct outcomes.** Work across multiple Scopes or originating Identities must preserve each Deliverable's actual outcome and verification status.
 
-4. **Completion authority.** Each executing Agent must perform its own internal QA under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa). This QA covers writing checking and save checks. Self-verification does not replace an independent QA Workflow under [Quality Section 1.11](06-quality.md#1-deliverable-quality-and-independent-qa). Delegated execution also requires the Parent's independent acceptance under [Section 4](#4-execution-parent-and-sub-agents).
+4. **Completion authority.** Each executing Agent must perform its own internal QA under [Quality Section 1](06-quality.md#1-quality-checks). This QA covers C1 Writing checking and C2 Save check. Self-verification does not replace an independent QA Workflow under [Quality Section 2.1](06-quality.md#2-independent-qa-workflow). Delegated execution also requires the Parent's independent acceptance under [Section 4](#4-execution-parent-and-sub-agents).
 
 5. **After-Job recipients.** After verified formal Job closure, send a relevant Completion Notice to each originating Identity.
    Determine notices through each Deliverable's original Scope and Identity.
@@ -317,16 +318,17 @@ Return to the [Requirements Overview](README.md).
 5. **Child submission.** The Child must:
 
    1. Author the substantive Deliverable.
-   2. Perform its own QA. For a text Deliverable, this includes writing checking under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
+   2. Perform its own QA. For a text Deliverable, this includes C1 Writing checking under [Quality Section 1.4](06-quality.md#1-quality-checks).
    3. Return the complete candidate.
 
    Each Sub-agent Prompt uses [PROFIT + A](workflows/profit-a.md). The A is optional.
-   The Parent watches each Sub-agent's context size under the Rule in [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework).
+   The Parent runs Sub-agents under [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework), including its context size Rule.
    The Parent gives each writing or reviewing Sub-agent the Global Writing Rules under PROFIT + A.
 
-6. **Independent review.** The Parent independently reviews the entire candidate at every submission and revision.
+6. **Independent review.** At every submission and revision, a reviewer Sub-agent runs C4 on the entire candidate under [Quality Section 1.7](06-quality.md#1-quality-checks).
+   The Parent checks the reviewer's report under [Quality Section 1.2](06-quality.md#1-quality-checks).
 
-   Compare it with:
+   The reviewer compares the candidate with:
 
    - Complete sources.
    - Requirements.
@@ -414,7 +416,7 @@ Return to the [Requirements Overview](README.md).
    - The Parent's own research and reports that later work can use.
    - Valuable information from discussion with the user.
 
-   The Job Record holds the content itself. A local path or a short summary alone does not preserve it.
+   The Job Record holds the content itself: the full report or the parts the Parent chooses, under [Quality Section 1.3](06-quality.md#1-quality-checks). A local path alone does not preserve it.
    The Parent records each report when it arrives. It records discussion with the user as it happens, as far as practical.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
    The Meeting Agent learns from the Job Record what the Job did and what happened.

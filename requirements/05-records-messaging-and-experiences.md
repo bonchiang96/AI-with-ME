@@ -43,6 +43,10 @@ Return to the [Requirements Overview](README.md).
    - The exact recipient.
    - Authoritative sources.
 
+   When the user names a version, the sender keeps the user's exact reference.
+   The sender resolves it against the current version series.
+   The Handoff gives the exact source locator of that version.
+
    The recipient must apply its own Scope selection and execution approvals.
 
 3. **Completion Notices.** A Completion Notice must report:

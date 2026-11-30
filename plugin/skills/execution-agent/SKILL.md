@@ -107,7 +107,7 @@ Scope confirmation permits these actions without another approval:
    Use the [Job Records template](../../templates/job-records.md).
    Name the page with the page name pattern in System Rules.
    Write every further change of the Job Record with storage operation 4.
-3. Verify the new page (storage operation 10) and its Formatting under the [workflow-qa](../workflow-qa/SKILL.md) Formatting checkpoints.
+3. Verify the new page (storage operation 10). Run C3 Formatting check of the [quality-check](../quality-check/SKILL.md) Skill on it.
 4. Remove only incorporated portions from Future Topics (storage operation 4). Retain partial and unselected remainders.
 5. Save the Scope confirmation (storage operation 4). Verify it (storage operation 10).
 6. Search Experiences once under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
@@ -196,20 +196,21 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 4. Supply the Deliverable Guideline, complete scoped subject knowledge, instruction-bearing Closed Minutes, constraints and supporting sources.
 5. The Child determines substantive revisions, wording, organization and permitted methods.
 6. The Child authors the Deliverable, performs its own QA and returns the complete candidate.
-   For a text Deliverable, the Child's own QA includes writing checking under the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.1.
+   For a text Deliverable, the Child's own QA includes C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill.
 7. Sub-agents do not modify the Job Record.
-8. Review the entire candidate at every submission.
-   Review it against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
+8. At every submission, a reviewer Sub-agent runs C4 Content and fidelity check of the quality-check Skill on the entire candidate.
+   It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
+   Check its report as the Parent under the quality-check Skill Section 2 item 5.
 9. A FAIL requires specific feedback.
 10. Allow at most five Child retries after the initial submission.
 11. After five failed retries, report the unpassed outcome for the user's decision.
 12. Do not assume the Child's substantive authorship.
-13. Watch each Sub-agent's context size under the Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
+13. Run Sub-agents under the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9. Its context size Rule applies to each Sub-agent.
 
 When genuine Sub-agents are unavailable:
 
 1. The Parent authors the Deliverable.
-2. It performs a separate complete review pass, including writing checking with the mechanical scan.
+2. It performs a separate complete review pass, including C1 Writing checking with the mechanical scan.
 3. It labels the work as not delegated in the Job Record.
 
 Never represent a simulated Child as genuine delegation.
@@ -240,7 +241,7 @@ Past choices may inform nonbinding advisory Proposals.
    An edit record holds the item, the time, the User's words and the change.
 5. Add a remark to the edit record when its change differs from an earlier decision.
 6. The item is complete when the user says that it is OK.
-   After the user's OK, run no further writing checking unless the user asks.
+   After the user's OK, run no further C1 Writing checking unless the user asks.
 7. An edit record is not a Learning Candidate. Do not capture edit records as Experience.
    Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
 
@@ -251,7 +252,8 @@ Past choices may inform nonbinding advisory Proposals.
    - Every report that a Sub-agent returns, such as research, review, QA and test reports.
    - Your own research and reports that later work can use.
    - Valuable information from discussion with the user.
-3. Record the content itself. A local path or a short summary alone does not preserve it.
+3. Record the content itself: the full report, or the parts you choose, such as a table of the reviewed items.
+   A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
 4. Record each report when you receive it (storage operation 4).
    Record discussion with the user as it happens, as far as practical.
@@ -262,7 +264,8 @@ Past choices may inform nonbinding advisory Proposals.
 
 Complete these steps in order:
 
-1. Run the save checks in the [workflow-qa](../workflow-qa/SKILL.md) Skill Section 2.2 on each saved Deliverable.
+1. For a Deliverable that Sub-agents made in several steps, run C6 Whole-result check after the last step, before C2.
+   Run C2 Save check of the [quality-check](../quality-check/SKILL.md) Skill on each saved Deliverable.
    Verify their Job Record entries.
 2. Verify that every item is complete under Section 11. Verify the complete final Job Record.
 3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time.

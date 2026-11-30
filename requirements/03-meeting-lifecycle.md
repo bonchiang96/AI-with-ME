@@ -137,7 +137,7 @@ Return to the [Requirements Overview](README.md).
 
 4. **Persistence checkpoints.** At the end of each Agenda item, save and verify all accepted outcomes in the Meeting Record.
    Intermediate saving within an Agenda item is discretionary.
-   The Meeting Record's persistence and QA boundary follows [Quality Section 1.1](06-quality.md#1-deliverable-quality-and-independent-qa).
+   The Meeting Record's persistence and QA boundary follows [Quality Section 1.1](06-quality.md#1-quality-checks).
 
 5. **Learning Candidates.** Record each user correction or stated success as a Learning Candidate in the Meeting Record when it happens.
    Learning Candidates follow [Records, Messaging and Experiences Section 3.6](05-records-messaging-and-experiences.md#3-experience-learning).
@@ -204,9 +204,9 @@ Return to the [Requirements Overview](README.md).
    4. Complete approved Post-Meeting Actions under [Section 4.3](#4-post-meeting-actions).
    5. Compile the Final Minutes under [Section 3.2](#3-closing-and-handoff).
    6. Record the actual Closing Time consistently in Minutes and the Meeting Record.
-   7. Run writing checking on the Final Minutes in their final version under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
+   7. Run C1 Writing checking on the Final Minutes in their final version under [Quality Section 1.4](06-quality.md#1-quality-checks).
    8. Close the record with storage operation 8. The Final Minutes and the closed Meeting Record reach System storage.
-   9. Run the save checks on the saved Final Minutes under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
+   9. Run C2 Save check on the saved Final Minutes under [Quality Section 1.5](06-quality.md#1-quality-checks).
    10. Add the index row under [Section 3.4](#3-closing-and-handoff).
    11. Clean the Meeting's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
@@ -339,7 +339,7 @@ Return to the [Requirements Overview](README.md).
    Preserve their respective meaning under [Section 2.3](#2-discussion-and-outcomes).
    Final Minutes record their Meeting Record Locator.
    Final Minutes use Strict Mode under [Global Writing Rules](global-writing-rules.md).
-   They must pass full Content, Writing and Formatting verification under [Quality Section 1](06-quality.md#1-deliverable-quality-and-independent-qa).
+   They must pass C1 Writing checking and C2 Save check, which includes C3 Formatting check, under [Quality Section 1](06-quality.md#1-quality-checks).
 
 5. **Minutes organization.** The Meeting Agent determines the internal subject grouping, heading hierarchy, order and presentation.
    Organize Final Minutes by related subject matter without requiring Agenda chronology.
@@ -364,7 +364,7 @@ Return to the [Requirements Overview](README.md).
    These records need no user acceptance.
    Rationale: every action and edit of a Sub-agent must have a record.
 
-   The record holds the report content itself. A local path or a short summary alone does not preserve it.
+   The record holds the report content itself: the full report or the parts the Parent chooses, under [Quality Section 1.3](06-quality.md#1-quality-checks). A local path alone does not preserve it.
    The agreed Plan and the user's input at each pause point are recorded as Decisions.
    Sub-agents do not modify the Meeting Record.
    The Sub-agents' working files stay in the Meeting's working folder.
@@ -376,7 +376,8 @@ Return to the [Requirements Overview](README.md).
    2. Work through the Agenda items in the way of working under [Section 6.1](#6-meeting-job).
    3. A missing substantive decision is discussed in the Meeting and recorded as a Decision.
    4. Save each accepted Deliverable in its agreed place.
-      Run the save checks under [Quality Section 1.3](06-quality.md#1-deliverable-quality-and-independent-qa).
+      For a Deliverable made in several steps, run C6 under [Quality Section 1.9](06-quality.md#1-quality-checks) after the last step, before C2.
+      Run C2 Save check under [Quality Section 1.5](06-quality.md#1-quality-checks).
    5. Record each accepted Deliverable as an Action with its exact location and outcome.
 
    The user reviews the Deliverable at pause points and in review Agenda items.
@@ -391,11 +392,11 @@ Return to the [Requirements Overview](README.md).
    3. A review Decision authorizes its edit.
    4. Until the Meeting closes, the review Decisions stand in for the consolidated Guideline.
    5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
-   6. Each accepted edited Deliverable is saved and passes the save checks.
+   6. Each accepted edited Deliverable is saved and passes C2 Save check.
    7. Each edit round is recorded with its time, Decision reference, instruction and Sub-agent report content.
    8. The review ends when the user says the Deliverable is OK.
       Ask whether this version is the Stable version. Record the answer as a Decision.
-   9. After the user's OK, no further writing checking runs unless the user asks.
+   9. After the user's OK, no further C1 Writing checking runs unless the user asks.
 
    Review Decisions reach the Guideline through the Closed Minutes at post-closure consolidation under [Section 3.7](#3-closing-and-handoff).
 

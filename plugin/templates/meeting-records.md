@@ -45,6 +45,11 @@
    Chapter 1 holds the Metadata items.
    Chapter 2 also records each matter chosen for Future Topics, with its Ref and From values.
 
+   Write each Decision and each Learning Candidate as one numbered item.
+   Write its details, User's words, Rationale and Design Intent below it as indented bullets.
+   Align each bullet with the start of the item text.
+   Indent 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
+
    Agenda items that make a Deliverable hold the agreed Plan and every Sub-agent report as content.
    They also hold each pause-point Decision and each accepted Deliverable as an Action.
    Sub-agent reports enter the record without user acceptance.

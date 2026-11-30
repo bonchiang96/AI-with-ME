@@ -1,7 +1,7 @@
 {
   "name": "ai-with-me",
   "displayName": "AI with ME - Operating Framework",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "description": "AI with ME - Operating Framework. A documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. Meeting, Execution and Service Agents, Workflows, rules and templates. Requires Google Drive for discovery, and Google Docs or GitHub for System storage.",
   "author": {
     "name": "Rocher Lee"
