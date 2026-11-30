@@ -1,7 +1,7 @@
 ---
 name: workflow-business-document
 description: The standard AI with ME Business Document Development Workflow. Covers proposals, plans, policies, resolutions, letters, emails and other business documents. Takes each document from brief and sources through numbered full drafts with QA and user review to a Stable version. Use when the user selects the Business Document Workflow for a Task.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Business Document Development Workflow

@@ -1,7 +1,7 @@
 ---
 name: execution-in-meeting
 description: The AI with ME Execution in Meeting guideline. Suggests how a Meeting Agent makes a Deliverable with its own Sub-agents inside a Meeting. Covers the suggested Agenda, the Plan, how Sub-agents divide the work, AI review and human review. Use in a Meeting Job when the Deliverable Guideline sets no way of working.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Execution in Meeting guideline

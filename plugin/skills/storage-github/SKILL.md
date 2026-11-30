@@ -1,7 +1,7 @@
 ---
 name: storage-github
-description: The AI with ME storage module for a System whose storage is a GitHub repository. Implements the fifteen storage operations with git and the gh CLI. Covers the partial clone, the Write rule, active records and key claims, Verify against origin/main, review copies and assets in Google Drive. Load it at entry when the Storage Rules of System Rules name GitHub as the System storage.
-compatibility: Requires git and the gh CLI with a writable file system, or a GitHub connector. Also requires Google Drive and Google Docs for discovery, review copies and assets. The Plugin does not ship the connectors.
+description: The AI with ME storage module for a System whose storage is a GitHub repository. Implements the fifteen storage operations with git and the gh CLI. Covers the partial clone, the Write rule, active records and key claims, Verify against origin/main, and assets and review copies in Google Drive. Covers review by GitHub permalink. Load it at entry when the Storage Rules of System Rules name GitHub as the System storage.
+compatibility: Requires git and the gh CLI with a writable file system, or a GitHub connector. Also requires Google Drive and Google Docs for assets and for a Google Doc review copy that the user asks for. The Plugin does not ship the connectors.
 ---
 
 # Storage module: GitHub
@@ -11,7 +11,7 @@ The module stays loaded for the whole Conversation.
 Every Lifecycle and Workflow calls the operations below by number and name.
 Each Section number is the number of its operation.
 
-The System storage is the repository that Storage Rules rule 2 names. Every Agent works on the branch `main`.
+The System storage is the repository that the entry finds. Storage Rules rule 2 names it. Every Agent works on the branch `main`.
 The repository holds every System resource as Markdown: System Rules, System Context, Knowledge Bases, identity folders, records and Deliverables in System storage.
 The repository root file `System_Rules.md` holds every active rule.
 
@@ -19,18 +19,18 @@ The Google Drive folder “AI with me” holds only two kinds of resources:
 
 1. The Doc “System Rules”. It states that the System storage is GitHub and names the repository.
 2. One folder per Agent Key. It has two uses:
-   - Review copies under Section 13. Each is a copy of a draft, and the draft in the repository is its authority.
    - Assets under Section 11.2 item 4. An asset is a binary file of the Identity, such as an image, a subtitle (.srt) file or an SVG. Google Drive is its authority.
+   - A Google Doc review copy under Section 13, when the user asks for one. The draft in the repository is its authority.
 
-   The Agent creates the folder when the Identity first needs a review copy or holds assets.
+   The Agent creates the folder when the Identity first holds assets or needs a Google Doc review copy.
 
 A page is one Markdown file inside a record folder, such as one Meeting in `03-Meeting_Records/`.
 A resource without pages is one Markdown file.
 
 ## 1. Access check
 
-1. **Google.** Confirm a real read of the folder “AI with me” and its System Rules Doc.
-   Section 13 also needs to create Docs in the Agent Key folder.
+1. **Google.** Check Google access only when an asset or a Google Doc review copy is needed.
+   Then confirm a real read of the folder “AI with me”. A review copy also needs Doc creation in the Agent Key folder.
 2. **Read.** Run `git ls-remote <repository URL>`, or read `System_Context.md` through a connector.
 3. **Write.** `gh api repos/<owner>/<repo> --jq .permissions.push` returns `true`, or the first push succeeds.
 4. **Tools.** Use git with the gh CLI. Run `gh auth login`, or use a `GH_TOKEN` from the host. Then run `gh auth setup-git`.
@@ -252,18 +252,30 @@ Read a resource's Operating Guide before you write the resource. It states the f
 Run this operation wherever a Lifecycle or Workflow shows a text draft to the user.
 
 1. Save the draft in its agreed place and push it. The draft in its agreed place is the authority.
-2. When the folder “AI with me” has no folder for this Agent Key, create it.
-3. Create a Google Doc in `AI with me/<agent-key>/`.
-   - Name: `<record name> — <Deliverable> — <draft>`.
-   - First line: `Review copy. Authority: <Locator>, commit <short hash>.`
-   - Body: the draft, converted from Markdown.
-4. Give the user the link.
-5. The user reviews in the way agreed at the time: instructions in the Conversation, comments, or edits in the Doc.
-   Whether the Agent reads Doc edits back is agreed with the user at that time.
-6. Each agreed change is applied to the draft in its agreed place. It is pushed and recorded as the Lifecycle states.
-7. A record never cites a review copy.
-8. After the agreed changes of the review are committed and pushed, move the Doc to the Google Drive trash.
-9. A Deliverable in Google Drive is reviewed in place. A non-text Deliverable is reviewed in its own form.
+2. Give the user the GitHub permalink of the file at the pushed commit:
+
+   ```
+   https://github.com/<owner>/<repo>/blob/<commit hash>/<path>
+   ```
+
+   Rationale: the permalink locks the version that the Agent pushed.
+3. The user opens the link to review the file. The user gives changes in the Conversation.
+4. Apply each agreed change to the draft in its agreed place. Push it and record it as the Lifecycle states.
+5. After the push, give the user the new permalink.
+6. A Deliverable in another GitHub repository is reviewed by its permalink in the same way.
+7. **Google Doc review copy.** Make a Google Doc review copy only when the user asks for one.
+   1. When the folder “AI with me” has no folder for this Agent Key, create it.
+   2. Create a Google Doc in `AI with me/<agent-key>/`.
+      - Name: `<record name> — <Deliverable> — <draft>`.
+      - First line: `Review copy. Authority: <Locator>, commit <short hash>.`
+      - Body: the draft, converted from Markdown.
+   3. Give the user the link.
+   4. The user reviews in the way agreed at the time: instructions in the Conversation, comments, or edits in the Doc.
+      Whether the Agent reads Doc edits back is agreed with the user at that time.
+   5. Apply each agreed change to the draft under item 4.
+   6. A record never cites a Google Doc review copy.
+   7. After the agreed changes of the review are committed and pushed, move the Doc to the Google Drive trash.
+8. A Deliverable in Google Drive is reviewed in place. A non-text Deliverable is reviewed in its own form.
 
 ## 14. Workspace cleanup
 
@@ -271,7 +283,7 @@ Run this operation wherever a Lifecycle or Workflow shows a text draft to the us
 2. Delete the working folder of the Meeting or Job with the files generated in it.
    Examples are media renders, Sub-agent reports, Feed copies and clones of other repositories.
 3. Keep the clone `_hub/` for the next Conversation. Confirm that it is clean and pushed under Section 9.
-4. Every review Doc of a finished review is in the Google Drive trash under Section 13 item 8. Assets stay in the Agent Key folder.
+4. Every Google Doc review copy of a finished review is in the Google Drive trash under Section 13 item 7. Assets stay in the Agent Key folder.
 
 ## 15. Create System
 
@@ -292,4 +304,4 @@ The Bootstrap Post-Meeting Actions have created the folder “AI with me” and 
 5. Verify every file under Section 10.
 
 Identity creation happens wholly in the repository. Nothing is created in Google for it.
-The Agent Key folder appears when the Identity first needs a review copy or holds assets.
+The Agent Key folder appears when the Identity first holds assets or needs a Google Doc review copy.

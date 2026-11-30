@@ -102,8 +102,9 @@ Return to the [Requirements Overview](README.md).
    - Local environments.
    - Future independent AI execution.
 
-2. **System Root.** Discovery starts in the central Google Drive folder named “AI with me”.
-   The System Root is that folder in a Google Drive System and the repository root in a GitHub System.
+2. **System Root.** The fast entry under [System, Identity and Entry Section 1.18](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup) finds the System Root.
+   In a Google Drive System, the System Root is the Google Drive root folder. Its default name is “AI with me”.
+   In a GitHub System, the System Root is the repository root.
    The System Root must provide access to:
 
    - Central System Context.
@@ -114,7 +115,7 @@ Return to the [Requirements Overview](README.md).
 
    Environment System Rules govern their actual storage structure.
    Local environments must use this central Root rather than create another System Root.
-   In a GitHub System, the folder “AI with me” holds only System Rules and the Agent Key folders. An Agent Key folder holds review copies and assets. A review copy is trashed after the agreed changes are committed. An asset stays in Google Drive.
+   In a GitHub System, the folder “AI with me” holds only System Rules and the Agent Key folders. An Agent Key folder holds assets, and a Google Doc review copy when the user asks for one. A review copy is trashed after the agreed changes are committed. An asset stays in Google Drive.
    This follows [System Storage Section 1.6](09-system-storage.md#1-storage-choice-and-discovery).
    Bootstrap follows [System, Identity and Entry Section 1.2](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 

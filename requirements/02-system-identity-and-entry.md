@@ -10,8 +10,8 @@ Return to the [Requirements Overview](README.md).
       Read the version in the folder that each Skill reports when it loads, and follow the newest copy.
       Read it again before each later stage, such as Closing.
       Rationale: the host can keep an older and a newer Plugin folder side by side and can re-sync during a Conversation.
-   2. Locate the central Google Drive folder named “AI with me”.
-   3. Read the System Rules Doc in that folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
+   2. Find the System storage through the fast entry under [Section 1.18](#1-identity-selection-and-governed-setup).
+   3. Read the System Rules Doc in the Google Drive root folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
    4. Load the storage module that its Storage Rules name.
    5. Run the access check of that module.
    6. Open System Context and the active System Rules.
@@ -22,7 +22,7 @@ Return to the [Requirements Overview](README.md).
    Reuse existing accessible resources.
    Confirm absence before initiating Bootstrap under [Section 1.2](#1-identity-selection-and-governed-setup).
 
-2. **Bootstrap.** When the central folder is confirmed absent, the General Meeting Agent holds a Bootstrap Meeting.
+2. **Bootstrap.** When the System is confirmed absent, the General Meeting Agent holds a Bootstrap Meeting.
    It uses the Agent Key `general-meeting` from the start.
    Use the normal Meeting Lifecycle.
    Explain the proposed:
@@ -159,6 +159,27 @@ Return to the [Requirements Overview](README.md).
 
 17. **Local Bootstrap.** Local Bootstrap must establish missing Local System Rules and required working paths only.
     Central Identity and Context authority remain governed by [Foundation Section 2.3](01-foundation.md#2-governance-resources-and-dependencies) and [Foundation Section 3.1](01-foundation.md#3-identity-context).
+
+18. **Fast entry.** The fast entry finds the System storage and its repository or root folder at entry step 2 under [Section 1.1](#1-identity-selection-and-governed-setup).
+
+    1. When the Project instruction names the System storage, the Agent uses it.
+       Otherwise the Agent asks the user whether the System storage is Google Drive or GitHub.
+    2. **GitHub.** The Agent uses the repository that the Project instruction names. Otherwise it proposes two choices:
+       - The default repository `<owner>/AI-with-me`.
+       - A custom repository `<owner>/<repo>` that the user names.
+
+       The owner of the default repository is the user's own GitHub account.
+       The Agent loads storage-github. Entry continues at Section 1.1 step 5.
+       Step 6 reads `System_Rules.md` and `System_Context.md` under storage operation 2.1.
+    3. **Google Drive.** The Agent uses the folder that the Project instruction names. Otherwise it proposes two choices:
+       - The default root folder “AI with me”.
+       - A custom folder name that the user gives.
+
+       The Agent locates that folder in Google Drive. Entry continues at Section 1.1 step 3.
+    4. **The user does not know.** The Agent locates the Google Drive folder named “AI with me”. Entry continues at Section 1.1 step 3.
+
+    Rationale: a GitHub System reads its rules straight from the repository. Entry is faster and the context is smaller.
+    GitHub repository names hold no spaces, so the default repository name is `AI-with-me`.
 
 ## 2. Agent responsibilities, stage words and Workflows
 

@@ -1,7 +1,7 @@
 ---
 name: knowledge-base
 description: Discovers, creates, consolidates and maintains AI with ME scoped Knowledge Bases and Deliverable Guidelines, and runs Experience search, Learning Candidates and Experience capture. Covers semantic routing of Closed Minutes and the routing test for Experiences. Also covers the Knowledge Base folder 00 Operating Guide with its Index, and the Identity Context Knowledge Bases Chapter. Use when a Lifecycle needs subject knowledge, post-closure consolidation, a Deliverable Guideline or Experience learning.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Knowledge Base

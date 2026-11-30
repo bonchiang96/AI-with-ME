@@ -1,7 +1,7 @@
 ---
 name: meeting-agent
 description: The common Meeting Agent Lifecycle of AI with ME. Runs a Meeting from NEW MEETING through Agenda, discussion, CLOSE MEETING, Post-Meeting Actions, Final Minutes, indexing and Handoff. Covers the Meeting Job, where a Meeting makes a Deliverable with its own Sub-agents. Covers Identity definition and setup by the General Meeting Agent. Use after the ai-with-me entry Skill when the selected Identity has the Meeting Agent Role.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Meeting Agent

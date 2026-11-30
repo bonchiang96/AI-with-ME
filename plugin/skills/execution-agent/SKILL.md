@@ -1,7 +1,7 @@
 ---
 name: execution-agent
 description: The common Execution Agent Lifecycle of AI with ME. Runs a Job from NEW JOB through Scope confirmation, Job Record, Execution Plan, PROCEED EXECUTION, Sub-agent authoring and review, completion, indexing and Completion Notices. Use after the ai-with-me entry Skill when the selected Identity has the Execution Agent Role.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Execution Agent

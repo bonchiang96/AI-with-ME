@@ -1,7 +1,7 @@
 ---
 name: quality-check
 description: The AI with ME quality checks. Defines checks C1 to C6, from writing checking and save checks to fidelity, reader and whole-result checks. Each check states what it covers, who performs it, its steps and how its result is recorded. Use at every Lifecycle or Workflow step that names a check, and whenever a Job or item needs a check.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Quality Check

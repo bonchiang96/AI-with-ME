@@ -7,7 +7,7 @@
    Routine progress belongs in its owning records or current Identity references.
 
 2. **Names.** It resides in the System Root.
-   - Google Drive: the file name is System Context. The System Root is the Google Drive folder named “AI with me”.
+   - Google Drive: the file name is System Context. The System Root is the Google Drive root folder. Its default name is “AI with me”.
    - GitHub: the file name is `System_Context.md`. The System Root is the repository root.
 
 3. **Metadata.** The file needs no metadata beyond its title.

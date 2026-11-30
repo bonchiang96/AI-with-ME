@@ -1,7 +1,7 @@
 ---
 name: workflow-qa
 description: The AI with ME Independent QA Workflow. Defines how the executing Agent runs an independent, complete and objective QA Job with PASS, FAIL or Unable to Verify results. Uses the quality-check Skill for fidelity inspection and reporting. Use when the user requests a QA Job.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Independent QA Workflow

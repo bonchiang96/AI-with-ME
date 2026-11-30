@@ -12,7 +12,7 @@ Every Lifecycle and Workflow calls the operations below by number and name.
 Each Section number is the number of its operation.
 
 Google Drive / Docs is the authority for governance, records, indexes and inbox messages.
-The System Root is the Google Drive folder named “AI with me”.
+The System Root is the Google Drive folder that the entry finds. Its default name is “AI with me”.
 The Doc “System Rules” in that folder holds every active rule.
 
 A page is one Tab of a Google Docs file with Tabs.
@@ -34,7 +34,7 @@ Access restoration is left to your judgment within authorized Scope.
 
 ### 2.1 Read System Context
 
-Open the System Context Doc in the folder “AI with me”.
+Open the System Context Doc in the System Root.
 The entry flow has already read the System Rules Doc in the same folder.
 
 ### 2.2 Open workspace
@@ -151,7 +151,7 @@ Read a resource's Operating Guide before you write the resource. It states the f
 
 ### 11.2 Layout
 
-1. The folder “AI with me” holds System Rules, System Context, the Knowledge Base folder and one identity folder per Identity.
+1. The System Root holds System Rules, System Context, the Knowledge Base folder and one identity folder per Identity.
 2. Each identity folder is named by its Agent Key.
 
 ### 11.3 Locator

@@ -1,7 +1,7 @@
 ---
 name: service-agent
 description: The common Service Agent Lifecycle of AI with ME. Runs schedule-triggered or event-triggered work for one Meeting Identity without a person. Covers intake with the idle, blocked and executed outcomes, the Execution Plan from the Service Guideline and the proceed gate. Also covers Sub-agent execution, the fallback Handoff, the run log and the Job Record. Use after the ai-with-me entry Skill when the selected Identity has the Service Agent Role.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Service Agent

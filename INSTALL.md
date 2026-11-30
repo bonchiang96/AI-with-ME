@@ -74,12 +74,11 @@ The Codex CLI installs the Plugin in that environment, not in a ChatGPT account.
 
 ## 4. Dependencies
 
-The Plugin needs Google Drive access at run time for discovery.
 The System storage is Google Drive or GitHub, as System Rules name it.
 
 - A Google Drive System needs Google Drive and Google Docs access.
 - A GitHub System needs git and the gh CLI, or a GitHub connector, and push access to the System repository.
-  It also needs Google Docs access for review copies.
+  It needs Google Drive and Google Docs access for assets, and for a Google Doc review copy when you ask for one.
 
 The Plugin does not ship these connectors. Your host's integrations select the connector.
 Each Skill declares its need in its compatibility line.
@@ -91,9 +90,11 @@ It explains any missing connector, capability or permission and discusses the ne
 ## 5. After installation
 
 Start a Conversation and enter the System through the ai-with-me Skill. In Claude, type `/ai-with-me`.
-It locates the Google Drive folder named “AI with me” and reads System Rules there.
-It then loads the storage module that System Rules name.
-When that folder is confirmed absent, it starts Bootstrap.
+It uses the System storage that your Project instruction names, or asks you: Google or GitHub.
+For GitHub, it loads the GitHub storage module and reads System Rules from the repository.
+For Google, it reads System Rules in the root folder and loads the storage module that System Rules name.
+If you do not know the storage, it locates the Google Drive folder named “AI with me” and reads System Rules there.
+When the System is confirmed absent, it starts Bootstrap.
 
 ## 6. Updates
 

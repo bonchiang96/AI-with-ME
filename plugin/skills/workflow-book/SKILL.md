@@ -1,7 +1,7 @@
 ---
 name: workflow-book
 description: The standard AI with ME Book Development Workflow. Guides one Book from purpose, Book Idea and Ideal Reader through architecture and a rough manuscript. Continues through Author Review, Content Edit and Copy Edit to a finished Base Edition and later Language Editions. Use when the user selects the Book Workflow for a Task.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Book Development Workflow

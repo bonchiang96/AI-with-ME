@@ -90,7 +90,7 @@ A Service Agent sends no notice for a normal run. When you ask, its Meeting Agen
 | Dependency | Need | Purpose |
 | --- | --- | --- |
 | Claude or ChatGPT with plugin support | Required | Runs the Plugin and its sixteen Skills. |
-| Google Drive and Google Docs connectors | Required | Find the System in the folder **AI with me**. In a Google Drive System, they hold the System and every record. In a GitHub System, they hold review copies and assets. The Plugin does not ship them. |
+| Google Drive and Google Docs connectors | Required for a Google Drive System | In a Google Drive System, they hold the System and every record. In a GitHub System, they hold assets, and a Google Doc review copy when you ask for one. The Plugin does not ship them. |
 | git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
 | An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
 | GitHub, GitLab or another store | Optional | Holds a Deliverable when Google Drive does not fit it. |
@@ -124,14 +124,14 @@ Missing Google or GitHub access never blocks installation.
 
 ## Configuration
 
-Your settings live in **System Rules**. Every conversation starts at the System Rules Doc inside the Google Drive folder named **AI with me**. It names the System storage: Google Drive or GitHub. In a Google Drive System, that Doc holds every rule. In a GitHub System, it names the repository, and the repository file `System_Rules.md` holds every rule.
+Your settings live in **System Rules**. Every conversation starts with a fast entry. The Agent uses the System storage that your Project instruction names, or asks you: Google or GitHub. A GitHub System starts at the repository file `System_Rules.md`, which holds every rule. The default repository is `AI-with-me` in your own GitHub account. A Google Drive System starts at the System Rules Doc in its root folder, by default **AI with me**. That Doc holds every rule. If you do not know the storage, the Agent looks for the folder **AI with me** in Google Drive and reads System Rules there.
 
 The first run creates System Rules with starter rules for storage, documents, page names and the date format. Add your own rules there. They take priority over the Plugin.
 
 ## Quick start
 
-1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill looks for the **AI with me** folder, reads System Rules and checks access to your System storage.
-2. If the folder does not exist, a first Meeting builds the System with you. You choose Google Drive or GitHub as the System storage. It creates System Rules, System Context, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
+1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill finds your System storage through the fast entry, reads System Rules and checks access to your System storage.
+2. If the System does not exist, a first Meeting builds the System with you. You choose Google Drive or GitHub as the System storage. It creates System Rules, System Context, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
 3. Choose an Identity. Say `NEW MEETING` to a Meeting Agent or `NEW JOB` to an Execution Agent.
 4. Keep one Identity per conversation. To work as another Identity, start a new conversation.
 

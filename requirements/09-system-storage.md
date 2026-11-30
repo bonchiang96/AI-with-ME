@@ -11,9 +11,10 @@ Return to the [Requirements Overview](README.md).
 2. **Authority.** System storage is the authority for governance, records, indexes and inbox messages.
    Every Lifecycle, flow and Workflow works the same way in both storages under [Requirements Overview Section 2.11](README.md#2-binding-non-functional-requirements).
 
-3. **Discovery.** Discovery always starts in the Google Drive folder named “AI with me”.
-   The Agent reads the Doc “System Rules” in that folder. Its Storage Rules name the System storage.
-   Rationale: opening a Google Drive folder is the simplest entry and needs no setup.
+3. **Entry.** The fast entry finds the System storage under [System, Identity and Entry Section 1.18](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
+   A GitHub entry reads `System_Rules.md` and `System_Context.md` directly from the repository.
+   A Google Drive entry reads the Doc “System Rules” in the root folder. Its Storage Rules name the System storage.
+   When the user does not know the storage, entry starts in the Google Drive folder named “AI with me”.
 
 4. **System Rules as navigation.** In a Google Drive System, the System Rules Doc holds every active rule.
    In a GitHub System, the System Rules Doc states only that the storage is GitHub and names the repository.
@@ -26,10 +27,10 @@ Return to the [Requirements Overview](README.md).
 
    1. The System Rules Doc.
    2. One folder per Agent Key. It has two uses:
-      - Review copies under [Section 4.9](#4-github-storage).
       - Assets: binary files of the Identity, such as images, subtitle (.srt) files and SVG files. Google Drive is their authority. A Deliverable or record in the repository links to an asset by its Google Drive Locator.
+      - A Google Doc review copy under [Section 4.9](#4-github-storage), when the user asks for one.
 
-   An Agent Key folder is created when its Identity first needs a review copy or holds assets.
+   An Agent Key folder is created when its Identity first holds assets or needs a Google Doc review copy.
    Identity creation happens wholly in the repository. Nothing is created in Google for it.
    Every other resource lives in the repository. Examples are System Context, Knowledge Bases and all records.
 
@@ -191,12 +192,18 @@ Return to the [Requirements Overview](README.md).
    A Service Job takes the next key.
 
 9. **Review copy.** A text draft shown to the user is saved and pushed in its agreed place first. That draft is the authority.
-   The Agent creates a Google Doc copy in `AI with me/<agent-key>/` and gives the user the link.
+   The Agent gives the user the GitHub permalink of the file at the pushed commit: `https://github.com/<owner>/<repo>/blob/<commit hash>/<path>`.
+   The user opens the link to review the file. The user gives changes in the Conversation.
+   The Agent applies each agreed change to the draft in its agreed place and pushes it.
+   After the push, the Agent gives the user the new permalink.
+   A Deliverable in another GitHub repository is reviewed by its permalink in the same way.
+   Rationale: the permalink locks the version that the Agent pushed.
+
+   The Agent makes a Google Doc review copy in `AI with me/<agent-key>/` only when the user asks for one.
    How the user reviews the copy, and whether the Agent reads Doc edits back, is agreed with the user at the time.
-   Every agreed change reaches the draft in its agreed place. A record never cites a review copy.
+   Every agreed change reaches the draft in its agreed place. A record never cites a Google Doc review copy.
    After the agreed changes are committed and pushed, the Agent moves the review Doc to the Google Drive trash.
    Assets are originals. They stay in the Agent Key folder.
-   Rationale: many commits make GitHub inconvenient for user review. Google Docs suits review.
 
 10. **Sync and Verify.** Every Write is pushed, so every save is also a sync.
     SYNC ME confirms that the clone is clean and that nothing is unpushed.
@@ -212,5 +219,6 @@ Return to the [Requirements Overview](README.md).
     Rationale: generated working files take space. Their valuable content is already in the records and Deliverables.
 
 13. **Access.** A GitHub System needs git and the gh CLI, or a GitHub connector, and push access to `main`.
+    The Agent checks Google access only when an asset or a Google Doc review copy is needed.
     A clone needs a writable file system that lasts for the Conversation, such as a cloud session or a scheduled-run container.
     An Agent without a clone writes through the GitHub API or a connector under [Section 4.7](#4-github-storage).

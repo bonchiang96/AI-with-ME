@@ -12,8 +12,7 @@ Return to the [Requirements Overview](README.md).
 
    Execution surfaces may use their own Working Documents and assets. Plugin packaging alone does not establish native operation on every host.
 
-2. **Connectors.** Every participating environment must have Google Drive access for discovery.
-   It must also have the access that the System's storage module states under [System Storage Section 2](09-system-storage.md#2-storage-operations-and-modules).
+2. **Connectors.** Every participating environment must have the access that the System's storage module states under [System Storage Section 2](09-system-storage.md#2-storage-operations-and-modules).
    Host-specific integrations and System Rules select the actual connector.
    Local integration selections remain environment-specific.
    Local Agents use the inbox under [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging). The AI must assess required setup and permissions according to its actual environment.

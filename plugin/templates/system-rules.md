@@ -7,15 +7,16 @@
    Chapter 4 holds the Local System Rules for local working.
    System Rules take priority over the Plugin.
 
-   The Doc “System Rules” in the Google Drive folder “AI with me” is the entry point of every Conversation.
+   The Doc “System Rules” in the Google Drive root folder is the entry point of a Conversation that starts in Google Drive.
+   The default name of the root folder is “AI with me”.
    Its Storage Rules name the System storage.
    - Google Drive System: this Doc holds every active rule.
    - GitHub System: this Doc holds only Chapter 1 and Storage Rules rules 1 and 2. The repository file `System_Rules.md` holds every active rule.
 
-   In a GitHub System, the folder “AI with me” holds only this Doc and one folder per Agent Key. The Agent Key folder holds review copies and assets. The Agent trashes a review copy after the agreed changes are committed. An asset stays in Google Drive.
+   In a GitHub System, the folder “AI with me” holds only this Doc and one folder per Agent Key. The Agent Key folder holds assets, and a Google Doc review copy when the user asks for one. The Agent trashes a review copy after the agreed changes are committed. An asset stays in Google Drive.
 
 2. **Names.**
-   - Google Drive: the file name is System Rules. It resides in the Google Drive folder named “AI with me”.
+   - Google Drive: the file name is System Rules. It resides in the System Root. The default name of the System Root is “AI with me”.
    - GitHub: the Doc System Rules in “AI with me”, and the file `System_Rules.md` in the repository root.
 
 3. **Metadata.** The file needs no metadata beyond its title.

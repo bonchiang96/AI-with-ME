@@ -1,7 +1,7 @@
 ---
 name: ai-with-me
-description: Starts every AI with ME Conversation. Locates the "AI with me" folder in Google Drive, reads System Rules and loads the storage module that System Rules name. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the folder is confirmed absent. Use at the start of every Conversation or when the user asks to enter the AI with ME System.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+description: Starts every AI with ME Conversation. Finds the System storage through the fast entry, from the Project instruction or the user. When the user does not know the storage, it uses the "AI with me" folder in Google Drive. Reads System Rules and loads the storage module. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the System is confirmed absent. Use at the start of every Conversation or when the user asks to enter the AI with ME System.
+compatibility: Requires the access that the System's storage module states. A Google Drive entry requires Google Drive. The Plugin does not ship the connectors.
 ---
 
 # AI with ME — System entry
@@ -11,7 +11,8 @@ compatibility: Requires Google Drive for discovery, and the access that the Syst
 This Skill brings each Conversation from its start to a selected, loaded Identity.
 The outcome is an Identity ready for NEW MEETING, NEW JOB or a Service Agent run.
 
-Flow, part 1: locate "AI with me" → read System Rules → load the storage module → access check → open System Context.
+Flow, part 1: fast entry finds the System storage → read System Rules → load the storage module → access check → open System Context.
+When the user does not know the storage, the fast entry uses the "AI with me" folder in Google Drive.
 Flow, part 2: select Identity → open Identity Context and index → open workspace → load Role Lifecycle → ready.
 
 ## 2. Rules for every reply
@@ -47,11 +48,13 @@ This applies to every Identity and every judgment.
 
 1. A System has one System storage for the whole System: Google Drive or GitHub. Identities do not choose separately.
 2. System storage is the authority for governance, records, indexes and inbox messages.
-3. Discovery always starts in Google Drive. Confirm Google Drive access by a real read of the folder “AI with me”.
+3. The fast entry under Section 5.1 finds the System storage.
+   A Google Drive entry confirms Google Drive access by a real read of the root folder.
 4. A storage module implements every storage operation:
    - [storage-google](../storage-google/SKILL.md) for Google Drive.
    - [storage-github](../storage-github/SKILL.md) for GitHub.
-5. Load the module that Storage Rules rule 1 of System Rules names. Load it through the host, such as the Skill tool.
+5. At a GitHub fast entry, load storage-github. Otherwise load the module that Storage Rules rule 1 of System Rules names.
+   Load the module through the host, such as the Skill tool.
    The module stays loaded for the whole Conversation.
 6. Use the loaded module for every storage operation. A Lifecycle names each operation by number and name.
    An example is "Write the Meeting Record (storage operation 4)".
@@ -87,11 +90,33 @@ Each resource's Operating Guide states its form and names. Storage operation 11 
 
 ## 5. Entry flow
 
+### 5.1 Fast entry
+
+The fast entry runs at step 2 of Section 5.2. It finds the System storage and its repository or root folder.
+
+1. When the Project instruction names the System storage, use it.
+   Otherwise ask the user whether the System storage is Google Drive or GitHub.
+2. **GitHub.** Use the repository that the Project instruction names. Otherwise propose two choices:
+   1. The default repository `<owner>/AI-with-me`. The owner is the user's own GitHub account.
+   2. A custom repository `<owner>/<repo>` that the user names.
+
+   Continue at step 5 of Section 5.2. Step 7 reads `System_Rules.md` and `System_Context.md` under storage operation 2.1.
+3. **Google Drive.** Use the folder that the Project instruction names. Otherwise propose two choices:
+   1. The default root folder “AI with me”.
+   2. A custom folder name that the user gives.
+
+   Locate that folder in Google Drive. Continue at step 3 of Section 5.2.
+4. **The user does not know.** Locate the Google Drive folder named “AI with me”. Continue at step 3 of Section 5.2.
+
+Rationale: a GitHub System reads its rules straight from the repository. Entry is faster and the context is smaller.
+
+### 5.2 Entry steps
+
 1. Check the Plugin version yourself. Do not ask the user.
    Read the version in the folder that each Skill reports when it loads. Follow the newest copy.
    Before each later stage, such as Closing, read the version in the current folder again.
    Rationale: the host can keep an older and a newer Plugin folder side by side. It can re-sync during a Conversation.
-2. Locate the central Google Drive folder named “AI with me”.
+2. Find the System storage through the fast entry under Section 5.1.
 3. When the folder holds a Doc named “Google System Rules” and none named “System Rules”, rename it to “System Rules”.
    Tell the user about the rename in one line.
 4. Read the System Rules Doc. Storage Rules rule 1 names the System storage.
@@ -142,10 +167,10 @@ Each Role Skill holds the flow of its stages.
 
 ## 7. Bootstrap
 
-Bootstrap runs only when the folder “AI with me” is confirmed absent.
+Bootstrap runs only when the System is confirmed absent.
 
 1. Inaccessibility alone does not prove absence.
-2. Resolve access or location uncertainty before creating another folder.
+2. Resolve access or location uncertainty before creating another System Root.
 3. The General Meeting Agent holds the Bootstrap Meeting under the [meeting-agent](../meeting-agent/SKILL.md) Lifecycle.
 4. It uses the Agent Key `general-meeting` from the start.
 5. It needs no Registry entry until Bootstrap registers it.

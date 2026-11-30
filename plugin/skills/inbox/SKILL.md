@@ -1,7 +1,7 @@
 ---
 name: inbox
 description: Reads, processes and sends AI with ME inbox messages. Covers Work Requests, Completion Notices and Information between registered Identities through each Identity's 02 Inbox. Use when an Agent Lifecycle reads its inbox at NEW MEETING or NEW JOB, or sends a Handoff or Completion Notice.
-compatibility: Requires Google Drive for discovery, and the access that the System's storage module states. The Plugin does not ship the connectors.
+compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
 # Inbox
