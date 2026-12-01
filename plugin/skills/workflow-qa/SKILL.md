@@ -14,6 +14,7 @@ Flow, part 2: inspection, usually by a Sub-agent → QA report → Completion No
 1. The user requests a QA Job through a Meeting or directly.
 2. The executing Agent runs it as a Job Scope under its Role Lifecycle, usually through a Sub-agent.
    The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 13 decides who executes.
+   The [sub-agents](../sub-agents/SKILL.md) Skill governs the Sub-agent.
 3. A QA Job may be review-only. It may run periodically.
 4. Assessments and reports must be independent, complete and objective.
 5. Inspect every approved item at the authorized depth.

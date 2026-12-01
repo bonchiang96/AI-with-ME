@@ -92,7 +92,7 @@ Return to the [Requirements Overview](README.md).
 
 5. **Execution.** The Service Agent performs only the work that the Service Guideline authorizes.
    It runs the tasks of the Plan through Sub-agents where the environment allows.
-   The Sub-agent context size Rule in [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework) applies.
+   The Sub-agents run under the [Sub-agents](guidelines/sub-agents.md) module.
    The Parent coordinates and performs a task itself only when a Sub-agent cannot.
    Each item has its own status.
 

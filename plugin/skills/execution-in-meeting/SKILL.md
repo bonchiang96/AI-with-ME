@@ -45,12 +45,12 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms of the [execution-agent](../execution-agent/SKILL.md) Skill Section 10 items 1 to 6.
-   Run the Sub-agents under the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9, including its context size Rule.
+   Run the Sub-agents under the [sub-agents](../sub-agents/SKILL.md) Skill.
 2. Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
 3. A reviewer Sub-agent should review each candidate under C4 Content and fidelity check of the [quality-check](../quality-check/SKILL.md) Skill.
    Do not redo the reviewer's review. Check its report as the Parent under the quality-check Skill Section 2 item 5.
    Rationale: your context holds the whole Meeting. A reviewer Sub-agent has a clean context.
-4. Send the worker each finding that you judge needs a fix. The reviewer then checks again.
+4. The worker and the reviewer run the worker and reviewer loop of the sub-agents Skill Section 4.
 5. At each pause point, show the worker's work to the user before any acceptance review (storage operation 13).
    Pass the user's input to the same worker. The worker continues.
 
@@ -74,7 +74,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 1. Turn each review Decision that changes the Deliverable into an edit instruction.
 2. Send the instruction to the original worker to continue, or to a new worker.
-   Choose between them under the Sub-agent context size Rule in the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9.
+   Choose between them under the sub-agents Skill Section 2.
 3. The Prompt carries the Deliverable Guideline, the current Deliverable and the review Decisions of this Meeting.
-4. A reviewer Sub-agent checks the edited candidate. It checks again after its findings are applied.
+4. A reviewer Sub-agent checks the edited candidate in the worker and reviewer loop of the sub-agents Skill.
 5. Continue with AI review and human review of the edited Deliverable.

@@ -250,6 +250,9 @@ Return to the [Requirements Overview](README.md).
 
 ## 4. Execution Parent and Sub-agents
 
+The [Sub-agents](guidelines/sub-agents.md) module governs every Sub-agent of the Execution Lifecycle.
+It covers context size, models, the loops, the loop maximum and the Feed of each round.
+
 1. **Substantive authorship.** When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
    Check actual creation and supervision capabilities.
    When the environment cannot create genuine Sub-agents:
@@ -322,7 +325,6 @@ Return to the [Requirements Overview](README.md).
    3. Return the complete candidate.
 
    Each Sub-agent Prompt uses [PROFIT + A](workflows/profit-a.md). The A is optional.
-   The Parent runs Sub-agents under [PROFIT + A Section 1.10](workflows/profit-a.md#1-profit--a-framework), including its context size Rule.
    The Parent gives each writing or reviewing Sub-agent the Global Writing Rules under PROFIT + A.
 
 6. **Independent review.** At every submission and revision, a reviewer Sub-agent runs C4 on the entire candidate under [Quality Section 1.7](06-quality.md#1-quality-checks).
@@ -335,7 +337,10 @@ Return to the [Requirements Overview](README.md).
    - [Global Writing Rules](global-writing-rules.md).
    - Applicable artifact quality rules.
 
-7. **Feedback and retries.** A FAIL requires specific feedback. Allow at most five Child retries after the initial submission. After five unsuccessful retries, report the unpassed outcome for the user's decision. The Parent must not assume the Child's substantive authorship.
+7. **Feedback and retries.** A FAIL requires specific feedback.
+   The Child and the reviewer run the worker and reviewer loop under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
+   The loop maximum and the user's decision after it follow [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum).
+   The Parent must not assume the Child's substantive authorship.
 
 8. **Acceptance gate.** Only a fully accepted candidate may proceed to:
 
@@ -351,7 +356,7 @@ Return to the [Requirements Overview](README.md).
    Past model choices and delivery methods may inform nonbinding advisory Proposals.
    Reasoning level and technical arrangements follow applicable user decisions and available capabilities.
 
-   The five-retry rule applies to genuine delegated execution.
+   The loop maximum applies to genuine delegated execution.
 
 ## 5. Job Record
 

@@ -29,6 +29,7 @@ Flow, part 2: select Identity → open Identity Context and index → open works
 6. Rules are fixed. The Global Writing Rules and the Global Communication Rules are Rules.
    A guideline tells you what you can do. Adapt it to the situation.
    How Sub-agents divide the work is guideline content, such as the number of workers and reviewers.
+   The [sub-agents](../sub-agents/SKILL.md) Skill governs every run of Sub-agents. It marks which of its items are Rules.
 
 ## 3. User authority
 

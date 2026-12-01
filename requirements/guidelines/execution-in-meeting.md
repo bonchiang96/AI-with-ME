@@ -49,14 +49,14 @@ Return to the [Requirements Overview](../README.md).
 
 1. **Workers.** Assign worker Sub-agents under the Plan.
    Use the Sub-agent mechanisms under [Execution Lifecycle Section 4](../04-execution-lifecycle.md#4-execution-parent-and-sub-agents).
-   [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) applies to every worker and reviewer, including the Sub-agent context size Rule.
+   Every worker and reviewer runs under the [Sub-agents](sub-agents.md) module.
    Each worker's Feed holds the Deliverable Guideline, the Closed Minutes, the Knowledge Base content and the current target resources.
 
 2. **Reviewer.** A reviewer Sub-agent should review each candidate under C4 in [Quality Section 1.7](../06-quality.md#1-quality-checks).
    The Parent does not redo the reviewer's review. It checks the report under [Quality Section 1.2](../06-quality.md#1-quality-checks).
    Rationale: the Parent's context holds the whole Meeting. A reviewer Sub-agent has a clean context.
 
-3. **Findings.** The Parent sends the worker each finding that it judges needs a fix. The reviewer then checks again.
+3. **Findings.** The worker and the reviewer run the worker and reviewer loop under [Sub-agents Section 4](sub-agents.md#4-loops).
 
 4. **Pause points.** At each pause point, show the worker's work to the user before any acceptance review.
    Pass the user's input to the same worker. The worker continues.
@@ -73,7 +73,7 @@ Return to the [Requirements Overview](../README.md).
 
 3. **Revision.** Each review Decision that changes the Deliverable becomes an edit instruction.
    Send it to the original worker or to a new worker.
-   The Sub-agent context size Rule in [PROFIT + A Section 1.10](../workflows/profit-a.md#1-profit--a-framework) decides which.
+   [Sub-agents Section 2](sub-agents.md#2-context-size) decides which.
    The Prompt carries the Deliverable Guideline, the current Deliverable and the review Decisions of the Meeting.
-   A reviewer Sub-agent checks the edited candidate. It checks again after its findings are applied.
+   A reviewer Sub-agent checks the edited candidate in the worker and reviewer loop under [Sub-agents Section 4](sub-agents.md#4-loops).
    Continue with AI review and human review of the edited Deliverable.

@@ -146,6 +146,7 @@ Return to the [Requirements Overview](README.md).
    3. Page names: date — Topic — key, such as 2026-10-27 — Plugin Build — J-0256.
    4. Date and time: YYYY-MM-DD HH:MM in 24-hour time with the time-zone abbreviation.
       An example is 2026-10-27 19:45 MYT.
+   5. Sub-agent loop maximum: the default is three rounds. The Parent agrees the maximum for a task with the user, mainly by quota.
 
    A GitHub System starts with these rules:
 
@@ -155,6 +156,7 @@ Return to the [Requirements Overview](README.md).
    4. Documents: Markdown with pipe tables.
    5. Page names: the names follow [System Storage Section 4.3](09-system-storage.md#4-github-storage), such as `2026-10-27-Plugin_Build-J-0256.md`.
    6. Date and time: the same rule as in a Google Drive System.
+   7. Sub-agent loop maximum: the same rule as in a Google Drive System.
 
    Local System Rules contents follow [Environments and Acceptance Section 2.2](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 

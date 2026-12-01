@@ -89,7 +89,7 @@ A Service Agent sends no notice for a normal run. When you ask, its Meeting Agen
 
 | Dependency | Need | Purpose |
 | --- | --- | --- |
-| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its sixteen Skills. |
+| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its seventeen Skills. |
 | Google Drive and Google Docs connectors | Required for a Google Drive System | In a Google Drive System, they hold the System and every record. In a GitHub System, they hold assets, and a Google Doc review copy when you ask for one. The Plugin does not ship them. |
 | git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
 | An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
@@ -112,7 +112,7 @@ The plugin is ready to use. It also syncs to Claude Code under the same account.
 
 1. Give ChatGPT the repository URL: `https://github.com/bonchiang96/AI-with-ME`.
 2. Ask it to create a private plugin with **Plugin Creator** from every file in the `plugin/` folder, keeping the folder structure.
-3. Check that the private plugin lists all sixteen Skills.
+3. Check that the private plugin lists all seventeen Skills.
 
 Do not use the Codex CLI for this. It installs into that environment, not your account.
 
@@ -126,7 +126,7 @@ Missing Google or GitHub access never blocks installation.
 
 Your settings live in **System Rules**. Every conversation starts with a fast entry. The Agent uses the System storage that your Project instruction names, or asks you: Google or GitHub. A GitHub System starts at the repository file `System_Rules.md`, which holds every rule. The default repository is `AI-with-me` in your own GitHub account. A Google Drive System starts at the System Rules Doc in its root folder, by default **AI with me**. That Doc holds every rule. If you do not know the storage, the Agent looks for the folder **AI with me** in Google Drive and reads System Rules there.
 
-The first run creates System Rules with starter rules for storage, documents, page names and the date format. Add your own rules there. They take priority over the Plugin.
+The first run creates System Rules with starter rules for storage, documents, page names, the date format and the Sub-agent loop maximum. Add your own rules there. They take priority over the Plugin.
 
 ## Quick start
 
@@ -143,6 +143,7 @@ The first run creates System Rules with starter rules for storage, documents, pa
 | Roles | `meeting-agent`, `execution-agent` |
 | Records and knowledge | `inbox`, `knowledge-base` |
 | Workflows | `workflow-book`, `workflow-business-document`, `workflow-qa`, `profit-a` |
+| Sub-agents | `sub-agents` |
 | Quality | `quality-check` |
 | Rules | `global-writing-rules`, `global-communication-rules` |
 | Guidelines | `execution-in-meeting` |

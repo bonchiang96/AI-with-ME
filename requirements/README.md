@@ -63,6 +63,7 @@ This Overview is the main file of the Requirements. It links every Requirements 
    A guideline tells the AI what it can do. The AI may adapt it to the situation.
    How Sub-agents divide the work is guideline content, not Rules.
    Examples are the number of workers and reviewers, whether the Parent reviews and when the user steps in.
+   The [Sub-agents](guidelines/sub-agents.md) module marks which of its requirements are Rules.
 
 ## 2. Binding Non-functional Requirements
 
@@ -123,6 +124,7 @@ These Non-functional Requirements bind relevant design and maintenance of:
    - Exhaustive recovery branches.
 
    Delegated acceptance review follows [Execution Lifecycle Section 4](04-execution-lifecycle.md#4-execution-parent-and-sub-agents).
+   Its loop maximum follows [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum).
 
 5. **AI behavior verification.** Individual AI behavior and choices may vary between executions.
 
@@ -202,9 +204,11 @@ The Requirements consist of this Overview and the files below. Each file links b
 13. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
 14. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
 15. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
+16. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the worker and reviewer loop, the worker and challenger loop, the loop maximum and the Feed of each round.
 
 The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.
+The Plugin packages the Sub-agents module as the sub-agents Skill.
 The Plugin packages [Quality Section 1](06-quality.md#1-quality-checks) as the quality-check Skill and Quality Section 2 as the workflow-qa Skill.
 The Plugin packages the two storage modules as the storage-google and storage-github Skills.
 

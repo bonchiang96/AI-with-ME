@@ -33,6 +33,7 @@ Return to the [Requirements Overview](README.md).
    The Parent checks that the reason behind each item in the report is correct, including the items the reviewer passed.
    The Parent judges whether to fix, skip or return to the writer each problem that the reviewer found.
    This judgment depends on the situation. The Plugin sets no fixed rules for it.
+   Reviewer and reader Sub-agents run under the [Sub-agents](guidelines/sub-agents.md) module. When a check runs a reviewer loop, the loop follows that module.
    Each check states what it checks, what it applies to, who performs it, its steps and how its result is recorded.
 
 3. **Common rules.** These rules apply to every check:

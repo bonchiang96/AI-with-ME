@@ -88,7 +88,7 @@ Use the storage module loaded at entry for every storage operation.
    Rationale: the Parent's context stays free of execution detail.
 3. The Service Guideline states how to assign Sub-agents, such as one Sub-agent for each item.
 4. Write each Sub-agent Prompt with the [PROFIT + A Framework](../profit-a/SKILL.md).
-   Watch each Sub-agent's context size under the Rule in the PROFIT + A Framework Section 9.
+   Run the Sub-agents under the [sub-agents](../sub-agents/SKILL.md) Skill.
 5. Sub-agents return their results to the Parent. They do not write the run log or the Job Record.
    Record each returned report under Section 8.2 item 7.
 6. Give each item its own status, such as success, failed or fallback. The Service Guideline may set the values.

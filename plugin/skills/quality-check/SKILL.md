@@ -40,6 +40,8 @@ The checks are:
    - Decide this judgment by the situation.
 6. Give each Sub-agent its Prompt under the [profit-a](../profit-a/SKILL.md) Skill.
    A Sub-agent that checks written content receives the Global Writing Rules under Section 7 of that Skill.
+7. Run each reviewer and reader Sub-agent under the [sub-agents](../sub-agents/SKILL.md) Skill.
+   When a check runs a reviewer loop, the loop follows that Skill.
 
 ## 3. Common rules
 

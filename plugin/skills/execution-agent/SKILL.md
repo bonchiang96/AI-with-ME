@@ -189,6 +189,9 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 
 ## 10. Parent and Sub-agents
 
+The [sub-agents](../sub-agents/SKILL.md) Skill governs every Sub-agent of this Lifecycle.
+It covers context size, models, the loops, the loop maximum and the Feed of each round.
+
 1. Check the actual Sub-agent creation and supervision capabilities.
 2. When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
 3. Write each Sub-agent Prompt with the [PROFIT + A Framework](../profit-a/SKILL.md) in Strict Mode. The A is optional.
@@ -202,10 +205,9 @@ A structure expressly prescribed in authoritative Minutes remains binding.
    It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
    Check its report as the Parent under the quality-check Skill Section 2 item 5.
 9. A FAIL requires specific feedback.
-10. Allow at most five Child retries after the initial submission.
-11. After five failed retries, report the unpassed outcome for the user's decision.
-12. Do not assume the Child's substantive authorship.
-13. Run Sub-agents under the [PROFIT + A Framework](../profit-a/SKILL.md) Section 9. Its context size Rule applies to each Sub-agent.
+10. The Child and the reviewer run the worker and reviewer loop of the sub-agents Skill Section 4.
+    The loop maximum and the user's decision after it follow the sub-agents Skill Section 5.
+11. Do not assume the Child's substantive authorship.
 
 When genuine Sub-agents are unavailable:
 

@@ -435,6 +435,8 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
    Making the Deliverable is one Agenda item. A review Agenda item may follow it.
    Section 7 item 15 sets when a Meeting can make a Deliverable.
 3. The Parent is this Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
+   The [sub-agents](../sub-agents/SKILL.md) Skill governs these Sub-agents.
+   It covers context size, models, the loops, the loop maximum and the Feed of each round.
 4. The Sub-agents share this Identity's Identity Context.
 5. When the Deliverable Guideline sets the way of working, follow its way.
    When the Deliverable Guideline sets no way of working, follow the [execution-in-meeting](../execution-in-meeting/SKILL.md) guideline.

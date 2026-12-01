@@ -353,6 +353,8 @@ Return to the [Requirements Overview](README.md).
    [Section 2.6](#2-discussion-and-outcomes) sets when a Meeting can make a Deliverable.
 
    The Parent is the Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
+   The [Sub-agents](guidelines/sub-agents.md) module governs these Sub-agents.
+   It covers context size, models, the loops, the loop maximum and the Feed of each round.
    The Sub-agents share the Identity's Identity Context.
 
    When the Deliverable Guideline sets the way of working, the Meeting Agent follows its way.

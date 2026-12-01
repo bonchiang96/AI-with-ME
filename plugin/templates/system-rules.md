@@ -29,8 +29,8 @@
    4. Local System Rules.
 
    Chapter 2 starts with the starter rules for the System storage, numbered in sequence.
-   - Google Drive System: System storage, Documents, Page names, and Date and time.
-   - GitHub System: System storage, Repository, Branch, Documents, Page names, and Date and time.
+   - Google Drive System: System storage, Documents, Page names, Date and time, and Sub-agent loop maximum.
+   - GitHub System: System storage, Repository, Branch, Documents, Page names, Date and time, and Sub-agent loop maximum.
 
    The user may add rules, such as a further inbox Type.
    Chapter 3 holds user overrides of the Global Communication Rules. Agents read them once at Conversation start.
@@ -68,6 +68,8 @@
      An example is `2026-10-27-Plugin_Build-J-0256.md`. An Agent Key keeps its registered form, such as `general-meeting`.
 6. **Date and time.** Write each date and time as YYYY-MM-DD HH:MM in 24-hour time.
    Add the time-zone abbreviation. An example is 2026-10-27 19:45 MYT.
+7. **Sub-agent loop maximum.** The default is three rounds.
+   The Parent agrees the maximum for a task with the user, mainly by quota.
 
 ## 3. User Communication Overrides
 
