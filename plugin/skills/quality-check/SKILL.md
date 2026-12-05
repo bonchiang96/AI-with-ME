@@ -34,10 +34,11 @@ The checks are:
 3. **New reader Sub-agent.** A Sub-agent that did not write the item. It reads only the final text, as the intended reader.
 4. **Reviewer Sub-agent.** A Sub-agent that did not write the item. It reviews the item against its sources and rules and returns a report.
 5. **Parent.** When a reviewer Sub-agent runs a check, the Parent does not redo that review.
-   The Parent makes sure that the delivered work has no problem.
+   The Parent does not read the delivered work itself. It judges the work through the reports.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets which reports.
    - Check that the reason behind each item in the report is correct. This includes the items the reviewer passed.
-   - Judge each problem that the reviewer found: fix it, skip it or return it to the writer.
-   - Decide this judgment by the situation.
+   - Judge whether each problem that the reviewer found is reasonable.
+     The writer must fix each reasonable problem. The check then runs again under Section 3 item 6.
 6. Give each Sub-agent its Prompt under the [profit-a](../profit-a/SKILL.md) Skill.
    A Sub-agent that checks written content receives the Global Writing Rules under Section 7 of that Skill.
 7. Run each reviewer and reader Sub-agent under the [sub-agents](../sub-agents/SKILL.md) Skill.

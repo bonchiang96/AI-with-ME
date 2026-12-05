@@ -20,9 +20,9 @@ Return to the [Requirements Overview](../README.md).
       - Skills.
       - Experience.
       - Domain knowledge.
-   2. **R — Result.** Define the exact deliverable or outcome the AI should produce.
+   2. **R — Result.** Define what the AI should produce: the exact deliverable or outcome, such as a video, an image or a report.
    3. **O — Objective.** Define why the task is necessary and what the Result should achieve.
-   4. **F — Feed.** Identify the source material the AI receives to perform the task.
+   4. **F — Feed.** Identify all the material the AI receives to perform the task.
       Feed is the material itself. It may include:
       - Data.
       - Documents.
@@ -30,8 +30,13 @@ Return to the [Requirements Overview](../README.md).
       - References.
       - Product information.
       - Previous outputs.
+      - Details, guidelines and criteria.
       - Other inputs.
-   5. **I — Insight.** Define how the Feed should be understood and how the Result should be shaped.
+
+      The Feed may state what each material is and what it holds.
+      The Feed must not plan the Sub-agent's work in detail.
+   5. **I — Insight.** Define how the material in the Feed should be used and how the Result should be shaped.
+      Insight also states who receives the Result, for what purpose, and its quality.
       Insight may include:
       - Audience.
       - Platform.
@@ -41,10 +46,15 @@ Return to the [Requirements Overview](../README.md).
       - Research findings.
       - Strategic direction.
       - Other interpretation.
-   6. **T — Template.** Define the final Result's:
-      - Structure.
-      - Format.
-      - Presentation.
+
+      Insight may give a direction for the steps, such as about three commands to use and what each does.
+      Insight must not fence how each step must be done.
+   6. **T — Template.** Define two parts:
+      1. **Output.** How the Result is presented, such as a file, a plan, data or code.
+         This covers the Result's structure, format and presentation.
+      2. **Report.** What the Sub-agent replies to the Parent after the work.
+
+   [Sub-agents Section 7](../guidelines/sub-agents.md#7-instruction-detail) sets where detail fits in a Sub-agent Prompt.
 
 4. **Feed Modes.** Use the applicable mode:
 

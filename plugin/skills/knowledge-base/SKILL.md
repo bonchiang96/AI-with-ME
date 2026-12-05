@@ -124,6 +124,7 @@ Experience is handled separately under Section 11.
    Several Identities write Knowledge Bases. Read the current version right before you write it.
 2. For Closed-Minutes-based work, also read the new verified Closed Minutes.
 3. Consolidate throughout the complete resource. Do not append. Keep every heading numbered.
+   A Sub-agent that consolidates receives the whole resource under the [sub-agents](../sub-agents/SKILL.md) Skill Section 7 item 3.
    Remove an Operating Guide Chapter that the Knowledge Base still holds. The folder 00 Operating Guide governs it.
 4. Retain all valid knowledge.
 5. Integrate newly confirmed subject matter.

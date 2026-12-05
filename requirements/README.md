@@ -62,7 +62,7 @@ This Overview is the main file of the Requirements. It links every Requirements 
 6. **Rules and guidelines.** Rules are fixed. The Global Writing Rules and the Global Communication Rules are Rules.
    A guideline tells the AI what it can do. The AI may adapt it to the situation.
    How Sub-agents divide the work is guideline content, not Rules.
-   Examples are the number of workers and reviewers, whether the Parent reviews and when the user steps in.
+   Examples are the number of workers and reviewers and when the user steps in.
    The [Sub-agents](guidelines/sub-agents.md) module marks which of its requirements are Rules.
 
 ## 2. Binding Non-functional Requirements

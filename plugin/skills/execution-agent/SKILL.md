@@ -12,7 +12,7 @@ A Job moves along one path:
 2. The user confirms the Job Scope. You open the Job Record.
 3. You save one Execution Plan for the whole Job.
 4. The user approves it with PROCEED EXECUTION.
-5. A Sub-agent authors each Deliverable where the environment allows. You review and accept it.
+5. A Sub-agent authors each Deliverable where the environment allows. You judge it through the reports and accept it.
    An item with User Review Yes then goes to Execution user review.
 6. You close, verify, freeze and index the Job Record. Then you clean the Job's working folder.
 7. You capture Experience, update Identity Context and send Completion Notices last.
@@ -190,7 +190,7 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 ## 10. Parent and Sub-agents
 
 The [sub-agents](../sub-agents/SKILL.md) Skill governs every Sub-agent of this Lifecycle.
-It covers context size, models, the loops, the loop maximum and the Feed of each round.
+It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
 
 1. Check the actual Sub-agent creation and supervision capabilities.
 2. When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.

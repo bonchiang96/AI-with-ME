@@ -20,13 +20,24 @@ compatibility: Requires the access that the System's storage module states. The 
 Define these six elements:
 
 1. **P — Persona.** Who the AI should be: the necessary role, skills, experience and domain knowledge.
-2. **R — Result.** The exact deliverable or outcome the AI should produce.
+2. **R — Result.** What the AI should produce: the exact deliverable or outcome, such as a video, an image or a report.
 3. **O — Objective.** Why the task is necessary and what the Result should achieve.
-4. **F — Feed.** The source material the AI receives.
+4. **F — Feed.** All the material the AI receives.
    Feed is the material itself: data, documents, images, references, product information, previous outputs or other inputs.
-5. **I — Insight.** How to understand the Feed and shape the Result.
+   It includes details, guidelines and criteria.
+   The Feed may state what each material is and what it holds.
+   The Feed must not plan the Sub-agent's work in detail.
+5. **I — Insight.** How to use the material in the Feed and shape the Result.
+   Insight also states who receives the Result, for what purpose, and its quality.
    Insight may cover audience, platform, tone, constraints, priorities, research findings, strategic direction or other interpretation.
-6. **T — Template.** The final Result's structure, format and presentation.
+   Insight may give a direction for the steps, such as about three commands to use and what each does.
+   Insight must not fence how each step must be done.
+6. **T — Template.** Template covers two parts:
+   1. **Output.** How the Result is presented, such as a file, a plan, data or code.
+      This covers the Result's structure, format and presentation.
+   2. **Report.** What the Sub-agent replies to the Parent after the work.
+
+The [sub-agents](../sub-agents/SKILL.md) Skill Section 7 sets where detail fits in a Sub-agent Prompt.
 
 ## 3. Feed Modes
 

@@ -251,7 +251,7 @@ Return to the [Requirements Overview](README.md).
 ## 4. Execution Parent and Sub-agents
 
 The [Sub-agents](guidelines/sub-agents.md) module governs every Sub-agent of the Execution Lifecycle.
-It covers context size, models, the loops, the loop maximum and the Feed of each round.
+It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
 
 1. **Substantive authorship.** When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
    Check actual creation and supervision capabilities.

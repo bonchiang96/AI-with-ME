@@ -408,6 +408,7 @@ Return to the [Requirements Overview](README.md).
 5. **Consolidation.** For an update, read the complete current Knowledge Base.
    For Closed-Minutes-based consolidation, also read the new relevant verified Closed Minutes.
    Consolidate current scoped subject knowledge throughout the complete resource.
+   A Sub-agent that consolidates receives the whole resource under [Sub-agents Section 7](guidelines/sub-agents.md#7-instruction-detail).
    Consolidate every contribution, including Experience, into the existing content rather than appending it.
    Ordinary updates do not require rereading the full Historical Minutes collection.
 

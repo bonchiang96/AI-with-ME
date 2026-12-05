@@ -155,8 +155,9 @@ Return to the [Requirements Overview](README.md).
    - The Agenda items that make the Deliverable.
    - The Sub-agent roles and their number, such as worker and reviewer.
    - When a reviewer steps in, and who acts on its findings.
-   - Whether the Parent reviews.
    - Where Sub-agents continue and where they stop for the user. Each stop is a pause point.
+
+   The Parent's place in this work follows [Sub-agents Section 4.2](guidelines/sub-agents.md#4-loops).
 
    The Meeting Agent may adapt the Execution arrangement to the situation under [Requirements Overview Section 1.6](README.md#1-framework-definition).
 
@@ -354,7 +355,7 @@ Return to the [Requirements Overview](README.md).
 
    The Parent is the Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
    The [Sub-agents](guidelines/sub-agents.md) module governs these Sub-agents.
-   It covers context size, models, the loops, the loop maximum and the Feed of each round.
+   It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
    The Sub-agents share the Identity's Identity Context.
 
    When the Deliverable Guideline sets the way of working, the Meeting Agent follows its way.

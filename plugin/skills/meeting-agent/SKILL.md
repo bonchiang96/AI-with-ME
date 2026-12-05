@@ -160,8 +160,9 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
     - The Agenda items that make the Deliverable.
     - The Sub-agent roles and their number, such as worker and reviewer.
     - When a reviewer steps in, and who acts on its findings.
-    - Whether the Parent reviews.
     - Where Sub-agents continue and where they stop for the user. Each stop is a pause point.
+
+    The Parent's place in this work follows the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2.
 
     The Meeting Agent may adapt the Execution arrangement to the situation under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2 item 6.
     The Deliverable work follows it under Section 16.1 item 5.
@@ -436,7 +437,7 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
    Section 7 item 15 sets when a Meeting can make a Deliverable.
 3. The Parent is this Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
    The [sub-agents](../sub-agents/SKILL.md) Skill governs these Sub-agents.
-   It covers context size, models, the loops, the loop maximum and the Feed of each round.
+   It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
 4. The Sub-agents share this Identity's Identity Context.
 5. When the Deliverable Guideline sets the way of working, follow its way.
    When the Deliverable Guideline sets no way of working, follow the [execution-in-meeting](../execution-in-meeting/SKILL.md) guideline.

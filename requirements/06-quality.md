@@ -29,10 +29,11 @@ Return to the [Requirements Overview](README.md).
    | C6 | Whole-result check | A reviewer Sub-agent. |
 
    A reviewer Sub-agent is a Sub-agent that did not write the item.
-   When a reviewer Sub-agent runs a check, the Parent does not redo that review. The Parent makes sure that the delivered work has no problem.
+   When a reviewer Sub-agent runs a check, the Parent does not redo that review.
+   The Parent does not read the delivered work itself. It judges the work through the reports under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
    The Parent checks that the reason behind each item in the report is correct, including the items the reviewer passed.
-   The Parent judges whether to fix, skip or return to the writer each problem that the reviewer found.
-   This judgment depends on the situation. The Plugin sets no fixed rules for it.
+   The Parent judges whether each problem that the reviewer found is reasonable.
+   The writer must fix each reasonable problem. The check then runs again under Section 1.3 item 6.
    Reviewer and reader Sub-agents run under the [Sub-agents](guidelines/sub-agents.md) module. When a check runs a reviewer loop, the loop follows that module.
    Each check states what it checks, what it applies to, who performs it, its steps and how its result is recorded.
 

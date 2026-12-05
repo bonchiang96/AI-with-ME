@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-with-me",
-  "version": "0.39.0",
+  "version": "0.41.0",
   "description": "AI with ME - Operating Framework. A documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. Meeting, Execution and Service Agents, Workflows, rules and templates. Requires Google Drive and Google Docs, or GitHub, for System storage.",
   "author": {
     "name": "Rocher Lee"
