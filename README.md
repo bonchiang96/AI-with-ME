@@ -1,35 +1,107 @@
 # AI with ME
 
 [![MIT Licensed](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbonchiang96%2FAI-with-ME%2Fmain%2Fplugin%2Fplugin.json&query=%24.version&label=version&color=blue&style=flat-square)](plugin/plugin.json)
+![Claude](https://img.shields.io/badge/Claude-plugin-D97757?style=flat-square)
+![ChatGPT](https://img.shields.io/badge/ChatGPT-plugin-10A37F?style=flat-square)
+![Claude Code](https://img.shields.io/badge/Claude_Code-supported-555555?style=flat-square)
+![Codex](https://img.shields.io/badge/Codex-supported-555555?style=flat-square)
 
-AI with ME is a documentation hub, operated by a portable AI Operating Framework, with knowledge transfer as its target. It lets you work with a team of AI Agents the way you work with a team of people. You organise AI Agents into Identities, each responsible for one area, like the departments of a company. You discuss and decide in Meetings. Execution Agents turn those decisions into finished work, such as a book, a business document, a website or a plan. Every decision and record stays in your own System storage, Google Drive or a private GitHub repository, so the work continues across conversations and AI platforms.
+> AI with ME is created by Rocher Lee. Official training, consulting and certification are provided only by Soonhe Technology Solution (顺和). See [soonhe.io](https://soonhe.io).
 
-## Core ideas
+AI with ME is a plugin for Claude and ChatGPT that turns AI Agents into a working team, with every decision and record kept in your own Google Drive or GitHub.
 
-- **Identity.** Each AI Agent works as an Identity: a named assignment with its own Scope. Identities work side by side and hand work to each other.
-- **Meetings and Jobs.** Meeting Agents explore ideas with you and record confirmed decisions in Final Minutes, Knowledge Bases and Deliverable Guidelines. Execution Agents produce the agreed work from them, with quality checks.
-- **Records you own.** System Context, each Identity's context, the records, the indexes and the inboxes live in your System storage: Google Drive or a private GitHub repository. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
-- **Knowledge Transfer.** What you know becomes clear written knowledge that people and AI can read, keep and use. Knowledge Bases hold it by subject.
-- **Experience.** The System learns from your corrections and from what works. Every Identity can use those lessons.
-- **Writing Rules.** Every Agent writes under shared Global Writing Rules. Final Minutes, Knowledge Bases and text Deliverables are checked against them before they are saved.
+## One person, one System
+
+AI with ME was built by one person for his own work, and he runs all of it in one System:
+
+- his own company: decisions, brand, services and website;
+- client projects, with proposals, policies, board resolutions and other business documents;
+- a book series, from plan to drafts and revisions;
+- a podcast, videos and social content;
+- websites and code, built in Claude Code;
+- a software product, from planning to database requirements;
+- work arrangements for a group of temples.
+
+He decides. AI Agents do the work. Each area has its own **Identity**, an AI Agent with its own records, and a few Execution Agents serve all areas. Everything comes from one set of written records, so:
+
+- a lesson learned on one project is saved once and reused in the next;
+- he switches between Claude and ChatGPT without starting over;
+- a new conversation picks up from what was already decided.
+
+This is what AI with ME means by a **documentation hub**, operated by a portable AI Operating Framework, with **Knowledge Transfer** as its target: what you know becomes written knowledge that people and AI can read, keep and use.
+
+**What you need:** a Claude or ChatGPT account with plugin support, and Google Drive or a private GitHub repository for your records.
+
+[How it works](#how-it-works) · [Get started](#get-started) · [Get help](#get-help) · [Core ideas](#core-ideas) · [Agent Roles](#the-agent-roles-in-detail) · [What's inside](#whats-inside)
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Open the System and choose an Identity"] --> B["Meeting: discuss and confirm your knowledge"]
-    B --> C["Job: approve a plan and create the work"]
-    C --> D["Review the result"]
-    D -->|"Refine or begin the next task"| B
-```
+A piece of work moves through three steps.
 
-You start and steer each stage with four words: `NEW MEETING`, `CLOSE MEETING`, `NEW JOB` and `PROCEED EXECUTION`. The [Requirements](requirements/README.md) define the complete flow, responsibilities and approvals.
+1. **Meeting.** You discuss an area of work with a Meeting Agent. It records only what you confirm: Final Minutes, Knowledge Bases and a Deliverable Guideline for the work.
+2. **Work Request.** The Meeting Agent hands the agreed work to an Execution Agent, naming the Deliverable Guideline and the latest Final Minutes.
+3. **Job.** The Execution Agent plans the Job and waits for your approval. Sub-agents write and review the work. You review the items you chose, and a Completion Notice goes back to the Meeting Agent.
 
-## Working with the Agent Roles
+You steer each stage with four words: `NEW MEETING`, `CLOSE MEETING`, `NEW JOB` and `PROCEED EXECUTION`.
 
-Every Identity has one of three Roles. A Meeting Agent helps you think and decide. An Execution Agent produces the work you decided on. A Service Agent runs scheduled work for a Meeting Agent without you.
+## Get started
 
-**Focus on the Meeting Agent.** It is where your own knowledge enters the System. You talk freely, and the Meeting Agent turns what you know, want and decide into clear written records. Execution can only be as good as those records. The time you spend in Meetings is the time that makes every later Job better.
+Setup takes a few clicks. After that, your first conversation sets up the rest with you.
+
+### 1. Add the Plugin
+
+A plugin adds new skills to your AI. In Claude, this repository works as a custom marketplace: a list of plugins that Claude can install from.
+
+**Claude (chat, desktop app or Cowork)**
+
+1. Open **Customize** → **Plugins**.
+2. Select **Add** → **Add custom marketplace**.
+3. Enter the GitHub URL: `https://github.com/bonchiang96/AI-with-ME`.
+4. Claude shows the available plugin. Select **ai-with-me** to add it.
+
+The plugin is ready to use. It also syncs to Claude Code under the same account.
+
+**ChatGPT (chat or work)**
+
+1. Give ChatGPT the repository URL: `https://github.com/bonchiang96/AI-with-ME`.
+2. Ask it to create a private plugin with **Plugin Creator** from every file in the `plugin/` folder, keeping the folder structure.
+3. Check that the private plugin lists every Skill in the `plugin/` folder.
+
+Do not use the Codex CLI for this. It installs into that environment, not your account.
+
+**Claude Code or Codex (command-line tools for developers)**
+
+Follow [INSTALL.md](INSTALL.md).
+
+Missing Google or GitHub access never blocks installation.
+
+### 2. Start your first conversation
+
+1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill finds your System storage through the fast entry, reads System Rules and checks access to your System storage.
+2. If the System does not exist, a first Meeting builds the System with you. You choose Google Drive or GitHub as the System storage. It creates System Rules, System Context, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
+3. Choose an Identity. Say `NEW MEETING` to a Meeting Agent or `NEW JOB` to an Execution Agent.
+4. Keep one Identity per conversation. To work as another Identity, start a new conversation.
+
+## Get help
+
+- **Training and consultations:** see the [AI with ME page](https://soonhe.io/building/ai-with-me/) ([中文](https://soonhe.io/zh/building/ai-with-me/)). They are still being prepared and will open there when ready.
+
+---
+
+## Core ideas
+
+- **Documentation hub.** System Context, each Identity's context, the records, the indexes and the inboxes live in your System storage: Google Drive or a private GitHub repository. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
+- **Knowledge Transfer.** Knowledge Bases hold your written knowledge by subject, for people and AI to read, keep and use.
+- **Identity.** Each AI Agent works as an Identity: a named assignment with its own Scope. Identities work side by side and hand work to each other.
+- **Experience.** The System learns from your corrections and from what works. Every Identity can use those lessons.
+- **Writing Rules.** Every Agent writes under shared Global Writing Rules. Final Minutes, Knowledge Bases and text Deliverables are checked against them before they are saved.
+
+## The Agent Roles in detail
+
+Every Identity has a Role. A Meeting Agent helps you think and decide. An Execution Agent produces the work you decided on. The [Requirements](requirements/README.md) define the complete flow, responsibilities and approvals.
+
+**Focus on the Meeting Agent.** It is where your own knowledge enters the System. Execution can only be as good as the records it makes. The time you spend in Meetings makes every later Job better.
 
 ### Meeting Agent
 
@@ -65,75 +137,26 @@ flowchart TD
 
 When your review changes something that a Meeting decided, the Job Record marks it. The Meeting Agent reads the Job Record and asks you where the change belongs, so the chain runs both ways.
 
-### Service Agent
-
-A Service Agent runs work that starts from a schedule or an event, such as incoming customer messages. No person approves each run. A Meeting Agent sets it up for its own Scope and writes every rule into the Service Guideline: how to read the data, what to check, which plan fits which item and what to do when nothing fits.
-
-```mermaid
-flowchart TD
-    A["A schedule triggers the run"] --> B["The Agent reads its Service Guideline and retrieves the data"]
-    B --> C{"Intake"}
-    C -->|"idle: nothing to process"| D["One row in the run log"]
-    C -->|"blocked: a requirement is not met"| D
-    C -->|"executed"| E["Execution Plan for each item, saved in the Job Record"]
-    E --> F["Sub-agents do the work. No person approves the Plan"]
-    F --> G{"Problem, or no plan fits?"}
-    G -->|Yes| H["Fallback: hand back to the Meeting Agent"]
-    G -->|No| I["Complete Job Record, each item with its own status"]
-    H --> I
-```
-
-A Service Agent sends no notice for a normal run. When you ask, its Meeting Agent reads the run log and the Job Records and tells you what happened.
-
 ## Requirements
 
 | Dependency | Need | Purpose |
 | --- | --- | --- |
-| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its seventeen Skills. |
+| Claude or ChatGPT with plugin support | Required | Runs the Plugin and its Skills. |
 | Google Drive and Google Docs connectors | Required for a Google Drive System | In a Google Drive System, they hold the System and every record. In a GitHub System, they hold assets, and a Google Doc review copy when you ask for one. The Plugin does not ship them. |
 | git and the gh CLI, or a GitHub connector, and a private GitHub repository | Required for a GitHub System | Hold the System and every record as Markdown. Each Identity works in its own clone or through the connector. |
 | An Agent workspace | Optional. A GitHub System uses it for the clone. | A writable folder, in the cloud or on your device. It holds working files, and the clone in a GitHub System. |
 | GitHub, GitLab or another store | Optional | Holds a Deliverable when Google Drive does not fit it. |
 
-## Installation
-
-The steps differ between Claude and ChatGPT.
-
-### Claude (chat, desktop app or Cowork)
-
-1. Open **Customize** → **Plugins**.
-2. Select **Add** → **Add custom marketplace**.
-3. Enter the GitHub URL: `https://github.com/bonchiang96/AI-with-ME`.
-4. Claude shows the available plugin. Select **ai-with-me** to add it.
-
-The plugin is ready to use. It also syncs to Claude Code under the same account.
-
-### ChatGPT (chat or work)
-
-1. Give ChatGPT the repository URL: `https://github.com/bonchiang96/AI-with-ME`.
-2. Ask it to create a private plugin with **Plugin Creator** from every file in the `plugin/` folder, keeping the folder structure.
-3. Check that the private plugin lists all seventeen Skills.
-
-Do not use the Codex CLI for this. It installs into that environment, not your account.
-
-### Claude Code or Codex
-
-Follow [INSTALL.md](INSTALL.md).
-
-Missing Google or GitHub access never blocks installation.
-
 ## Configuration
 
-Your settings live in **System Rules**. Every conversation starts with a fast entry. The Agent uses the System storage that your Project instruction names, or asks you: Google or GitHub. A GitHub System starts at the repository file `System_Rules.md`, which holds every rule. The default repository is `AI-with-me` in your own GitHub account. A Google Drive System starts at the System Rules Doc in its root folder, by default **AI with me**. That Doc holds every rule. If you do not know the storage, the Agent looks for the folder **AI with me** in Google Drive and reads System Rules there.
+Your settings live in **System Rules**. Every conversation starts with a fast entry. The Agent uses the System storage that your Project instruction names, or asks you: Google or GitHub.
+
+- **GitHub System.** It starts at the repository file `System_Rules.md`, which holds every rule. The default repository is `AI-with-me` in your own GitHub account.
+- **Google Drive System.** It starts at the System Rules Doc in its root folder, by default **AI with me**. That Doc holds every rule.
+
+If you do not know the storage, the Agent looks for the folder **AI with me** in Google Drive and reads System Rules there.
 
 The first run creates System Rules with starter rules for storage, documents, page names, the date format and the Sub-agent loop maximum. Add your own rules there. They take priority over the Plugin.
-
-## Quick start
-
-1. Start a conversation with the `ai-with-me` Skill. In Claude, type `/ai-with-me`. In ChatGPT, select the plugin with `@` and ask to enter AI with ME. The Skill finds your System storage through the fast entry, reads System Rules and checks access to your System storage.
-2. If the System does not exist, a first Meeting builds the System with you. You choose Google Drive or GitHub as the System storage. It creates System Rules, System Context, a Knowledge Base folder and two starting Identities: `general-meeting` and `general-execution`.
-3. Choose an Identity. Say `NEW MEETING` to a Meeting Agent or `NEW JOB` to an Execution Agent.
-4. Keep one Identity per conversation. To work as another Identity, start a new conversation.
 
 ## What's inside
 
