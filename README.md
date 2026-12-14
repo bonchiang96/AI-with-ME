@@ -33,7 +33,7 @@ This is what AI with ME means by a **documentation hub**, operated by a portable
 
 **What you need:** a Claude or ChatGPT account with plugin support, and Google Drive or a private GitHub repository for your records.
 
-[How it works](#how-it-works) · [Get started](#get-started) · [Get help](#get-help) · [Core ideas](#core-ideas) · [Agent Roles](#the-agent-roles-in-detail) · [What's inside](#whats-inside)
+[How it works](#how-it-works) · [Get started](#get-started) · [Get help](#get-help) · [Core ideas](#core-ideas) · [Agent Roles](#the-agent-roles-in-detail) · [What's inside](#whats-inside) · [Books](#books)
 
 ## How it works
 
@@ -173,6 +173,10 @@ The first run creates System Rules with starter rules for storage, documents, pa
 | Storage | `storage-google`, `storage-github` |
 
 The Plugin also ships twelve templates. Each gives a Google Docs form and a GitHub Markdown form.
+
+## Books
+
+The AI with ME Books explain the way of working behind this Plugin. Each Book has its own folder with its cover and Chapters. See [books/](books/README.md).
 
 ## Resources
 
