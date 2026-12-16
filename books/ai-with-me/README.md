@@ -20,7 +20,3 @@ Language: Chinese-English mixed (中英)
 - [第 10 章　Execution 怎样分工](10-Ch10.md)
 - [第 11 章　流程、Command 和 Setup](11-Ch11.md)
 - [结语](12-结语.md)
-
-## Cover
-
-The cover is rendered from [cover/cover.json](cover/cover.json) by [cover/make_cover.py](cover/make_cover.py). To change the cover text, edit `cover.json` and run `python3 make_cover.py cover.json` in the `cover` folder.

@@ -21,7 +21,3 @@ Language: English (EN), adapted from the [Chinese-English mixed (中英) origina
 - [Chapter 10 — How Execution Work Is Divided](10-Ch10.md)
 - [Chapter 11 — Flow, Commands and Setup](11-Ch11.md)
 - [Conclusion](12-Conclusion.md)
-
-## Cover
-
-The cover is rendered from [cover/cover.json](cover/cover.json) by [cover/make_cover.py](cover/make_cover.py). To change the cover text, edit `cover.json` and run `python3 make_cover.py cover.json` in the `cover` folder.
