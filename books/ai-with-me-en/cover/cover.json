@@ -1,0 +1,12 @@
+{
+  "art": "cover-art.png",
+  "output": "cover.png",
+  "width": 1600,
+  "height": 2400,
+  "color": "white",
+  "title": { "text": "AI with ME", "size": 190, "y": 300 },
+  "rule": { "show": true, "y": 545, "width": 400, "thickness": 3 },
+  "edition": { "text": "", "size": 52, "y": 585 },
+  "language": { "text": "EN", "position": "corner", "size": 48 },
+  "author": { "text": "Rocher Lee", "size": 68, "y": 2250 }
+}
