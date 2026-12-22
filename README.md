@@ -176,7 +176,7 @@ The Plugin also ships twelve templates. Each gives a Google Docs form and a GitH
 
 ## Books
 
-The AI with ME Books explain the way of working behind this Plugin. Each Book has its own folder with its cover and Chapters. See [books/](books/README.md).
+The AI with ME Books explain the way of working behind this Plugin. Each Book has its own folder with its cover and Chapters. See [books/](books/README.md). Read them online for free: <https://soonhe.io/books/ai-with-me/>
 
 ## Resources
 
@@ -190,4 +190,4 @@ To update, reinstall the Plugin from a chosen commit. Updates never change your 
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The Plugin is released under the [MIT License](LICENSE). The [books](books/README.md) are © 2026 Rocher Lee, all rights reserved: free to read, not to republish. See [books/LICENSE.md](books/LICENSE.md).

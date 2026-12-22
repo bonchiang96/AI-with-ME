@@ -1,5 +1,9 @@
 # Conclusion
 
+> By Rocher Lee  
+> Read online: <https://soonhe.io/books/ai-with-me/>  
+> © 2026 Rocher Lee, [all rights reserved](../LICENSE.md)
+
 Now that you have learned this Working Model, the simplest way to put it into practice is the AI with ME Plugin: [github.com/bonchiang96/AI-with-ME](https://github.com/bonchiang96/AI-with-ME). The flow, the commands and the way Records are kept are all set up for you in the Plugin. Install it, and your first Meeting can begin.  
 If you want to do it your own way, that is very good too. Which tools you use and which flow you follow are yours to decide.
 

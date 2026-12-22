@@ -1,5 +1,9 @@
 # AI with ME
 
+> 作者：Rocher Lee  
+> 在线阅读：<https://soonhe.io/zh/books/ai-with-me/>  
+> © 2026 Rocher Lee，[版权所有](../LICENSE.md)
+
 <img src="cover/cover.png" alt="AI with ME cover" width="320">
 
 Author: Rocher Lee  

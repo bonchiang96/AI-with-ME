@@ -1,5 +1,9 @@
 # AI with ME
 
+> By Rocher Lee  
+> Read online: <https://soonhe.io/books/ai-with-me/>  
+> © 2026 Rocher Lee, [all rights reserved](../LICENSE.md)
+
 <img src="cover/cover.png" alt="AI with ME cover" width="320">
 
 Author: Rocher Lee  
