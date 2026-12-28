@@ -208,6 +208,7 @@ A tool error is normal, and the Agent solves it itself. Record none as an Experi
 
 1. Record each failure or success as a Learning Candidate when it happens.
 2. Record it in the Meeting Record of the Meeting or the Job Record of the Job.
+   The Managing Agent records it in the Daily Record.
 3. Each Learning Candidate states what happened, the User's words and the lesson or pattern.
    User's words follow the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
 4. A Learning Candidate is a working note. It is routed only at capture.

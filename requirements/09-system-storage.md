@@ -147,6 +147,7 @@ Return to the [Requirements Overview](README.md).
    - Each identity folder is named by its Agent Key.
    - Meeting Records, Minutes and Job Records are folders. Each Meeting or Job is one page in them.
    - The Service Agent index is a folder. Each run log page is one file.
+   - The Daily Records of the Managing Agent are a folder. Each day is one page.
    - The inbox is one file, `02-Inbox.md`, with one pipe table of the five inbox columns. One message is one row.
    - Every folder holds at least one file, because git keeps no empty folder.
 
@@ -195,6 +196,10 @@ Return to the [Requirements Overview](README.md).
    A key is claimed when its entry page is on `main`.
    When the entry-page push is rejected and `origin/main` already holds a page with that key, a Meeting or a Job meets an active record.
    A Service Job takes the next key.
+   The key of a Daily Record is the date on which its day started. When its page exists, the Managing Agent continues it.
+   It has no closed state.
+   The pages of several Identities are listed and read from `origin/main`, without adding their folders to the checkout.
+   The commit history gives the time of the last change of a page.
 
 9. **Review copy.** A text draft shown to the user is saved and pushed in its agreed place first. That draft is the authority.
    The Agent gives the user the GitHub permalink of the file at the pushed commit: `https://github.com/<owner>/<repo>/blob/<commit hash>/<path>`.

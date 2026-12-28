@@ -35,6 +35,7 @@ Return to the [Requirements Overview](README.md).
 
    Hold ambiguous recipients pending.
    A Service Agent Identity has no inbox under [Service Lifecycle Section 1.1](08-service-lifecycle.md#1-role-and-setup). No Identity sends a message to it.
+   The Managing Agent has no inbox either. It instructs sessions directly under [Managing Lifecycle Section 2](10-managing-lifecycle.md#2-sessions-and-authority).
 
 2. **Work Requests.** A Work Request must identify:
 
@@ -178,6 +179,7 @@ Return to the [Requirements Overview](README.md).
 
 6. **Learning Candidates.** Record each failure or success as a Learning Candidate when it happens.
    A Meeting records it in the Meeting Record. A Job records it in the Job Record.
+   The Managing Agent records it in the Daily Record.
 
    Each Learning Candidate states what happened, the User's words and the lesson or pattern.
    User's words follow [Global Communication Rules Section 2.8](global-communication-rules.md#2-language).

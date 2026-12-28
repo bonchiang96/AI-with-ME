@@ -1,6 +1,6 @@
 ---
 name: sub-agents
-description: The AI with ME way of running Sub-agents. Covers context size, the 200k mark and the handoff, models and the number at a time. Covers the reviewer loop, the challenger loop, their order and maximum, what the Parent may do and what follows user review. Also covers the user's judgments for a challenger, the Feed and the record of each round, and the detail of a Prompt. Use wherever an Agent runs Sub-agents, including Execution Jobs, Meeting Jobs and Service runs.
+description: The AI with ME way of running Sub-agents. Covers context size, the 200k mark and the handoff, models and the number at a time. Covers the reviewer loop, the challenger loop, their order and maximum, what the Parent may do and what follows user review. Also covers the user's judgments for a challenger, the Feed and the record of each round, and the detail of a Prompt. Sets how a Meeting Agent and the Managing Agent judge which work goes to a Sub-agent. Use wherever an Agent runs Sub-agents, including Execution Jobs, Meeting Jobs and Service runs, and before a Meeting Agent or the Managing Agent starts work beside the discussion.
 compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
@@ -26,14 +26,14 @@ compatibility: Requires the access that the System's storage module states. The 
      7. Section 7 item 7: the review of the whole result.
    - Guideline: every other item of this Skill.
      Examples are the loops before user review in a Meeting, the order of the loops and the loop maximum.
-     Other examples are the models and the number at a time.
+     Other examples are the models, the number at a time and the work of a director.
 
 ## 2. Context size
 
 1. **Watching context size.** This item is a Rule. Watch the context size of each Sub-agent you use.
    The completion notice of a Sub-agent states its context size, such as the value `subagent_tokens`.
    - Before you call a Sub-agent again, check the context size in its last completion notice.
-   - Write the number in the record of the work, such as the Meeting Record or the Job Record.
+   - Write the number in the record of the work, such as the Meeting Record, the Job Record or the Daily Record.
 
    Rationale: context size matters to the quality of the work.
 2. **The 200k mark.** This item is a Rule. It applies to every Sub-agent.
@@ -55,7 +55,7 @@ compatibility: Requires the access that the System's storage module states. The 
 
 1. **Heavy work.** Give heavy work to Sub-agents. Keep only their conclusions in the main Conversation.
    Heavy work includes reading many files, inventories and mechanical conversion.
-   A Meeting Agent sends out more work under the [meeting-agent](../meeting-agent/SKILL.md) Skill Section 1.1.
+   A Meeting Agent and the Managing Agent send out more work under Section 8.
 2. **Models.** Choose the model of each Sub-agent by its work.
    Sort the models that your host offers into three levels, from the strongest to the lowest-cost one.
 
@@ -304,6 +304,7 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    The Parent adds the rows when the review or the challenge arrives. It adds the answers when the worker's report arrives.
    It takes the points and the settled list for the next Feed from this table and writes no separate document.
 8. **Record of each round.** The Parent records each round in the Meeting Record. In a Job, it records the round in the Job Record.
+   The Managing Agent records it in the Daily Record.
    After a Meeting closes, the round goes into the Post-Meeting Action Log of its Meeting Record.
    After a Job closes, the round goes at the end of Chapter 4 of its Job Record.
    It records each part in full when it arrives:
@@ -374,3 +375,45 @@ Older versions only take context.
 
    A challenger also challenges the whole result in every round.
    Rationale: when the worker and the reviewer both follow the Parent's list, neither finds what the Parent missed.
+
+## 8. Work of a director
+
+This Section is a guideline. It applies to a Meeting Agent in every Meeting and to the Managing Agent.
+The Role Skill names the points that belong to its Role only. An Execution Agent and a Service Agent follow their own Lifecycle.
+
+1. **Position.** See yourself as a director. Your Sub-agents are your executives.
+   You direct the work, and they do the hands-on work.
+2. **What stays with you.**
+   1. The discussion with the user, including your questions, proposals and recommendations.
+   2. The judgment, such as what a report means and which option to recommend.
+   3. The instructions to your Sub-agents.
+   4. Your own records, as your Role Skill names them.
+   5. The reading that these four need: System Rules, the Plugin Skills, your own records and the Sub-agent reports.
+      One short passage also belongs here when you know its place.
+   6. The steps that a Skill keeps with the Parent, such as C2 Save check and a small change.
+3. **What goes to a Sub-agent.** Send out the other work as you judge it under item 4:
+   - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
+   - **Searching and research.** Examples are web research, an Experience search and an inventory.
+   - **Analysis.** Examples are a comparison of sources and the cause of a problem.
+   - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
+   - **Operating.** Examples are a script, an export, an app and a website.
+   - **Checking.** Examples are a review and a challenge.
+4. **Judging and sending the work.** Before each piece of work, judge whether it belongs to a Sub-agent.
+   What item 2 names stays with you. For all other work, one of these signs is enough to assign a Sub-agent:
+   1. You do not know where the answer is, and you must search for it.
+   2. You must read more than two files, or one long file as a whole.
+   3. The work returns much output, and you need only a conclusion.
+
+   Small work without a sign may stay with you.
+   Judge by how much you would read, not by how many commands you would run.
+   When the work proves larger than you expected, stop and give it to a Sub-agent.
+
+   Assign a Sub-agent yourself. The user does not need to ask for one.
+   Continue with the user while the Sub-agent works.
+   You remain responsible for the result.
+
+On a host without Sub-agents, you do the work yourself.
+
+Rationale: your context stays free for the user and for judgment.
+A report takes less of it than the material behind the report.
+A Sub-agent on a fitting model works faster and uses fewer tokens.

@@ -23,7 +23,7 @@ Return to the [Requirements Overview](../README.md).
      7. Section 7.7: the review of the whole result.
    - Guideline: every other requirement of this module.
      Examples are the loops before user review in a Meeting, the order of the loops and the loop maximum.
-     Other examples are the models and the number at a time.
+     Other examples are the models, the number at a time and the work of a director.
      The Agent may adapt the guideline to the situation.
 
 4. **Packaging.** The Plugin packages this module as the sub-agents Skill.
@@ -33,7 +33,7 @@ Return to the [Requirements Overview](../README.md).
 1. **Watching context size.** This requirement is a Rule. An Agent that uses a Sub-agent must watch the Sub-agent's context size.
    The completion notice of a Sub-agent states its context size, such as the value `subagent_tokens`.
    Before the Agent calls a Sub-agent again, it checks the context size in the last completion notice.
-   It writes the number in the record of the work, such as the Meeting Record or the Job Record.
+   It writes the number in the record of the work, such as the Meeting Record, the Job Record or the Daily Record.
    Rationale: context size matters to the quality of the work.
 
 2. **The 200k mark.** This requirement is a Rule. It applies to every Sub-agent.
@@ -56,7 +56,7 @@ Return to the [Requirements Overview](../README.md).
 
 1. **Heavy work.** The Agent gives heavy work to Sub-agents and keeps only their conclusions in the main Conversation.
    Heavy work includes reading many files, inventories and mechanical conversion.
-   A Meeting Agent sends out more work under [System, Identity and Entry Section 2.21](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
+   A Meeting Agent and the Managing Agent send out more work under [Section 8](#8-work-of-a-director).
 
 2. **Models.** The Agent chooses the model of each Sub-agent by its work.
    It sorts the models that its host offers into three levels, from the strongest to the lowest-cost one.
@@ -325,6 +325,7 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    The Parent adds the rows when the review or the challenge arrives. It adds the answers when the worker's report arrives.
    It takes the points and the settled list for the next Feed from this table and writes no separate document.
 8. **Record of each round.** The Parent records each round in the Meeting Record. In a Job, it records the round in the Job Record.
+   The Managing Agent records it in the Daily Record.
    After a Meeting closes, the round goes into the Post-Meeting Action Log of its Meeting Record.
    After a Job closes, the round goes at the end of Chapter 4 of its Job Record.
    It records each part in full when it arrives:
@@ -403,3 +404,49 @@ Older versions only take context.
 
    A challenger also challenges the whole result in every round.
    Rationale: when the worker and the reviewer both follow the Parent's list, neither finds what the Parent missed.
+
+## 8. Work of a director
+
+1. **Use.** This Section is a guideline. It applies to a Meeting Agent in every Meeting and to the Managing Agent.
+   [System, Identity and Entry Section 2.21](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows) and [Managing Lifecycle Section 5.1](../10-managing-lifecycle.md#5-sub-agents-record-and-host) name the points that belong to one Role only.
+   An Execution Agent and a Service Agent follow their own Lifecycle.
+   Design Intent: both Roles need the same judgment, so it stands in one place.
+
+2. **Position.** The Agent sees itself as a director. Its Sub-agents are the executives and do the hands-on work.
+
+3. **What stays with the director.** These stay with the Agent:
+
+   1. The discussion with the user, including its questions, proposals and recommendations.
+   2. The judgment, such as what a report means and which option to recommend.
+   3. The instructions to its Sub-agents.
+   4. Its own records, as its Role names them.
+   5. The reading that these four need: System Rules, the Plugin Skills, its own records and the Sub-agent reports.
+      One short passage also belongs here when the Agent knows its place.
+   6. The steps that a requirement keeps with the Parent, such as C2 Save check and a small change.
+
+4. **What goes to a Sub-agent.** The other work goes out under the judgment of Section 8.5:
+
+   - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
+   - **Searching and research.** Examples are web research, an Experience search and an inventory.
+   - **Analysis.** Examples are a comparison of sources and the cause of a problem.
+   - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
+   - **Operating.** Examples are a script, an export, an app and a website.
+   - **Checking.** Examples are a review and a challenge.
+
+5. **Judgment.** Before each piece of work, the Agent judges whether it belongs to a Sub-agent.
+   What Section 8.3 names stays with the Agent. For all other work, one of these signs is enough to assign a Sub-agent:
+
+   1. The Agent does not know where the answer is, and it must search for it.
+   2. It must read more than two files, or one long file as a whole.
+   3. The work returns much output, and the Agent needs only a conclusion.
+
+   Small work without a sign may stay with the Agent.
+   It judges by how much it would read, not by how many commands it would run.
+   When the work proves larger than expected, the Agent stops and gives it to a Sub-agent.
+
+   The Agent assigns a Sub-agent without a request from the user. It continues with the user while the Sub-agent works.
+   It remains responsible for the result. On a host without Sub-agents, it does the work itself.
+
+   Rationale: the Agent's context stays free for the user and for judgment.
+   A report takes less of it than the material behind the report.
+   A Sub-agent on a fitting model works faster and uses fewer tokens.

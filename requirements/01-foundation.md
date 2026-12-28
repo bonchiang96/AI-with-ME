@@ -583,6 +583,7 @@ Return to the [Requirements Overview](README.md).
    It holds 05 Deliverables for its Deliverables in System storage. 05 Deliverables is created with its first Deliverable.
    An Execution Agent folder also holds 03 Job Records.
    A Service Agent folder is the exception. It holds 00 Identity Context, 01 Index and 02 Job Records under [Service Lifecycle Section 1.2](08-service-lifecycle.md#1-role-and-setup).
+   The Managing Agent folder is another exception. It holds 00 Identity Context and 01 Daily Records under [Managing Lifecycle Section 1.4](10-managing-lifecycle.md#1-role-and-setup).
    Each resource's form and names follow its template under [Section 6](#6-templates-and-operating-guides).
    Identity setup creates every resource with its Operating Guide under [System, Identity and Entry Section 1.11](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 
@@ -645,13 +646,14 @@ Return to the [Requirements Overview](README.md).
 1. **Operating Guide placement.** Every resource has an Operating Guide. Place it as follows:
 
    - The first Chapter of System Context, System Rules, Identity Context, the index and the inbox.
-   - The first page of Meeting Records, Minutes, Job Records and a Service Agent index.
+   - The first page of Meeting Records, Minutes, Job Records, Daily Records and a Service Agent index.
      In Google Drive, the first page is the first Tab. In GitHub, it is `00-Operating_Guide.md` in the folder.
    - The 00 Operating Guide of the Knowledge Base folder, which governs every Knowledge Base in the folder.
    - A 00 Operating Guide in the folder for any other resource.
 
    A Deliverable in 05 Deliverables starts with its Guideline, which guides the Deliverable.
    Each template's Names and Formatting items give a Google Drive form and a GitHub form.
+   The Daily Records template gives only a GitHub form.
 
    Operating Guide content follows [Quality Section 1.10](06-quality.md#1-quality-checks).
 
