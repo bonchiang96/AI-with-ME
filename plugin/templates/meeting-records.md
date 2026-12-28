@@ -45,9 +45,6 @@
    Keep User's words with each material Decision the user expressed and each Learning Candidate.
    Chapter 1 holds the Metadata items.
    Chapter 2 also records each matter chosen for Future Topics, with its Ref and From values.
-   Each started Agenda item in Chapter 2 has one progress line below it as an indented bullet.
-   The line starts with "In progress:" or "Done:" and ends with the time of its last change.
-   The current line replaces the earlier one.
 
    Write each Decision and each Learning Candidate as one numbered item.
    Write its details, User's words, Rationale and Design Intent below it as indented bullets.
@@ -77,6 +74,5 @@
    5. Each material Decision the user expressed and each Learning Candidate keeps its User's words.
    6. Each Sub-agent report is recorded as content.
    7. Each round of a loop has its full reports and its rows in the round table.
-   8. Each started Agenda item has its current progress line.
 
    Meeting Records need no Global Writing Rules document QA and no Quality Checklist.

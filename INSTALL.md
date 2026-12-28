@@ -11,7 +11,7 @@ The folder contains:
 
 1. [plugin.json](plugin/plugin.json): the Agent Plugins manifest.
 2. [.claude-plugin/plugin.json](plugin/.claude-plugin/plugin.json): the Claude plugin manifest.
-3. [skills](plugin/skills/): the eighteen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
+3. [skills](plugin/skills/): the seventeen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
 4. [templates](plugin/templates/): the standard file templates with their Operating Guides.
 5. [hooks/hooks.json](plugin/hooks/hooks.json): a hook that reminds the Agent to load its Skills, System Rules, Identity Context and the record of its current work again after a compaction.
    It prints one text and changes nothing.
@@ -34,11 +34,11 @@ Give your AI the Repository URL and the commit you choose. The AI completes thes
 2. Locate the plugin folder and this guide.
 3. Assess dependencies in its actual environment.
 4. Install the whole plugin folder through the host's own Private Plugin mechanism, within granted permissions.
-5. Verify that the host lists all eighteen Skills.
+5. Verify that the host lists all seventeen Skills.
 
 When the AI cannot install the Plugin itself, it explains the limitation and guides the permitted next step.
 
-The eighteen Skills are:
+The seventeen Skills are:
 
 1. ai-with-me, the System entry.
 2. meeting-agent.
@@ -57,7 +57,6 @@ The eighteen Skills are:
 15. storage-github, the storage module for a GitHub System.
 16. quality-check, the quality checks C1 to C6.
 17. sub-agents, the way of running Sub-agents.
-18. managing-agent.
 
 ## 3. Install on each host
 
@@ -103,7 +102,7 @@ When the System is confirmed absent, it starts Bootstrap.
 ## 6. Updates
 
 An update reinstalls the whole plugin folder from a chosen commit of this Repository.
-Verify again that the host lists all eighteen Skills.
+Verify again that the host lists all seventeen Skills.
 Installation and updates never change your records or governance resources.
 A version number has the form X.Y.Z. After a release that raises X or Y, the General Meeting Agent proposes a Calibration.
 It brings the Operating Guides in your System up to the new version, after you approve the changes.

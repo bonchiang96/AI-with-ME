@@ -194,17 +194,6 @@ Return to the [Requirements Overview](README.md).
    One Guideline may cover several texts, such as the articles of one website. Each text still has its own direction.
    Rationale: the direction arises in the Meeting, before any Sub-agent starts. A text without a Workflow needs it too.
 
-9. **Progress line.** Each started Agenda item has one progress line below it in the Confirmed Agenda of the Meeting Record.
-
-   - In progress: one sentence on what is done and one on what remains.
-   - Done: one or two sentences on what the item did.
-
-   The line ends with the time of its last change. Rationale: an old line otherwise looks current.
-   The Meeting Agent replaces the line when the item starts, when its work moves to another matter and when the item ends.
-   The change is part of the same Write as the outcome that it records at that time.
-   Rationale: a reader sees the progress without the whole record.
-   Examples of a reader are the Managing Agent, a new Conversation and the user after several days.
-
 ## 3. Closing and handoff
 
 1. **Closing dispositions.** At CLOSE MEETING, present the following for disposition:
@@ -213,11 +202,7 @@ Return to the [Requirements Overview](README.md).
    - Deferred topics.
    - Out-of-scope matters.
 
-   Carry-forward is the default proposal. Discard a matter only through the user's explicit decision.
-   General words need a list first, such as "Drop everything unfinished".
-   The Meeting Agent names each matter that they would drop, and asks once.
-   The list includes each matter chosen for Future Topics and the inbox message behind a matter.
-   A list that the user has already answered through the Managing Agent is enough.
+   Carry-forward is the default proposal. Discard a candidate only through the user's explicit decision.
 
 2. **Final Minutes.** Compile self-contained Final Minutes under [Section 5](#5-meeting-artifacts) after completing the approved actions in [Section 4](#4-post-meeting-actions).
    Preserve essential constraints and supported outcomes.

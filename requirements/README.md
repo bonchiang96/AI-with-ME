@@ -199,14 +199,13 @@ The Requirements consist of this Overview and the files below. Each file links b
 7. [Environments and Acceptance](07-environments-and-acceptance.md) — Execution environments, hybrid local working, Deliverable storage, result return, governed changes and baseline acceptance.
 8. [Service Lifecycle](08-service-lifecycle.md) — Service Agent setup, the run from intake to recording, the run log and the Job Record.
 9. [System Storage](09-system-storage.md) — The storage choice, discovery, the storage operations and modules, Google Drive storage and GitHub storage.
-10. [Managing Lifecycle](10-managing-lifecycle.md) — The Managing Agent: sessions and authority, progress, push and message, closing, the investigation of a dissatisfaction and the Daily Record.
-11. [Book Development Workflow](workflows/book-development.md) — The standard Workflow for one Book from foundation to Language Editions.
-12. [Business Document Development Workflow](workflows/business-document-development.md) — The standard Workflow for business documents from brief to Stable version.
-13. [PROFIT + A Framework](workflows/profit-a.md) — The reusable Framework for defining AI tasks and Prompts.
-14. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
-15. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
-16. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
-17. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the loops, what the Parent may do, the Feed and record of each round and the work of a director.
+10. [Book Development Workflow](workflows/book-development.md) — The standard Workflow for one Book from foundation to Language Editions.
+11. [Business Document Development Workflow](workflows/business-document-development.md) — The standard Workflow for business documents from brief to Stable version.
+12. [PROFIT + A Framework](workflows/profit-a.md) — The reusable Framework for defining AI tasks and Prompts.
+13. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
+14. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
+15. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
+16. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the loops, what the Parent may do and the Feed and record of each round.
 
 The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.

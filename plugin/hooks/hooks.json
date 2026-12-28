@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'AI with ME reminder: a compaction has just happened. This applies only when this Conversation runs an AI with ME Identity. Otherwise ignore it. Before any other work, load the ai-with-me Skill again and follow its Section 5.3 After a compaction: load again every Plugin Skill that your Identity and current work use, read the active System Rules with the user overrides again, read the Identity Context of your Identity again, and read the Meeting Record, Job Record or Daily Record of the current work again. Then continue the work.'"
+            "command": "echo 'AI with ME reminder: a compaction has just happened. This applies only when this Conversation runs an AI with ME Identity. Otherwise ignore it. Before any other work, load the ai-with-me Skill again and follow its Section 5.3 After a compaction: load again every Plugin Skill that your Identity and current work use, read the active System Rules with the user overrides again, read the Identity Context of your Identity again, and read the Meeting Record or Job Record of the current work again. Then continue the work.'"
           }
         ]
       }

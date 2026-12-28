@@ -137,19 +137,6 @@ flowchart TD
 
 When your review changes something that a Meeting decided, the Job Record marks it. The Meeting Agent reads the Job Record and asks you where the change belongs, so the chain runs both ways.
 
-### Managing Agent (optional, for a GitHub System)
-
-When you run several Identities at once, a Managing Agent acts as their managing director. You open the sessions. Then you talk to one Agent for four things:
-
-- **See where things are.** Say `UPDATE ME`. It tells you which Meetings and Jobs are active, what they have done and what remains. Then it suggests what could move.
-- **Set up a Meeting or move work on.** Say which Identity must do what. It finds where that session stopped and reminds you what was done before. For a new Meeting, it works out the Agenda with the session. You then read the Agenda in that session and open the Meeting there.
-- **Say what you want.** When you do not know how to tell a session something, tell the Managing Agent. It arranges your points and sends them in your language, with your own words beside them. It also passes on a remark on one point of a result, and offers to find out why it happened.
-- **Find out why.** Say what does not satisfy you. It looks for the cause and tells you. When the session broke a rule, it has that corrected at once. When a cause lies elsewhere, it tells you where it thinks the problem lies, and you decide.
-
-You go to a session only to read and discuss content. The Managing Agent never changes a rule and never edits an Identity's work. You confirm an Agenda, say `PROCEED EXECUTION` and review results in the session. A Meeting closes only on your order, which you can give to the Managing Agent. A Daily Record keeps what it does each day.
-
-It works fully where a session can read and message other sessions, such as in Claude Code. Elsewhere it reads your records and writes the instruction for you to paste. To get one, ask your General Meeting Agent.
-
 ## Requirements
 
 | Dependency | Need | Purpose |
@@ -176,7 +163,7 @@ The first run creates System Rules with starter rules for storage, documents, pa
 | Part | Skills |
 | --- | --- |
 | Entry | `ai-with-me` |
-| Roles | `meeting-agent`, `execution-agent`, `service-agent`, `managing-agent` |
+| Roles | `meeting-agent`, `execution-agent` |
 | Records and knowledge | `inbox`, `knowledge-base` |
 | Workflows | `workflow-book`, `workflow-business-document`, `workflow-qa`, `profit-a` |
 | Sub-agents | `sub-agents` |
@@ -185,7 +172,7 @@ The first run creates System Rules with starter rules for storage, documents, pa
 | Guidelines | `execution-in-meeting` |
 | Storage | `storage-google`, `storage-github` |
 
-The Plugin also ships thirteen templates. Each gives a Google Docs form and a GitHub Markdown form. The Daily Records template has only the GitHub form.
+The Plugin also ships twelve templates. Each gives a Google Docs form and a GitHub Markdown form.
 
 A reminder hook runs after a compaction, on hosts that run Plugin hooks. It tells an AI with ME Agent to load its Skills, your System Rules, its Identity Context and the record of its current work again.
 

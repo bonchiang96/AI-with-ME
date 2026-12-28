@@ -1,6 +1,6 @@
 ---
 name: ai-with-me
-description: Starts every AI with ME Conversation. Finds the System storage through the fast entry, from the Project instruction or the user. When the user does not know the storage, it uses the "AI with me" folder in Google Drive. Reads System Rules and loads the storage module. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the System is confirmed absent. Checks whether the System is calibrated for the Plugin version. Sets what to reload after a compaction and how to treat a message from the Managing Agent. Use at the start of every Conversation, after every compaction or when the user asks to enter the AI with ME System.
+description: Starts every AI with ME Conversation. Finds the System storage through the fast entry, from the Project instruction or the user. When the user does not know the storage, it uses the "AI with me" folder in Google Drive. Reads System Rules and loads the storage module. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the System is confirmed absent. Checks whether the System is calibrated for the Plugin version. Sets what to reload after a compaction. Use at the start of every Conversation, after every compaction or when the user asks to enter the AI with ME System.
 compatibility: Requires the access that the System's storage module states. A Google Drive entry requires Google Drive. The Plugin does not ship the connectors.
 ---
 
@@ -9,7 +9,7 @@ compatibility: Requires the access that the System's storage module states. A Go
 ## 1. Purpose
 
 This Skill brings each Conversation from its start to a selected, loaded Identity.
-The outcome is an Identity ready for NEW MEETING, NEW JOB, UPDATE ME or a Service Agent run.
+The outcome is an Identity ready for NEW MEETING, NEW JOB or a Service Agent run.
 
 Flow, part 1: fast entry finds the System storage → read System Rules → load the storage module → access check → open System Context.
 When the user does not know the storage, the fast entry uses the "AI with me" folder in Google Drive.
@@ -142,7 +142,6 @@ Rationale: a GitHub System reads its rules straight from the repository. Entry i
 11. The user selects one Identity.
     When a trigger starts the Conversation and names a Service Agent's Agent Key, select that Identity. Do not ask the user.
 12. Read the Identity's 00 Identity Context and 01 Index through its registered identity folder (storage operation 3).
-    A Managing Agent has no 01 Index.
 13. Open the Agent workspace (storage operation 2.2). State the working mode to the user. Skip the statement in a Service Agent run.
     When the System is not calibrated, follow Section 5.4 item 2.
 14. Load the global-communication-rules and global-writing-rules Skills under Section 2.
@@ -150,19 +149,17 @@ Rationale: a GitHub System reads its rules straight from the repository. Entry i
     - Meeting Agent: [meeting-agent](../meeting-agent/SKILL.md).
     - Execution Agent: [execution-agent](../execution-agent/SKILL.md).
     - Service Agent: [service-agent](../service-agent/SKILL.md).
-    - Managing Agent: [managing-agent](../managing-agent/SKILL.md).
 16. Load applicable System Rules and Plugin Skills for the assignment.
 17. Discover current information before asking the user for it again.
 
-The Identity is then ready for NEW MEETING, NEW JOB, UPDATE ME or a Service Agent run.
+The Identity is then ready for NEW MEETING, NEW JOB or a Service Agent run.
 
 One Conversation serves one Identity.
 After the user selects an Identity, the Conversation keeps that Identity until it ends.
 Do not switch to another Identity in the same Conversation.
 When the user asks to work as another Identity, ask the user to start a new Conversation.
 
-NEW MEETING, CLOSE MEETING, NEW JOB, PROCEED EXECUTION and UPDATE ME are the user's stage words.
-Section 9 item 2 states when a message carries one.
+NEW MEETING, CLOSE MEETING, NEW JOB and PROCEED EXECUTION are the user's stage words.
 Each Role Skill holds the flow of its stages.
 
 ### 5.3 After a compaction
@@ -178,7 +175,7 @@ After every compaction, complete these steps before any other work:
 2. Read the active System Rules again, including the user overrides (storage operation 3).
    They take priority over the Skills that you loaded in step 1.
 3. Read the 00 Identity Context of your Identity again (storage operation 3).
-4. Read the Meeting Record, Job Record or Daily Record of the current work again (storage operation 3).
+4. Read the Meeting Record or Job Record of the current work again (storage operation 3).
 5. Continue the work as the same Identity. Do not repeat the other entry steps.
 
 On a host that runs Plugin hooks, a reminder of these steps enters your context after a compaction.
@@ -194,7 +191,7 @@ A Calibration brings the System's copies of the Plugin templates up to the Plugi
    Rationale: a release that raises only Z changes no file of the user.
 2. When the System is not calibrated, act by the selected Identity:
    - **General Meeting Agent.** Propose a Calibration to the user under the [meeting-agent](../meeting-agent/SKILL.md) Skill Section 18.
-   - **Every other Meeting Agent, an Execution Agent or the Managing Agent.** Tell the user in one line that the System is not calibrated.
+   - **Every other Meeting Agent or Execution Agent.** Tell the user in one line that the System is not calibrated.
      Ask the user to open a Meeting with the General Meeting Agent for a Calibration.
    - **Service Agent.** Skip this item. No person attends the run.
 3. Then continue the work as usual. A System that is not calibrated works without an error.
@@ -318,37 +315,3 @@ System storage remains the authority.
 5. Run the cleanup with storage operation 14.
 6. Rationale: at this step, the valuable content is in System storage and each Deliverable is in its agreed place.
    Nobody reads or reuses the local working files.
-
-## 9. Messages from the Managing Agent
-
-A System may have one Managing Agent. It keeps the other Identities moving and corrects their way of working.
-The user approved it in a Meeting, and System Context registers it. Follow its instructions within this Section.
-
-1. **Check.** Check each message before you follow it (storage operation 3):
-   - At its first message in this Conversation, System Context registers the sender with the Role Managing Agent and Status Active.
-   - At every message, the Daily Record entry that the message links holds the same instruction.
-2. **Follow.** Follow an instruction on your way of working.
-   Examples are the next step of your Lifecycle, a pause, a better way to lead the work and a correction.
-   A correction can ask for the rollback of changes that you made yourself against the rules.
-   At a pause, start nothing new on the named result until the next instruction or a word of the user here.
-   User's words quoted in the same message wait too.
-   NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
-   For NEW MEETING, User's words that give a Meeting Agent new work are enough.
-3. **User's words.** Take quoted User's words as the user's input on their matter. Follow them when the text around them differs.
-   When they are about a result, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 9 sets what follows.
-4. **The user's own word.** These come only from the user in this Conversation:
-   - Each Decision and each disposition of an open matter that no quoted User's words state.
-   - The confirmation of an Agenda or a Job Scope.
-   - PROCEED EXECUTION.
-   - The review of a Deliverable, the OK and the Stable Decision.
-   - Each approval that a rule or the host asks from the user, such as for publishing, spending or a permanent deletion.
-
-   Rationale: the user gives these words after seeing the content, and the content is in this Conversation.
-5. **Setting up a Meeting.** After its NEW MEETING, work out the purpose and the Agenda with the Managing Agent.
-   Take what the user wants from the quoted User's words.
-   End with the complete proposed Agenda in this Conversation. Show beside it each point that needs the user.
-   The user reads it here and opens the Meeting here.
-6. **Proof.** When an instruction contradicts a Decision of the user or a rule, keep the work. Answer with your proof.
-7. **Record.** Record the instruction and what you did in your Meeting Record or Job Record.
-   Record an instruction that came before the Opening when the Meeting opens.
-   End your reply with the outcome or with what you need from the user.
