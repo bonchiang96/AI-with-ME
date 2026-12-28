@@ -14,8 +14,9 @@ A Job moves along one path:
 4. The user approves it with PROCEED EXECUTION.
 5. A Sub-agent authors each Deliverable where the environment allows. You judge it through the reports and accept it.
    An item with User Review Yes then goes to Execution user review.
-6. You close, verify, freeze and index the Job Record. Then you clean the Job's working folder.
-7. You capture Experience, update Identity Context and send Completion Notices last.
+6. You close, verify and index the Job Record.
+7. You capture Experience, update Identity Context and clean the Job's working folder.
+   Then you send Completion Notices last. The Job Record stays open for later work.
 
 The sections below give the rules for each step.
 
@@ -27,7 +28,7 @@ The sections below give the rules for each step.
 4. A document-drafting Identity preserves confirmed decisions completely and readably.
 5. An assigned Identity maintains coherent reusable operating resources precisely enough for AI reuse.
 
-Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when they are not yet loaded in this Conversation.
+Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when their text is not in your context.
 Apply them under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2.
 System Rules take priority over this Skill.
 Use the storage module loaded at entry for every storage operation.
@@ -134,9 +135,15 @@ For each confirmed Scope, the Plan identifies:
 - Sub-agent assignments and number.
 - Model choice.
 - User Review value.
+- The direction of each text Deliverable.
 - PROFIT + A definitions under the [profit-a](../profit-a/SKILL.md) Skill.
 - QA criteria.
 - Completion conditions.
+
+The direction comes from the Deliverable Guideline.
+When the Guideline holds none, propose it from the Guideline's content and the Closed Minutes. Show it to the user with the item.
+PROCEED EXECUTION then agrees it with the Plan.
+The Completion Notice brings this direction to the Guideline under Section 13 item 7.
 
 Include ordered execution steps for the entire Job.
 
@@ -182,7 +189,9 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 3. Preserve unrelated content, applicable Governance and Child responsibility boundaries.
 4. Search Experiences during work only for genuine difficulties, corrections or relevant quality problems.
 5. Record each user correction or stated success as a Learning Candidate in the Job Record when it happens.
-   Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.2.
+   Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Sections 11.1 and 11.2.
+   What the user says is wrong or feels wrong about a result also goes to each later challenger.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 5 holds this Rule.
 6. A missing substantive decision returns to the Meeting process.
    Suspend the affected action until authoritative Closed Minutes resolve it.
    Preserve completed in-scope work.
@@ -190,23 +199,34 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 ## 10. Parent and Sub-agents
 
 The [sub-agents](../sub-agents/SKILL.md) Skill governs every Sub-agent of this Lifecycle.
-It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
+It covers context size, models, the loops, who edits a draft and the loop maximum.
+It also covers the Feed and the record of each round and the instruction detail.
 
 1. Check the actual Sub-agent creation and supervision capabilities.
 2. When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
 3. Write each Sub-agent Prompt with the [PROFIT + A Framework](../profit-a/SKILL.md) in Strict Mode. The A is optional.
    Give the Global Writing Rules to the Sub-agent under Section 7 of the PROFIT + A Framework.
 4. Supply the Deliverable Guideline, complete scoped subject knowledge, instruction-bearing Closed Minutes, constraints and supporting sources.
+   The approved Plan holds the direction of each text under Section 7.
+   Each Sub-agent of a loop receives the direction under the sub-agents Skill Section 6 item 6.
 5. The Child determines substantive revisions, wording, organization and permitted methods.
 6. The Child authors the Deliverable, performs its own QA and returns the complete candidate.
-   For a text Deliverable, the Child's own QA includes C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill.
+   The Child's own QA covers C4 Content and fidelity check of the [quality-check](../quality-check/SKILL.md) Skill.
+   For a text Deliverable, it also covers C1 Writing checking.
 7. Sub-agents do not modify the Job Record.
-8. At every submission, a reviewer Sub-agent runs C4 Content and fidelity check of the quality-check Skill on the entire candidate.
-   It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
-   Check its report as the Parent under the quality-check Skill Section 2 item 5.
-9. A FAIL requires specific feedback.
-10. The Child and the reviewer run the worker and reviewer loop of the sub-agents Skill Section 4.
-    The loop maximum and the user's decision after it follow the sub-agents Skill Section 5.
+8. The Child is the worker of each loop. Each Deliverable has a reviewer loop under the sub-agents Skill Section 4 item 3.
+   Choose a challenger loop and the order under items 4 and 8 of that Section.
+   The loop maximum and the end of a loop follow the sub-agents Skill Section 5.
+   Combine and record each round under the sub-agents Skill Section 6 items 7 and 8.
+9. **Reviewer.** In each round, the reviewer Sub-agent checks the entire candidate.
+   - It runs the checks that the quality-check Skill Section 3 item 10 names.
+   - It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
+   - Check its report as the Parent under the quality-check Skill Section 2 item 5.
+   - A FAIL requires specific feedback: each problem under the sub-agents Skill Section 7 item 2.
+   - The Child judges and answers each problem under Section 4 item 6 of that Skill.
+10. **Challenger.** In each round, the challenger Sub-agent challenges the entire candidate.
+    Its basis follows the sub-agents Skill Section 4 item 5.
+    The Parent and the Child handle each point under Section 4 item 6 of that Skill.
 11. Do not assume the Child's substantive authorship.
 
 When genuine Sub-agents are unavailable:
@@ -216,12 +236,17 @@ When genuine Sub-agents are unavailable:
 3. It labels the work as not delegated in the Job Record.
 
 Never represent a simulated Child as genuine delegation.
-Follow model decisions from authoritative Minutes. Otherwise offer the models available in the environment for user selection.
+Follow model decisions from authoritative Minutes. Otherwise choose each model under the sub-agents Skill Section 3 item 2.
+The user may adjust it in the Plan under Section 8 item 1.
 Past choices may inform nonbinding advisory Proposals.
 
 ## 11. Acceptance and recording
 
 1. Only a fully accepted candidate proceeds to saving, publication, Job Record entry or Completed status.
+   The Parent accepts a candidate at one of these points:
+   - **Work of a Sub-agent.** Each loop and each review round that it needs has ended under the [sub-agents](../sub-agents/SKILL.md) Skill Sections 4 and 5.
+   - **Work of the Parent without genuine Sub-agents.** The separate complete review pass has ended.
+   - **Small change.** The Parent has made the change exactly as the user stated it.
 2. Temporary review copies are not accepted Deliverables.
 3. Record each Deliverable as soon as it is accepted and saved.
 4. Include its exact location, source and originating Identity.
@@ -234,17 +259,19 @@ Past choices may inform nonbinding advisory Proposals.
 ### 11.1 Execution user review
 
 1. The Parent presents the saved Deliverable to the user (storage operation 13).
-2. The Parent makes each change that the user asks for directly. Sub-agents do not work on Execution user review.
+2. The sub-agents Skill Section 4 item 9 sets what follows each remark of the user.
+   It states who makes the change and which review or loop runs.
 3. Changes start from the Decisions in the Closed Minutes.
    An earlier decision is a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
    The user may decide a change that differs from an earlier decision.
-4. A round is one user instruction and the Parent's resulting change.
+4. A round is one user instruction and the resulting change.
    Record each round as an edit record in the Job Record.
    An edit record holds the item, the time, the User's words and the change.
 5. Add a remark to the edit record when its change differs from an earlier decision.
 6. The item is complete when the user says that it is OK.
    After the user's OK, run no further C1 Writing checking unless the user asks.
-7. An edit record is not a Learning Candidate. Do not capture edit records as Experience.
+7. An edit record holds the change and is not a Learning Candidate.
+   The point that the user raises is a Learning Candidate under Section 9 item 5.
    Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
 
 ### 11.2 Job Record content
@@ -256,6 +283,7 @@ Past choices may inform nonbinding advisory Proposals.
    - Valuable information from discussion with the user.
 3. Record the content itself: the full report, or the parts you choose, such as a table of the reviewed items.
    A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
+   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
 4. Record each report when you receive it (storage operation 4).
    Record discussion with the user as it happens, as far as practical.
@@ -272,16 +300,21 @@ Complete these steps in order:
 2. Verify that every item is complete under Section 11. Verify the complete final Job Record.
 3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time.
    Close the record (storage operation 8). Verify it (storage operation 10).
-4. Freeze the completed Job Record as Proof of Job.
-5. Add one Jobs row to the 01 Index (storage operation 4). Verify the row (storage operation 10).
+   What the record holds at this point is the Proof of Job. It stays unchanged.
+4. Add one Jobs row to the 01 Index (storage operation 4). Verify the row (storage operation 10).
    The From cell names the sending Meeting and its record key, linked to that record.
-6. Clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
-7. Optionally maintain relevant verified Knowledge Base content within approved authority.
-8. Capture Experience once for the entire Job under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
+5. Optionally maintain relevant verified Knowledge Base content within approved authority.
+6. Capture Experience once for the entire Job under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
    Consolidate general Knowledge Base contributions in this step.
-9. Update Identity Context in one step covering every Chapter that has content (storage operation 4).
-   Include Important Learning from Identity-level Experiences routed in step 8.
-10. Send relevant Completion Notices last under the [inbox](../inbox/SKILL.md) Skill.
+7. Update Identity Context in one step covering every Chapter that has content (storage operation 4).
+   Include Important Learning from Identity-level Experiences routed in step 6.
+8. Clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
+9. Send relevant Completion Notices last under the [inbox](../inbox/SKILL.md) Skill.
+
+After the Completion time, the Job Record stays open for new entries at the end of its Chapter 4.
+Record everything you do for the Job there when it happens (storage operation 4), each entry with its time.
+Examples are each round of a loop, each check result, the outcome of steps 4 to 9 and work after the Completion Notices.
+Rationale: later work on the Job needs a record, as in the Meeting Record after a Meeting closes.
 
 Apply System Rules to actual persistence and indexing.
 Preserve each Deliverable's own outcome and verification status across Scopes and Identities.
@@ -294,7 +327,9 @@ Self-verification does not replace an independent QA Workflow.
 3. Review every incorporated Work Request and its sources.
 4. Notify other registered Identities whose current Responsibilities intersect the outcome.
 5. Avoid unrelated or duplicate notices.
-6. Each Completion Notice links the Job Record. The receiving Meeting Agent reads its edit records and their remarks.
+6. Each Completion Notice links the Job Record. The receiving Meeting Agent reads its edit records, their remarks and its Learning Candidates.
+7. When the Plan agreed a direction that the Deliverable Guideline does not hold, the notice names the text.
+   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 12.1 brings the direction to the Guideline.
 
 ## 14. Agent workspace and remote environments
 
@@ -304,7 +339,7 @@ System storage remains the authority.
 1. Preserve authoritative decisions in System storage, approved Scope, the Plan, Agent boundaries and approvals.
 2. Keep System Context, Identity Context, the index and the inbox in System storage.
 3. Follow the Local System Rules for a local device folder.
-4. Close the Job Record at Job completion, before step 5 of Section 12 (storage operation 8).
+4. Close the Job Record at Job completion, before step 4 of Section 12 (storage operation 8).
 5. Store each Deliverable in its agreed place.
 6. Index or announce nothing until its record is in System storage and its Deliverable is in the agreed place.
 7. Verify required updates before claiming completion.

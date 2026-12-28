@@ -1,0 +1,177 @@
+# Change log
+
+To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](INSTALL.md), Section 6). Updating itself changes none of your records. Since 0.35.0, your Agent may rename some older pages when it next uses them, and tells you (see 0.35.0).
+
+Some version numbers were never used, such as 0.40.0.
+
+## 0.42.0 (2026-12-28)
+
+**After you update:** your System keeps working and your files stay as they are. To bring them up to date, open a Meeting with your General Meeting Agent for a **Calibration**.
+
+### Calibration
+
+- Until then, other Meeting and Execution Agents mention it in one line and carry on.
+- It covers every Identity whose folder still exists. You see what differs and decide. What you added stays; rules of your own that you keep are also written into System Rules.
+- In version X.Y.Z, a higher X (very big change) or Y (changes to guides in your files) calls for a Calibration. Z alone (behaviour, wording, fixes) does not.
+
+### Your files this version concerns
+
+The names are those of a GitHub System. In Google Drive, look for the matching Doc.
+
+| Your file | What differs |
+| --- | --- |
+| `System_Rules.md` | New rule for retired Identity folders (kept by default). Notes on overriding the Plugin. |
+| `System_Context.md` | New line for your calibrated version. Retired folders now follow System Rules. |
+| Every `00-Identity_Context.md` | New meaning for Important Learning. Meeting and Execution Agents also get Chapter 7, Operating References, for the references kept in Chapter 1. |
+| `01-Index.md` | Small guide fixes. |
+| Meeting Record guide | Findings are recorded at once, review rounds are saved, and work after closing is logged. |
+| Job Record guide | Review rounds are saved, and a closed record takes new entries at the end. |
+| Minutes guide | Where check results go, and what to say about each review loop. |
+
+### Changed
+
+**Every rule in the Plugin is now a default.** To change one, add your own rule to System Rules. It wins, and updates leave it alone.
+
+**Your Meeting Agent**
+
+- Works like a director: it talks with you and judges, and sends hands-on work to Sub-agents without being asked.
+- Records each finding and decision as it arises, Sub-agents' findings included.
+
+**Reviews and challenges**
+
+- Before a text is written, you agree who it is for, why, and what the reader takes away.
+- In a Job, each Deliverable a Sub-agent makes must go through a reviewer loop. In a Meeting, it should.
+- Where no standard settles whether work is good, a challenger tests it too, knowing what you found wrong before.
+- The writer may show why a reviewer is wrong, or defend its work against a challenger.
+- A loop ends on approval or at the round limit, where the last changes get no further check.
+
+**Your change requests**
+
+- The main Agent edits a draft itself when you give the exact change within one sentence, or to fix a word or two at the final save.
+- Other changes go to a Sub-agent, followed by a review or a challenge.
+
+**Sub-agents**
+
+- They get the goal and the problem, and work out the changes themselves.
+- Your Agent picks each model itself. As a guide, at most three run at once.
+- One that passes 200k tokens finishes its round, then hands over to a fresh one.
+
+**Learning and records**
+
+- After a long conversation is compacted, your Agent reloads its rules and current record. On hosts that run Plugin hooks, a reminder prompts it.
+- A lesson goes to one kind of Deliverable, one Identity or every Identity. Tool errors are no longer lessons.
+
+### Removed
+
+- Rules that only the Plugin's author needs.
+
+## 0.41.0 (2026-12-05)
+
+### Changed
+
+- Sub-agents get clearer briefs with more room to think: what to produce, why, and all the material. Step-by-step detail is kept for a few cases, such as limits that must not be broken or a specific mistake to fix.
+- Your main Agent no longer reads a Sub-agent's work itself. It judges the work only through the Sub-agents' reports.
+- A reviewer checks whether the work is correct. Every reasonable problem it finds must be fixed.
+- A challenger checks whether the work is good and suits you.
+- Usually each round gets a fresh reviewer or challenger. A Sub-agent that does the work and grows very long writes notes for a fresh one to carry on.
+- When a Sub-agent updates a Knowledge Base or Guideline after a Meeting, it gets the whole page, and a separate reviewer checks the result.
+
+## 0.39.0 (2026-12-01)
+
+### Added
+
+- A `sub-agents` Skill that brings the rules for running Sub-agents together.
+- Work with a standard to meet goes back and forth between a worker and a reviewer. Work without one gets a challenger.
+- A challenge step when there is a choice between options or plans.
+- A limit on the rounds, three by default. Your Agent can agree another limit with you, mainly based on your quota.
+
+## 0.38.0 (2026-11-30)
+
+### Changed
+
+- A conversation starts by finding where your System is stored: from your Project instruction, or by asking you to choose Google Drive or GitHub.
+- On GitHub, you review drafts through a link to the saved version. A Google Doc review copy is made only when you ask.
+- On GitHub, Google access is checked only when you need assets or a review copy.
+
+## 0.37.0 (2026-11-30)
+
+### Added
+
+- A `quality-check` Skill with six named checks. Your Agent runs the ones a step requires and proposes others for you to confirm.
+- Check results are saved in the Meeting Record or Job Record.
+- Your Agent checks which Plugin version it is running, without asking you.
+
+### Changed
+
+- A question or a narrow answer from you no longer counts as approval.
+- Several proposals are listed first, one line each, so you can decide quickly.
+- For design work, you first choose from a few simple options. Then you see the images.
+- `workflow-qa` now covers only independent QA.
+
+## 0.36.0 (2026-11-30)
+
+### Changed
+
+- On GitHub, review copies and assets such as images and subtitles live in your Agent's own folder in Google Drive. Your records link to the assets.
+- A review copy goes to the trash once the agreed changes are saved to GitHub.
+
+## 0.35.0 (2026-11-29)
+
+### Added
+
+- GitHub as a second home for your System, beside Google Drive. You choose one for the whole System.
+
+### Changed
+
+- In an existing Knowledge Base folder, your Agent renames the `00 Index` page to `00 Operating Guide`, and its `Knowledge Bases` chapter to `Index`. It tells you in one line.
+- In an existing Google Drive System, a `Google System Rules` Doc is renamed to `System Rules` in the same way.
+
+## 0.34.0 (2026-11-26)
+
+### Changed
+
+- A Meeting can make a Deliverable as soon as its Deliverable Guideline exists. Without one, you first discuss what the Guideline should say, and a later Meeting makes the Deliverable.
+- A new Identity gets a short, simple Scope. The details come from its own Meetings.
+- When an Identity knows nothing about its Scope yet, your Agent can start by collecting information with you.
+
+## 0.33.0 (2026-11-24)
+
+### Added
+
+- An `execution-in-meeting` guideline: a suggested way to make a Deliverable in a Meeting. Your Deliverable Guideline comes first.
+
+### Changed
+
+- Making a Deliverable is now an ordinary Agenda item. When you confirm the Agenda, the work starts.
+- A reviewer Sub-agent in a Meeting is now recommended instead of required.
+
+### Removed
+
+- The separate execution Meeting and its MJ numbers. Every Meeting is numbered the same way.
+
+## 0.32.0 (2026-11-23)
+
+### Added
+
+- Meeting Jobs: a Meeting Agent can produce a Deliverable with its own Sub-agents, in a separate execution Meeting with MJ numbers. Their reports are kept in the Meeting Record.
+
+### Changed
+
+- A Meeting Agent keeps an inbox message until its matter is on the Agenda or in Future Topics, or you say it is not needed.
+
+## 0.31.0 (2026-11-18)
+
+This release was first numbered 0.30.0.
+
+### Added
+
+- Job Records keep what matters: Sub-agent reports, research and useful points from your discussion.
+- Temporary working files are cleaned up after the work is safely saved. You are asked which shown candidates to keep before they are deleted.
+
+## 0.29.0 (2026-11-17)
+
+### Added
+
+- The Service Agent, which runs scheduled or event-triggered work without you.
+
+Earlier versions are not listed.

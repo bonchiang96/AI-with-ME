@@ -7,7 +7,7 @@ compatibility: Requires the Google Drive and Google Docs connectors through the 
 # Storage module: Google Drive
 
 The [ai-with-me](../ai-with-me/SKILL.md) Skill loads this module when Storage Rules rule 1 of System Rules names Google Drive.
-The module stays loaded for the whole Conversation.
+The module serves the whole Conversation. After a compaction, load it again under Section 5.3 of that Skill.
 Every Lifecycle and Workflow calls the operations below by number and name.
 Each Section number is the number of its operation.
 
@@ -57,6 +57,7 @@ Google Drive remains the authority.
 
 Read the Google Docs file, or the Tab of the page.
 Read the Doc in Google each time current information is needed.
+In Workspace mode, read an active working record from its workspace file until Close record.
 
 ### 3.2 Check that a page in use is current
 
@@ -66,12 +67,13 @@ Read the Doc or the Tab again from Google. Use the new version when it changed.
 
 1. Write the Doc, the Tab or the table row in Google.
    Use the Google Docs heading styles and native tables.
-2. In Workspace mode, these working records are written in the workspace:
+2. In Workspace mode, these working records are written in the workspace until Close record:
    - The Meeting Record of a Meeting Agent.
    - The Job Record of an Execution Agent or a Service Agent.
    - The Final Minutes draft of a Meeting Agent.
 3. Every other resource is written in Google.
    Examples are System Context, Identity Context, the 01 Index, the inbox and Knowledge Bases.
+   After Close record, write each later entry of a Meeting Record or a Job Record in Google.
 4. Rationale: working records take the most writes.
    Keeping them in the workspace removes most Google writes and the Google output from the Conversation.
 5. Writing checking runs on the complete final version.
@@ -106,7 +108,7 @@ Read the Doc or the Tab again from Google. Use the new version when it changed.
 ## 8. Close record
 
 1. **Hard rule.** In Workspace mode, sync at Meeting close and at Job completion.
-   At that point the records are final and the Final Minutes exist.
+   At that point the Final Minutes or the Completion Report exist.
 2. Run the completion sync under Section 9.
    After the Sub-agent's readback, the Agent does its own readback and confirms the result.
 3. In Google mode, the final records are already in Google. Read them back under Section 10.
@@ -121,7 +123,7 @@ Read the Doc or the Tab again from Google. Use the new version when it changed.
    The Sub-agent uses the cheapest model available. Otherwise the Agent performs the sync itself.
 4. **Check.** The performer of every sync does a readback in Google under Section 10.
 5. **Interim sync.** A sync before close needs only the Sub-agent's readback. The Agent does no readback.
-   Rationale: only the completion sync makes the Google record final. A second readback in between costs time and tokens.
+   Rationale: after the completion sync, all further work uses the Google record. A second readback in between costs time and tokens.
 6. **Failure.** The Agent handles a sync failure itself.
 
 ## 10. Verify
@@ -189,6 +191,7 @@ Complete these creation actions in Google:
 
 1. Create System Context from the [System Context](../../templates/system-context.md) template.
    Name `general-meeting` in its Governance Chapter.
+   Write the current Plugin version there as the Calibrated Plugin version.
 2. Create the Knowledge Base folder with its [00 Operating Guide](../../templates/knowledge-base-operating-guide.md) and [general Knowledge Base](../../templates/general-knowledge-base.md).
 3. Establish the two minimum Identities under the Identity setup in [meeting-agent](../meeting-agent/SKILL.md) Section 13:
    - The General Meeting Agent, with Agent Key `general-meeting`.

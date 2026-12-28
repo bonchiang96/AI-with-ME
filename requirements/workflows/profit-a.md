@@ -7,7 +7,7 @@ Return to the [Requirements Overview](../README.md).
 1. **Framework purpose.** PROFIT + A must provide a reusable Framework for defining AI tasks and Prompts.
    PROFIT defines the task. A defines the readiness handshake before execution.
 
-2. **Prompt applicability.** All Sub-agent Prompts and future Plugin Development Prompts must use the PROFIT + A Framework.
+2. **Prompt applicability.** All Sub-agent Prompts must use the PROFIT + A Framework.
    PROFIT is always complete. For a Sub-agent Prompt, the A is optional.
    Rationale: a Sub-agent has no user to give a start signal.
    Apply Strict Mode under [Global Writing Rules](../global-writing-rules.md).
@@ -34,7 +34,7 @@ Return to the [Requirements Overview](../README.md).
       - Other inputs.
 
       The Feed may state what each material is and what it holds.
-      The Feed must not plan the Sub-agent's work in detail.
+      The Feed must not plan the Sub-agent's work.
    5. **I — Insight.** Define how the material in the Feed should be used and how the Result should be shaped.
       Insight also states who receives the Result, for what purpose, and its quality.
       Insight may include:
@@ -47,14 +47,15 @@ Return to the [Requirements Overview](../README.md).
       - Strategic direction.
       - Other interpretation.
 
-      Insight may give a direction for the steps, such as about three commands to use and what each does.
-      Insight must not fence how each step must be done.
+      Insight also gives the goal and the hard limits.
+      In a Sub-agent Prompt, the steps and the method stay with the Sub-agent.
    6. **T — Template.** Define two parts:
       1. **Output.** How the Result is presented, such as a file, a plan, data or code.
          This covers the Result's structure, format and presentation.
       2. **Report.** What the Sub-agent replies to the Parent after the work.
 
    [Sub-agents Section 7](../guidelines/sub-agents.md#7-instruction-detail) sets where detail fits in a Sub-agent Prompt.
+   Its Section 7.2 is a Rule: the Prompt gives the goal and the direction, and the Sub-agent thinks out the change.
 
 4. **Feed Modes.** Use the applicable mode:
 

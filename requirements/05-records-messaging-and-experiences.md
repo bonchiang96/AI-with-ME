@@ -130,6 +130,24 @@ Return to the [Requirements Overview](README.md).
    1. Step 4 of NEW MEETING, before the Agenda, under [Meeting Lifecycle Section 1.1](03-meeting-lifecycle.md#1-initialization-and-preparation).
    2. Step 3 of CLOSE MEETING under [Meeting Lifecycle Section 3.3](03-meeting-lifecycle.md#3-closing-and-handoff).
 
+   **For a challenger.** This search applies in a Meeting and in a Job.
+   Before the challenger loop on a Deliverable starts, find the user's judgments on it and on similar Deliverables.
+   This search is separate from the checkpoints above and in Section 3.2. Look in these places:
+
+   - The Learning Candidates of the current Meeting or Job.
+   - The Deliverable Guideline of this Deliverable.
+   - The Guidelines of similar Deliverables. The Deliverables Chapter of a Meeting Agent's index lists each Deliverable with its Location.
+   - The Learning Candidates in the closed Job Records about this Deliverable and similar ones.
+     The Jobs Chapter of an Execution Agent's index lists each Job with its Scope and its Job Record.
+   - The Important Learning Chapter in the Agent's own Identity Context.
+     Read it also in the Identity Context of each Identity that governs or makes this Deliverable or a similar one.
+     System Context gives the Location of each identity folder.
+   - The general Knowledge Base.
+
+   Rationale: a judgment under Section 3.8 item 1 stays in the Job Record until a later Meeting brings it to the Guideline.
+
+   Each relevant judgment goes to the challenger under [Sub-agents Section 4.5](guidelines/sub-agents.md#4-loops).
+
    Perform one full-lifecycle Capture after post-closure Knowledge Base consolidation and before the Identity Context update.
    The closing sequence follows [Meeting Lifecycle Section 3.7](03-meeting-lifecycle.md#3-closing-and-handoff).
 
@@ -144,8 +162,8 @@ Return to the [Requirements Overview](README.md).
    Review every Learning Candidate and the whole Meeting or Job.
    Route each Experience under [Section 3.8](#3-experience-learning).
    Apply each Experience directly to its target. No record stores the routing.
-   Consolidate every general Knowledge Base contribution under [Foundation Section 4.5](01-foundation.md#4-scoped-knowledge-base).
-   No Experience entry is required in frozen Job Records or Minutes.
+   Consolidate every contribution to the general Knowledge Base or to a Deliverable Guideline under [Foundation Section 4.5](01-foundation.md#4-scoped-knowledge-base).
+   No Experience entry is required in closed Job Records or Minutes.
 
 5. **Experience quality.** Experience contributions follow Knowledge Base writing rules under [Foundation Section 4.5](01-foundation.md#4-scoped-knowledge-base).
 
@@ -165,18 +183,27 @@ Return to the [Requirements Overview](README.md).
    User's words follow [Global Communication Rules Section 2.8](global-communication-rules.md#2-language).
    A Learning Candidate is a working note. It is routed only at capture.
 
-7. **Kinds of Experience.** An Experience is one of two kinds:
+7. **Kinds of Experience.** An Experience concerns the user or a Deliverable.
+   A tool error is normal, and the Agent solves it itself. It is neither an Experience nor a Learning Candidate.
+   An Experience is one of two kinds:
 
-   1. A failure Experience arises when the user asks for a change or correction, or states that the Agent got something wrong.
+   1. A failure Experience arises when the user asks for a change or correction, or states that something is wrong or feels wrong.
+      When a result has passed a challenger and the user raises a new point, that point is always an Experience.
+      Rationale: the challenger did not find the point. The next challenger must learn it.
    2. A success Experience arises when the user states that something was good.
       Identify the pattern behind the success, such as the planning, the thinking or the method.
       State the pattern so it can apply widely.
 
 8. **Routing test.** Route each Experience by whom it helps:
 
-   1. Experience that helps this Identity work better goes to the Important Learning Chapter of its Identity Context.
-   2. Experience that helps the user and other Identities work better goes to the general Knowledge Base.
-   3. External subject knowledge found during the work goes to a scoped Knowledge Base under [Foundation Section 4.4](01-foundation.md#4-scoped-knowledge-base).
+   1. Experience that helps one kind of Deliverable only goes to its Deliverable Guideline.
+      The Meeting Agent that governs the Deliverable writes it there.
+      An Execution Agent leaves it as a Learning Candidate in its Job Record. The governing Meeting Agent reads it there under [Execution Lifecycle Section 3.5](04-execution-lifecycle.md#3-completion-and-communication).
+   2. Experience that helps this Identity across its Deliverables goes to the Important Learning Chapter of its Identity Context.
+   3. Experience that helps every Identity goes to the general Knowledge Base.
+   4. External subject knowledge found during the work goes to a scoped Knowledge Base under [Foundation Section 4.4](01-foundation.md#4-scoped-knowledge-base).
+
+   One Experience goes to one target: the widest one that it helps.
 
 9. **Capture timing.** A Meeting captures once after scoped Knowledge Base and Deliverable Guideline consolidation.
    A Job captures once after verified Job finalization.

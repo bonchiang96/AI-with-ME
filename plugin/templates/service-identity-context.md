@@ -60,7 +60,8 @@
 8. **Chapter rules.** Apply these rules to the Chapters:
 
    1. Working Group names the governing Meeting Agent and the Identities whose work the Service Agent uses.
-   2. Important Learning holds what helps this Service Agent work better.
+   2. Important Learning holds Identity-level Experience: what helps this Service Agent across its runs.
+      Examples are what the user finds wrong or good in its results, and the ways of working that suit the user.
    3. Important Things or High-Priority Items holds what must not go wrong within the Scope.
    4. The governing Meeting Agent enters a user-confirmed matter only after verified Closed Minutes.
       It keeps the source reference.

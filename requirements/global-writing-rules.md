@@ -40,19 +40,17 @@ Return to the [Requirements Overview](README.md).
 
    Strict Mode always applies to:
 
-   8. The entire Requirements, including retained content, additions, consolidation and future revisions.
-   9. Global Writing Rules and Global Communication Rules.
-   10. Sub-agent Prompts and Plugin Development Prompts.
-   11. Inbox messages.
-   12. Final Minutes.
+   8. Global Writing Rules and Global Communication Rules.
+   9. Sub-agent Prompts.
+   10. Inbox messages.
+   11. Final Minutes.
 
 4. **Standard Mode artifacts.** Apply Standard Mode to:
 
    1. Business proposals.
    2. Identity Context.
    3. Knowledge Base content.
-   4. The root README.
-   5. Meeting Records and Job Records.
+   4. Meeting Records and Job Records.
 
 5. **Mode selection.** The intended artifact type determines the mode.
    A draft of a Strict Mode artifact uses Strict Mode.
@@ -205,6 +203,6 @@ A sentence that contains Chinese follows Section 7.2. Every other sentence follo
 1. **Follow.** Apply these rules while writing every output.
 
 2. **Writing checking.** Writing checking means checking and enhancing the text.
-   It checks the complete final version against these rules and its Writing Mode. Then it corrects and improves the text.
+   It checks the complete final version against these rules and its Writing Mode. The author then corrects and improves the text.
    The final delivered content must satisfy every applicable rule.
    C1 Writing checking of the quality-check Skill holds the checking procedure, under [Quality Section 1.4](06-quality.md#1-quality-checks).

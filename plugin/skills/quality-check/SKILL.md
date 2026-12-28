@@ -20,10 +20,10 @@ The checks are:
 
 | Check | Name | Performed by |
 | --- | --- | --- |
-| C1 | Writing checking | A new reviewer Sub-agent. Without a Sub-agent, the author. |
+| C1 | Writing checking | A new reviewer Sub-agent. Without a Sub-agent, the author. In a loop, see Section 3 item 10. |
 | C2 | Save check | The Agent that saves the artifact. |
 | C3 | Formatting check | The Agent that saves the artifact. |
-| C4 | Content and fidelity check | A reviewer Sub-agent. |
+| C4 | Content and fidelity check | A reviewer Sub-agent. In a loop, see Section 3 item 10. |
 | C5 | Reader check | A new reader Sub-agent. |
 | C6 | Whole-result check | A reviewer Sub-agent. |
 
@@ -38,7 +38,7 @@ The checks are:
    The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets which reports.
    - Check that the reason behind each item in the report is correct. This includes the items the reviewer passed.
    - Judge whether each problem that the reviewer found is reasonable.
-     The writer must fix each reasonable problem. The check then runs again under Section 3 item 6.
+     The worker responds to each reasonable problem under Section 4 item 6 of that Skill. The check then runs again under Section 3 item 6.
 6. Give each Sub-agent its Prompt under the [profit-a](../profit-a/SKILL.md) Skill.
    A Sub-agent that checks written content receives the Global Writing Rules under Section 7 of that Skill.
 7. Run each reviewer and reader Sub-agent under the [sub-agents](../sub-agents/SKILL.md) Skill.
@@ -61,29 +61,50 @@ These rules apply to every check.
    - Evidence.
    - Findings.
    - A result: PASS, FAIL or Unable to Verify.
+
+   A reviewer's report shows both sides: what the item meets and what it does not meet.
+   A finding of a Sub-agent states the problem, its place and its reason. The author decides the change.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 7 item 2 holds this Rule.
 5. **Evidence.** Report inadequate evidence without presuming compliance.
-   A fidelity finding names a useful starting point for the correction and its final impact.
+   A fidelity finding names the place where the divergence starts and its final impact.
 6. **Correction.** Correct every FAIL of a check you run yourself.
+   For a Sub-agent's draft, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 7 sets who makes the correction.
    For a reviewer Sub-agent's findings, the Parent judges each one under Section 2 item 5.
-   Run the check again on each corrected item.
+
+   Outside a loop, run the check again on each corrected item. For C1, Section 4.1 item 4 sets the rounds.
+   In a loop, item 10 applies.
    A review-only QA Job reports each FAIL and does not correct it.
 7. **Where results go.** The Parent records the result of every check in the record of the work:
    - A Meeting: the Meeting Record, inside its Agenda item or its Post-Meeting Action Log.
+     A check that runs after the Meeting closes goes into the Post-Meeting Action Log.
    - A Job: Chapter 4 Execution & QA Log of the Job Record.
-   - Final Minutes also record their check results in Chapter 5 Sources & Quality Verification.
+   - Final Minutes also record the results of the checks before the close in Chapter 5 Sources & Quality Verification.
 
    Name who performed each check: the Agent itself or the Sub-agent by its role.
    Without a genuine Sub-agent, the author runs a separate complete pass of the check itself. Record that.
 8. **Sub-agent reports.** A Sub-agent report is part of the Meeting Record or the Job Record as evidence.
    Paste the full report, or record the parts you choose, such as a table of the reviewed items.
+   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
    Record the report when it arrives, before any cleanup of the working folder.
 9. **Language.** Apply the language rules of the [global-communication-rules](../global-communication-rules/SKILL.md) Skill.
+10. **Checks in a loop.** When a Sub-agent makes a draft in a loop, C4 runs inside the loop. For text under C1, C1 also runs there.
+    - The worker runs these checks as its own QA on each version it delivers, including its last change at the loop maximum.
+    - The reviewer runs these checks on each version it receives.
+      The sub-agents Skill Section 4 item 3 states where this loop runs.
+    - The challenger challenges whether the version is good and suitable.
+      The worker's own QA covers the changes it makes in the challenger loop.
+    - When the last loop has ended under the [sub-agents](../sub-agents/SKILL.md) Skill Section 5 item 3, these checks are complete.
+    - After user review, the sub-agents Skill Section 4 item 9 sets which review rounds and loops run.
+      These checks run in them too.
+
+    Rationale: a check that no further change follows has no effect.
 
 ## 4. Checks
 
 ### 4.1 C1 Writing checking
 
-C1 checks the text against the Global Writing Rules, its Writing Mode and the language rules. It also enhances the text.
+C1 checks the text against the Global Writing Rules, its Writing Mode and the language rules.
+The author then corrects and enhances the text.
 
 1. **Applies to.** Final Minutes, Knowledge Bases and text Deliverables.
    Other outputs follow the Global Writing Rules without separate checking.
@@ -91,13 +112,17 @@ C1 checks the text against the Global Writing Rules, its Writing Mode and the la
    Non-text Deliverables, such as a website, are outside C1.
 2. **Performed by.** A new reviewer Sub-agent checks the final version.
    Without a genuine Sub-agent, the author checks it under Section 3 item 7.
+   In a loop, Section 3 item 10 sets who runs C1.
    For a text Deliverable, the author also runs C1 as part of its own QA.
 3. **Steps.**
    1. Run C1 on the complete final version, in its final language.
       Storage operation 4 states which saved version C1 runs on.
-   2. Give the reviewer only the final version, its Writing Mode and the Global Writing Rules.
+      In a loop, run C1 on each version that the worker delivers.
+   2. Outside a loop, give the reviewer only the final version, its Writing Mode and the Global Writing Rules.
    3. The reviewer checks the text against every rule of the [global-writing-rules](../global-writing-rules/SKILL.md) Skill and its Writing Mode.
-   4. The reviewer enhances the text and replies with feedback. It never translates the content.
+   4. The reviewer reports each place that the author can correct or improve.
+      Each feedback item states the problem, its place and its reason under Section 3 item 4.
+      The author writes the new text. C1 never translates the content.
    5. When the Agent can run a script, include a mechanical scan:
       - Strict Mode: every semicolon, including "；", and every sentence over its length limit.
         Count words in English sentences. Count units in Chinese and mixed Chinese-English sentences.
@@ -109,20 +134,26 @@ C1 checks the text against the Global Writing Rules, its Writing Mode and the la
       3. In Knowledge Bases, User's words stay with the knowledge they explain.
       4. User's words stay untranslated. C1 does not check the wording of User's words.
    7. In Final Minutes, confirm that no user example, imagined situation or thinking aloud is recorded as a Decision.
-   8. The author applies each feedback item about the Global Writing Rules.
-   9. The author ignores feedback that changes the meaning. The author makes the final judgment.
-   10. Correct every found item:
+   8. The author first judges each feedback item about the Global Writing Rules against the rule and the text.
+      It applies each item that is right. For each other item, it states why.
+      The author of a Sub-agent's draft is that Sub-agent, not the Parent.
+   9. Leave out feedback that changes the meaning. For a Sub-agent's draft, the Parent judges this under Section 2 item 5.
+      For other text, the author makes the final judgment.
+   10. The author corrects the text for every feedback item that is right. The items cover:
        - Wording, structure and terminology.
        - Ambiguity and sentence construction.
        - Paragraph structure.
        - Negative echo and defensive thinking.
        - Strict Mode rules.
        - Content language and the placement of User's words.
-4. **Rounds.** One reviewer round is enough.
+4. **Rounds.** Outside a loop, one reviewer round is enough.
+   In a loop, the sub-agents Skill Section 5 sets the rounds.
    Text Deliverables also follow the review rounds of their Workflow.
-   Text that changes in user review needs no new C1. Run it again only when the user asks.
+
+   In user review, a change that a Sub-agent makes gets its C1 in its review round or its loop.
+   A small change needs no new C1. Run it again only when the user asks.
    Rationale: the user has read the final version.
-5. **Result.** C1 is PASS only after every found item is corrected.
+5. **Result.** C1 is PASS only after the text is corrected for every feedback item that is right.
    Record the result, the reviewer and whether the mechanical scan ran.
 
 Rationale: an Agent that checks its own writing tends to record PASS without checking. A reviewer who did not write the text reads it as a reader does.
@@ -138,10 +169,15 @@ C2 checks that the saved artifact is complete and meets its Operating Guide.
    1. Read back the complete saved artifact (storage operation 10). A draft in the Conversation is not evidence.
    2. Check each Local QA criterion in the artifact's Operating Guide.
    3. For text under C1, confirm that C1 ran and that the saved text matches the checked version.
-      Changes from user review also match.
+      These changes also match:
+      - The worker's last change at the loop maximum. The worker ran C1 on it under Section 3 item 10.
+      - Changes from user review.
+      - The one or two wrong words that the Parent corrects at the final save.
+        The sub-agents Skill Section 4 item 7 allows this correction.
    4. Run C3 on the saved artifact.
-   5. Correct every failure. Read back the saved artifact again.
+   5. Correct every failure under Section 3 item 6. Read back the saved artifact again.
 4. **Result.** Record PASS or FAIL for C2 and C3 with the findings.
+   For Final Minutes, record them in the Post-Meeting Action Log of the Meeting Record.
 
 ### 4.3 C3 Formatting check
 
@@ -164,8 +200,9 @@ C4 checks that the content is complete, correct, inside the approved Scope and f
 
 1. **Applies to.** Every Deliverable and Final Minutes, against their Decisions, Deliverable Guideline and sources.
 2. **Performed by.** A reviewer Sub-agent. The Parent checks its report under Section 2 item 5.
+   In a loop, Section 3 item 10 sets who runs C4.
 3. **Steps.**
-   1. Compare the full substantive meaning with the Decisions, the Deliverable Guideline and the sources.
+   1. Compare the full substantive meaning of the whole item with the Decisions, the Deliverable Guideline and the sources.
       Cover intent, requirements, constraints, qualifications and approved revisions.
    2. Find omissions, weakening, excessive editing, unauthorized additions and changed requirements.
    3. Check every example and every premise literally:
@@ -191,6 +228,7 @@ C5 checks that a reader-facing text reads well. A check that each requirement is
    4. Select the real blockers from the report.
       Keep the user's decided wording. Return the user's own model or numbers to the Meeting.
    5. Send the author one numbered retry list built from the report. Mark the user's own numbers as fixed.
+      Each item holds the place and the problem that the reader reported. The author decides the change.
       One retry is usually enough.
 4. **Result.** Record the reader report and the retry list.
 
@@ -199,6 +237,9 @@ C5 checks that a reader-facing text reads well. A check that each requirement is
 C6 checks the whole result of work made in steps. It finds what step checks miss.
 
 1. **Applies to.** A Deliverable or change that Sub-agents make in several steps.
+   Each step makes a different part of the result, such as one Chapter of a Book.
+   The rounds and the loops on the same part belong to one step.
+   When one loop covers the whole result, its reviewer runs C6 inside that loop.
 2. **Performed by.** A reviewer Sub-agent. The Parent checks its report under Section 2 item 5.
 3. **Steps.**
    1. Run the checks for each step after that step.

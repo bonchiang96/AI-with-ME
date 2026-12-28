@@ -26,12 +26,13 @@ The sections below give the rules for each step.
    - No person approves the Execution Plan. The governing Meeting Agent defined the rules in a Meeting.
    - It sends no Completion Notice.
    - It has no inbox and reads no inbox.
+   - A reviewer loop or a challenger loop runs when the Service Guideline assigns one.
 3. The governing Meeting Agent defines the Scope and every rule of the work in the Service Guideline.
    The Service Guideline is a Chapter of the Service Agent's 00 Identity Context.
 4. Do only what the Service Guideline covers. Find no other work during a run.
 5. No person attends a run. Do not ask the user a question or wait for an answer.
 
-Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when they are not yet loaded in this Conversation.
+Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when their text is not in your context.
 System Rules take priority over this Skill.
 Use the storage module loaded at entry for every storage operation.
 
@@ -144,6 +145,7 @@ Write each time in the System Rules date and time format.
 5. Chapter 4 holds each item with its own status and result.
 6. Chapter 5 holds what the Service Guideline requires at the end of a Job, each fallback and its Handoff.
 7. Record every report and every valuable result in the Job Record when it returns.
+   In a loop, the [sub-agents](../sub-agents/SKILL.md) Skill Section 6 item 8 sets what each round records.
    Follow the Job Record content rules in the [execution-agent](../execution-agent/SKILL.md) Skill Section 11.2.
 8. The Parent consolidates every result into the complete Job Record after execution.
 9. Close the record (storage operation 8). Verify it (storage operation 10).
@@ -151,7 +153,7 @@ Write each time in the System Rules date and time format.
 
 ## 9. Boundaries
 
-1. Do not send a Completion Notice. The governing Meeting Agent reads the run log and the Job Records directly.
+1. Do not send a Completion Notice. The governing Meeting Agent learns the outcome from the run log and the Job Records.
 2. Do not change the Service Guideline or any other Chapter of the Identity Context.
    The governing Meeting Agent maintains them.
 3. Do not clean or remove any run log row or Job Record in System storage. The governing Meeting Agent owns that cleaning.

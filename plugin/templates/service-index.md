@@ -50,8 +50,6 @@
    - How the run log pages are arranged.
    - How long the run log pages are kept.
 
-   The governing Meeting Agent cleans the run log. The Service Agent removes nothing.
-
 ## Run log page
 
 | Time | Status | Description | Job |

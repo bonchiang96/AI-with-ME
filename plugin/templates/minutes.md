@@ -53,7 +53,8 @@
    The Final Minutes page enters this resource when the Meeting closes.
 
 6. **Local QA criteria.** C2 Save check of the quality-check Skill checks these points.
-   Record PASS or FAIL for C1, C2 and C3 in Chapter 5 Sources & Quality Verification.
+   Record PASS or FAIL for C1 in Chapter 5 Sources & Quality Verification.
+   Record PASS or FAIL for C2 and C3 in the Post-Meeting Action Log of the Meeting Record.
 
    1. Every Metadata item is present.
    2. Each Finding keeps its observation, evidence, Scope and limitations.
@@ -64,5 +65,6 @@
    6. Each Deliverable this Meeting decided has its full Guideline content.
    7. Each Deliverable this Meeting decided has its executor and any Execution arrangement.
    8. Deliverable work in this Meeting has its agreed Plan, accepted Deliverables, review Decisions and Stable Decision.
+      Each loop has its main problems, their changes and its defended points with their reasons.
    9. Material gaps are identified without speculation.
    10. The file holds only current truth.

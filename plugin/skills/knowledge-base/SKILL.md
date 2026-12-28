@@ -85,7 +85,7 @@ These never belong in a Knowledge Base:
 - Guidance on how to produce a Deliverable. This belongs in its Deliverable Guideline.
 - Task assignments, such as who is responsible for an action.
 - Job or Meeting status, and statements that a Meeting will decide something.
-- Agent instructions and Lifecycle rules. These belong in the Plugin or System Rules.
+- Agent instructions and Lifecycle rules. These belong in System Rules, or in the Plugin when the user is its author.
 - History and correction wording, such as "previously", "corrected", "legacy", "此前", "最新纠正" or "旧".
 - Lists of Minutes links used as a source chapter.
 
@@ -124,8 +124,18 @@ Experience is handled separately under Section 11.
    Several Identities write Knowledge Bases. Read the current version right before you write it.
 2. For Closed-Minutes-based work, also read the new verified Closed Minutes.
 3. Consolidate throughout the complete resource. Do not append. Keep every heading numbered.
-   A Sub-agent that consolidates receives the whole resource under the [sub-agents](../sub-agents/SKILL.md) Skill Section 7 item 3.
-   Remove an Operating Guide Chapter that the Knowledge Base still holds. The folder 00 Operating Guide governs it.
+
+   A Sub-agent that consolidates receives these sources:
+   - The whole resource and the complete Closed Minutes.
+   - The Knowledge Base folder 00 Operating Guide.
+   - This Skill, for the format in Section 3 and the content limits in Section 5. For a Guideline, also Section 12.
+
+   It classifies the outcomes for that resource and finds the parts to consolidate itself.
+   Follow the [sub-agents](../sub-agents/SKILL.md) Skill Section 7 items 2 and 3.
+   Its direction under Section 6 item 6 of that Skill comes from the Scope of the resource and the Closed Minutes.
+   The Knowledge Base may still hold an Operating Guide Chapter.
+   Move each valid point that only this Chapter holds to the Chapter that owns its meaning.
+   Then remove the Operating Guide Chapter. The folder 00 Operating Guide governs the Knowledge Base.
 4. Retain all valid knowledge.
 5. Integrate newly confirmed subject matter.
 6. Replace only genuinely superseded content. Replace its Rationale and Design Intent with those of the new truth.
@@ -161,15 +171,35 @@ Ordinary updates do not require the full Historical Minutes collection.
 2. In a Job, search once after Scope confirmation and record establishment, before Proposal preparation.
 3. During a Job, search only for genuine difficulties, corrections or relevant quality problems.
 4. In a Meeting, search at step 4 of NEW MEETING, before the Agenda, and at step 3 of CLOSE MEETING.
-5. Experiences remain advisory.
-6. Assess evidence, applicability, freshness, Scope and limitations against current requirements.
-7. Experiences cannot override governing decisions, instructions, approvals or assigned Scope.
+5. **For a challenger.** Before the challenger loop on a Deliverable starts, find the user's judgments on it and on similar Deliverables.
+   This search is separate from items 2 to 4. Look in these places:
+   - The Learning Candidates of the current Meeting or Job.
+   - The Deliverable Guideline of this Deliverable.
+   - The Guidelines of similar Deliverables. The Deliverables Chapter of a Meeting Agent's 01 Index lists each Deliverable with its Location.
+   - The Learning Candidates in the closed Job Records about this Deliverable and similar ones.
+     The Jobs Chapter of an Execution Agent's 01 Index lists each Job with its Scope and its Job Record.
+   - The Important Learning Chapter in your own Identity Context.
+     Read it also in the Identity Context of each Identity that governs or makes this Deliverable or a similar one.
+     System Context gives the Location of each identity folder.
+   - The general Knowledge Base.
+
+   Rationale: a judgment under Section 11.3 item 1 stays in the Job Record until a later Meeting brings it to the Guideline.
+
+   Give each relevant judgment to the challenger under the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 5.
+6. Experiences remain advisory.
+7. Assess evidence, applicability, freshness, Scope and limitations against current requirements.
+8. Experiences cannot override governing decisions, instructions, approvals or assigned Scope.
 
 ## 11. Experience
 
 ### 11.1 Kinds of Experience
 
-1. **Failure Experience.** It arises when the user asks for a change or correction, or states that the Agent got something wrong.
+An Experience concerns the user or a Deliverable.
+A tool error is normal, and the Agent solves it itself. Record none as an Experience or a Learning Candidate.
+
+1. **Failure Experience.** It arises when the user asks for a change or correction, or states that something is wrong or feels wrong.
+   When a result has passed a challenger and the user raises a new point, that point is always an Experience.
+   Rationale: the challenger did not find the point. The next challenger must learn it.
 2. **Success Experience.** It arises when the user states that something was good.
    Identify the pattern behind the success, such as the planning, the thinking or the method.
    State the pattern so it can apply widely.
@@ -186,11 +216,15 @@ Ordinary updates do not require the full Historical Minutes collection.
 
 Route each Experience by whom it helps:
 
-1. **Helps this Identity work better.** It goes to the Important Learning Chapter of this Identity's Identity Context.
-2. **Helps the user and other Identities work better.** It goes to the general Knowledge Base.
-3. **External subject knowledge** found during the work goes to a scoped Knowledge Base under Section 7.
+1. **Helps one kind of Deliverable only.** It goes to the Deliverable Guideline.
+   The Meeting Agent that governs the Deliverable writes it there.
+   An Execution Agent leaves it as a Learning Candidate in its Job Record.
+   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 12.1 brings it to the Guideline.
+2. **Helps this Identity across its Deliverables.** It goes to the Important Learning Chapter of this Identity's Identity Context.
+3. **Helps every Identity.** It goes to the general Knowledge Base.
+4. **External subject knowledge** found during the work goes to a scoped Knowledge Base under Section 7.
 
-One Experience goes to one target. The more general target applies when it helps other Identities.
+One Experience goes to one target: the widest one that it helps.
 
 A general Knowledge Base Experience states a project-neutral lesson.
 Keep the project name in its Source reference.
@@ -205,12 +239,12 @@ Merge Experiences that share one lesson.
 4. Compare each Experience with governing sources and existing Knowledge Base content.
 5. Verify evidence, novelty and limitations.
 6. Apply the routing test in Section 11.3.
-7. Consolidate each general Knowledge Base contribution under Section 8.
+7. Consolidate each contribution to the general Knowledge Base or to a Deliverable Guideline under Section 8.
 8. Pass each Identity-level Experience to the Identity Context update.
 9. Preserve circumstances, user intent, the actual result, evidence, limitations and future applicability.
 10. Apply each Experience directly to its target. No record stores the routing.
 
-Frozen Job Records and Minutes need no Experience entry.
+Closed Job Records and Minutes need no Experience entry.
 
 ## 12. Deliverable Guideline
 
@@ -226,11 +260,16 @@ Every Deliverable has a Guideline, whatever its Workflow, including work done wi
 1. Every rule in this Skill for Knowledge Bases applies to the Guideline. It has no separate rule set.
    The one exception is writing checking under Section 8 item 10 of this Skill. The Guideline follows the Global Writing Rules without writing checking.
 2. It holds current truth only. Exclude historical and superseded content.
+   A user's judgment under item 8 is current truth as long as it guides the next result.
 3. Keep Rationale and Design Intent with each guidance point.
 4. Use the Knowledge Base format in Section 3. The Guideline holds its Contents and its guidance.
 5. Its content depends on the Deliverable. No Workflow fixes a Guideline content template.
 6. When a Meeting Agent executes the Deliverable, the Guideline may hold the Execution arrangement.
    The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 14 lists its content.
+7. The Guideline holds the direction of each text it covers. The meeting-agent Skill Section 7 item 16 defines the direction.
+8. The Guideline holds the user's judgments on results of this kind of Deliverable that Section 11.3 routes to it.
+   Each one states what the user finds wrong or good, the reason and the User's words.
+   Rationale: the challenger of this Deliverable and of each similar one uses them.
 
 ### 12.3 Owner and timing
 
@@ -265,4 +304,4 @@ The Meeting Agent proposes the arrangement for each Deliverable. The user confir
    The link is the Locator of the Guideline page (storage operation 11).
 2. The Execution Agent produces the Deliverable from the Guideline and the relevant Knowledge Bases.
 3. In a Meeting Job, the Meeting Agent reads the Guideline link from Authoritative Sources in the Meeting Record.
-   The Sub-agents produce the Deliverable from the Guideline and the relevant Knowledge Bases.
+   The Sub-agents produce the Deliverable from the Guideline, the relevant Knowledge Bases and the Decisions of this Meeting.

@@ -121,9 +121,15 @@ Return to the [Requirements Overview](README.md).
    - Sub-agent assignments and number.
    - Model choice.
    - User Review value.
+   - The direction of each text Deliverable.
    - PROFIT + A definitions.
    - QA criteria.
    - Completion conditions.
+
+   The direction comes from the Deliverable Guideline.
+   When the Guideline holds none, the Execution Agent proposes it from the Guideline's content and the Closed Minutes.
+   It shows the direction to the user with the item. PROCEED EXECUTION then agrees it with the Plan.
+   The Completion Notice brings this direction to the Guideline under [Section 3.5](#3-completion-and-communication).
 
    Include ordered execution steps covering the entire Job.
    Preserve the authorship boundary in [Section 4.3](#4-execution-parent-and-sub-agents).
@@ -180,21 +186,23 @@ Return to the [Requirements Overview](README.md).
 
 9. **Execution user review.** An item with User Review No is complete when its candidate is accepted and saved.
    An item with User Review Yes goes to Execution user review after acceptance. It is complete when the user says that it is OK.
-   During Execution user review, the Parent makes each change directly, without Sub-agents.
+   During Execution user review, [Sub-agents Section 4.10](guidelines/sub-agents.md#4-loops) sets what follows each remark of the user.
+   It states who makes the change and which review or loop runs.
 
    Changes start from the Decisions in the Closed Minutes. An earlier decision is a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
    The user may decide a change that differs from an earlier decision.
 
-   A round is one user instruction and the Parent's resulting change.
+   A round is one user instruction and the resulting change.
    Each round is an edit record in the Job Record. An edit record holds the item, the time, the User's words and the change.
    A remark is added to the edit record when its change differs from an earlier decision.
 
    After the user's OK, no further C1 Writing checking runs unless the user asks.
-   An edit record is not a Learning Candidate. The Execution Agent does not capture it as Experience.
+   An edit record holds the change and is not a Learning Candidate. The point that the user raises is a Learning Candidate under Section 2.10.
    Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
 
 10. **Learning Candidates.** Record each user correction or stated success as a Learning Candidate in the Job Record when it happens.
-   Learning Candidates follow [Records, Messaging and Experiences Section 3.6](05-records-messaging-and-experiences.md#3-experience-learning).
+    Learning Candidates follow [Records, Messaging and Experiences Sections 3.6 and 3.7](05-records-messaging-and-experiences.md#3-experience-learning).
+    What the user says is wrong or feels wrong about a result also goes to each later challenger under [Sub-agents Section 4.5](guidelines/sub-agents.md#4-loops).
 
 ## 3. Completion and communication
 
@@ -204,14 +212,18 @@ Return to the [Requirements Overview](README.md).
       Run C2 Save check under [Quality Section 1.5](06-quality.md#1-quality-checks) on each saved Deliverable. Verify their Job Record entries.
    2. Verify that every item is complete. Verify the complete final Job Record.
    3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time. Close the record with storage operation 8.
-   4. Freeze the completed Job Record.
-   5. Add one Jobs row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox). Verify the row.
+   4. Add one Jobs row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox). Verify the row.
       Indexing follows [Environments and Acceptance Section 2.8](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   6. Clean the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   7. Optionally maintain relevant verified Knowledge Base content within approved authority.
-   8. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
-   9. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
-   10. Send relevant Completion Notices last as inbox rows.
+   5. Optionally maintain relevant verified Knowledge Base content within approved authority.
+   6. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
+   7. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
+   8. Clean the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   9. Send relevant Completion Notices last as inbox rows.
+
+   After the Completion time, the Job Record stays open for new entries at the end of its Chapter 4.
+   Everything done for the Job is recorded there when it happens, each entry with its time.
+   Examples are each round of a loop, each check result, the outcome of steps 4 to 9 and work after the Completion Notices.
+   Rationale: later work on the Job needs a record, as in the Meeting Record after a Meeting closes.
 
    Apply System Rules to actual persistence and indexing.
    Knowledge Base maintenance remains discretionary for independently discovered knowledge under [Foundation Section 4.7](01-foundation.md#4-scoped-knowledge-base).
@@ -232,7 +244,7 @@ Return to the [Requirements Overview](README.md).
    - Execution.
    - Completion.
 
-   Freeze the verified completed record as concise Proof of Job.
+   What the record holds when it closes under Section 3.1 step 3 is the concise Proof of Job. It stays unchanged.
 
 3. **Distinct outcomes.** Work across multiple Scopes or originating Identities must preserve each Deliverable's actual outcome and verification status.
 
@@ -243,7 +255,13 @@ Return to the [Requirements Overview](README.md).
    Review every incorporated Work Request and its authoritative sources.
    Notify other directly related registered Identities when their current Responsibilities intersect the completed outcome.
 
-   Each Completion Notice links the Job Record. The Meeting Agent reads its edit records and their remarks.
+   Each Completion Notice links the Job Record. The Meeting Agent reads its edit records, their remarks and its Learning Candidates.
+   It confirms with the user where each change belongs.
+   Each Learning Candidate that helps one kind of Deliverable only belongs in the Guideline of that Deliverable.
+
+   When the Plan agreed a direction that the Deliverable Guideline does not hold, the notice names the text.
+   The Meeting Agent brings the direction to the Guideline under [System, Identity and Entry Section 2.20](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
+
    Resolve exact Identities and relevance.
    Avoid unrelated or duplicate notices.
    Inbox use follows [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging).
@@ -251,7 +269,8 @@ Return to the [Requirements Overview](README.md).
 ## 4. Execution Parent and Sub-agents
 
 The [Sub-agents](guidelines/sub-agents.md) module governs every Sub-agent of the Execution Lifecycle.
-It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
+It covers context size, models, the loops, who edits a draft and the loop maximum.
+It also covers the Feed and the record of each round and the instruction detail.
 
 1. **Substantive authorship.** When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
    Check actual creation and supervision capabilities.
@@ -311,6 +330,9 @@ It covers context size, models, the loops, the loop maximum, the Feed of each ro
    - Constraints.
    - Supporting sources.
 
+   The approved Plan holds the direction of each text under Section 2.2.
+   Each Sub-agent of a loop receives the direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-of-each-round).
+
    The Child independently determines:
 
    - Substantive revisions.
@@ -321,13 +343,23 @@ It covers context size, models, the loops, the loop maximum, the Feed of each ro
 5. **Child submission.** The Child must:
 
    1. Author the substantive Deliverable.
-   2. Perform its own QA. For a text Deliverable, this includes C1 Writing checking under [Quality Section 1.4](06-quality.md#1-quality-checks).
+   2. Perform its own QA. This covers C4 under [Quality Section 1.7](06-quality.md#1-quality-checks).
+      For a text Deliverable, it also covers C1 Writing checking under [Quality Section 1.4](06-quality.md#1-quality-checks).
    3. Return the complete candidate.
 
    Each Sub-agent Prompt uses [PROFIT + A](workflows/profit-a.md). The A is optional.
    The Parent gives each writing or reviewing Sub-agent the Global Writing Rules under PROFIT + A.
 
-6. **Independent review.** At every submission and revision, a reviewer Sub-agent runs C4 on the entire candidate under [Quality Section 1.7](06-quality.md#1-quality-checks).
+6. **Independent review.** The Child is the worker of each loop.
+   Each Deliverable has a reviewer loop under [Sub-agents Section 4.3](guidelines/sub-agents.md#4-loops).
+   The Parent chooses a challenger loop and the order under Sections 4.4 and 4.9 of that module.
+   It combines and records each round under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-of-each-round).
+
+   In each round of a challenger loop, a challenger Sub-agent challenges the entire candidate.
+   Its basis follows [Sub-agents Section 4.5](guidelines/sub-agents.md#4-loops).
+
+   In each round of a reviewer loop, a reviewer Sub-agent checks the entire candidate.
+   It runs the checks that [Quality Section 1.3](06-quality.md#1-quality-checks) item 9 names.
    The Parent checks the reviewer's report under [Quality Section 1.2](06-quality.md#1-quality-checks).
 
    The reviewer compares the candidate with:
@@ -337,9 +369,9 @@ It covers context size, models, the loops, the loop maximum, the Feed of each ro
    - [Global Writing Rules](global-writing-rules.md).
    - Applicable artifact quality rules.
 
-7. **Feedback and retries.** A FAIL requires specific feedback.
-   The Child and the reviewer run the worker and reviewer loop under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
-   The loop maximum and the user's decision after it follow [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum).
+7. **Feedback and retries.** A FAIL requires specific feedback: each problem under [Sub-agents Section 7.2](guidelines/sub-agents.md#7-instruction-detail).
+   The Parent and the Child handle each point of a reviewer or a challenger under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops).
+   The loop maximum and the end of the loop follow [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum).
    The Parent must not assume the Child's substantive authorship.
 
 8. **Acceptance gate.** Only a fully accepted candidate may proceed to:
@@ -349,10 +381,17 @@ It covers context size, models, the loops, the loop maximum, the Feed of each ro
    - Recording in the Job Record.
    - Completed Job status.
 
+   The Parent accepts a candidate at one of these points:
+
+   - **Work of a Sub-agent.** Each loop and each review round that it needs has ended under Sections 4 and 5 of the [Sub-agents](guidelines/sub-agents.md) module.
+   - **Work of the Parent without genuine Sub-agents.** The separate complete review pass has ended.
+   - **Small change.** The Parent has made the change exactly as the user stated it.
+
    Temporary review copies are not accepted Deliverables.
 
 9. **Delegation arrangement.** Follow model decisions from authoritative Minutes where specified.
-   Otherwise offer models available in the actual execution environment for user selection.
+   Otherwise the Execution Agent chooses each model under [Sub-agents Section 3.2](guidelines/sub-agents.md#3-work-and-models).
+   The user may adjust it in the Plan under Section 2.3.
    Past model choices and delivery methods may inform nonbinding advisory Proposals.
    Reasoning level and technical arrangements follow applicable user decisions and available capabilities.
 
@@ -422,6 +461,8 @@ It covers context size, models, the loops, the loop maximum, the Feed of each ro
    - Valuable information from discussion with the user.
 
    The Job Record holds the content itself: the full report or the parts the Parent chooses, under [Quality Section 1.3](06-quality.md#1-quality-checks). A local path alone does not preserve it.
+   In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
+
    The Parent records each report when it arrives. It records discussion with the user as it happens, as far as practical.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
    The Meeting Agent learns from the Job Record what the Job did and what happened.

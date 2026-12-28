@@ -19,6 +19,8 @@ Return to the [Requirements Overview](README.md).
 4. **System Rules as navigation.** In a Google Drive System, the System Rules Doc holds every active rule.
    In a GitHub System, the System Rules Doc states only that the storage is GitHub and names the repository.
    Every active rule of a GitHub System lives in the repository root file `System_Rules.md`.
+   The Doc is a second copy of Chapter 1 and Storage Rules rules 1 and 2.
+   When one of these parts changes in `System_Rules.md`, the Agent makes the same change directly in the Doc.
 
 5. **Rename at entry.** When the folder holds a Doc named “Google System Rules” and none named “System Rules”, the entry renames it to “System Rules”.
    The Agent tells the user about the rename in one line.
@@ -38,7 +40,8 @@ Return to the [Requirements Overview](README.md).
 
 1. **Storage modules.** The Plugin ships two storage modules as Skills: storage-google and storage-github.
    Each module implements the same fifteen storage operations, with one Section per operation.
-   The entry Skill loads the module that Storage Rules rule 1 names. The module stays loaded for the whole Conversation.
+   The entry Skill loads the module that Storage Rules rule 1 names. The module serves the whole Conversation.
+   After a compaction, the Agent loads it again under [System, Identity and Entry Section 1.19](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
    No module is loaded during the Bootstrap Meeting.
 
 2. **Operations.** The storage operations are:
@@ -92,14 +95,14 @@ Return to the [Requirements Overview](README.md).
    Without a workspace, the Agent writes every record directly to Google. This is Google mode.
    The Agent states the working mode to the user at entry, and the workspace path at Opening or record establishment.
 
-2. **Workspace content.** The workspace holds these working records:
+2. **Workspace content.** Until close, the workspace holds these working records:
 
    - The Meeting Record.
    - The Job Record.
    - The Final Minutes draft.
 
-   Every other resource stays in Google.
-   Before close, Verify reads a working record from the workspace file. It reads every other resource, and every record after close, back in Google.
+   Every other resource stays in Google. After close, each later entry of a record is written in Google.
+   Before close, Read and Verify use the workspace file for a working record. They use Google for every other resource, and for every record after close.
    Rationale: working records take the most writes, so the workspace removes most Google writes from the Conversation.
 
 3. **Entry record.** At Opening or record establishment, the record's Tab is created in Google first.
@@ -118,7 +121,7 @@ Return to the [Requirements Overview](README.md).
 
    After the Sub-agent's readback at the completion sync, the Agent does its own readback and confirms the result.
    An interim sync needs only the Sub-agent's readback.
-   Rationale: only the completion sync makes the Google record final. A second readback in between costs time and tokens.
+   Rationale: after the completion sync, all further work uses the Google record. A second readback in between costs time and tokens.
 
 6. **Writing checking version.** In Workspace mode, writing checking runs on the workspace version before the sync.
    In Google mode, the final version is written to Google first. The checking then runs on the Google version.
@@ -157,7 +160,8 @@ Return to the [Requirements Overview](README.md).
    The number prefix is fixed. The rest of a draft name is free.
    Rationale: the fixed number makes each draft easy to find. The free name can show the model or the approach.
 
-5. **Clone.** Each Identity works in its own clone at `~/ai-with-me/<agent-key>/_hub/`.
+5. **Clone.** Each Identity works in its own clone at `<agent-key>/_hub/` in the workspace root.
+   [Environments and Acceptance Section 2.9](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage) sets the root.
    The clone is a partial clone with `--filter=blob:none` and a sparse checkout.
    The checkout holds the Identity's own folder, `System_Rules.md`, `System_Context.md` and `Knowledge_Bases/`.
    Another folder is added when a Read or a Write needs it. Earlier versions are downloaded only when they are needed.
@@ -185,6 +189,7 @@ Return to the [Requirements Overview](README.md).
 
 8. **Active records and keys.** A Meeting is active while `04-Minutes/` holds no page with its M key.
    The Final Minutes page enters `04-Minutes/` only in the closing commit. Until then, it is drafted in the working folder.
+   After verified closure, the Final Minutes page stays unchanged. A Meeting Record or a Job Record takes the later entries that its Lifecycle names.
    A Job is active until its Job Record holds its Completion time.
    Keys stay per Identity. The next key is the highest key in the 01 Index and the record page names, plus one.
    A key is claimed when its entry page is on `main`.
@@ -219,6 +224,6 @@ Return to the [Requirements Overview](README.md).
     Rationale: generated working files take space. Their valuable content is already in the records and Deliverables.
 
 13. **Access.** A GitHub System needs git and the gh CLI, or a GitHub connector, and push access to `main`.
-    The Agent checks Google access only when an asset or a Google Doc review copy is needed.
+    The Agent checks Google access only when an asset, a Google Doc review copy or the System Rules Doc is needed.
     A clone needs a writable file system that lasts for the Conversation, such as a cloud session or a scheduled-run container.
     An Agent without a clone writes through the GitHub API or a connector under [Section 4.7](#4-github-storage).

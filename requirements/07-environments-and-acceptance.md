@@ -91,10 +91,13 @@ Return to the [Requirements Overview](README.md).
    - The index.
    - The inbox.
 
-5. **Record return.** Records reach System storage in final form at these points, with storage operation 8:
+5. **Record return.** Records reach System storage at these points, with storage operation 8:
 
    1. The Meeting Record and Final Minutes at Meeting close.
    2. The Job Record at Job completion.
+
+   Work after the close is then recorded in System storage directly.
+   [Meeting Lifecycle Section 3.3](03-meeting-lifecycle.md#3-closing-and-handoff) and [Execution Lifecycle Section 3.1](04-execution-lifecycle.md#3-completion-and-communication) name the place in each record.
 
 6. **Deliverable storage.** A Deliverable is stored where it fits, such as System storage, Google Drive, GitHub or GitLab.
    A Deliverable in System storage lives in the 05 Deliverables of the governing Meeting Agent under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
@@ -112,8 +115,9 @@ Return to the [Requirements Overview](README.md).
 
 9. **Agent workspace.** An Agent workspace is a file system the Agent can write to, in the cloud or on the user's device.
    At entry, the Agent opens it with storage operation 2.2 and states the working mode to the user.
-   The workspace root is `~/ai-with-me/`, with one folder per Identity named by its Agent Key.
-   When that path is not writable, the Agent chooses another persistent path and states it.
+   The default workspace root is `~/ai-with-me/`, with one folder per Identity named by its Agent Key.
+   Local System Rules may set another root under Section 2.2.
+   When the root is not writable, the Agent chooses another persistent path and states it.
    A temporary folder, such as `/tmp` or a session scratch folder, is never a workspace.
    Rationale: the host may delete a temporary folder at any time, and the working records with it.
 
@@ -147,6 +151,7 @@ Return to the [Requirements Overview](README.md).
     This step is a user choice, not failure handling.
 
 16. **Cleanup.** The Agent cleans the working folder of a Meeting or a Job after its record is closed and verified.
+    A Meeting or a Job first finishes its consolidation work after the close.
     Cleanup runs only when each Deliverable is in its agreed place.
 
     Before deleting renders or other candidates shown to the user, the Agent asks the user which to keep. Each kept item is stored as a Deliverable in its agreed place.
@@ -156,7 +161,7 @@ Return to the [Requirements Overview](README.md).
     Cleanup runs with storage operation 14. Google Drive storage follows [System Storage Section 3.7](09-system-storage.md#3-google-drive-storage). GitHub storage follows [System Storage Section 4.12](09-system-storage.md#4-github-storage).
     Cleanup leaves every record in System storage unchanged.
     When the host blocks deletion, the Agent reports the remaining folder to the user.
-    Rationale: after the close, the valuable content is in System storage and each Deliverable is in its agreed place. Nobody reads or reuses the local working files.
+    Rationale: at this step, the valuable content is in System storage and each Deliverable is in its agreed place. Nobody reads or reuses the local working files.
 
 ## 3. Baseline acceptance
 

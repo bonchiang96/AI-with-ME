@@ -3,7 +3,7 @@
 ## Operating Guide
 
 1. **Purpose.** Each Job Record is the Working Document of one Job.
-   Once completed and frozen, it is the concise Proof of Job.
+   What it holds when the Job closes is the concise Proof of Job.
    The Execution Parent exclusively owns and writes it.
 
 2. **Names.** It resides in an Execution Agent's identity folder. Each Job has one page.
@@ -41,7 +41,13 @@
 
    Record Learning Candidates in Chapter 4 when they happen.
    Record each Sub-agent report and the Parent's useful research in Chapter 4 as content, when it arrives.
+   Each round of a loop holds its full reports and the round table under the sub-agents Skill Section 6 items 7 and 8.
+   The content of a result stays in the Deliverable or the working folder.
    Record valuable information from discussion with the user in Chapter 4.
+
+   After the Completion time, the page changes only through new entries at the end of Chapter 4.
+   Each entry states its time and the work, such as a round of a loop. The content from before the close stays unchanged.
+
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Keep User's words in each Learning Candidate.
    Write each Decision and each Learning Candidate as one numbered item.
@@ -65,9 +71,15 @@
    3. Each accepted Deliverable keeps its execution and QA evidence.
    4. Work done without genuine Sub-agents is labeled as not delegated.
    5. Chapter 5 reports each Deliverable, its Scope and actual Activity.
-   6. The five mandatory persistence checkpoints are saved and verified.
+   6. These five checkpoints are saved and verified:
+      1. Scope confirmation.
+      2. The complete Execution Plan.
+      3. Plan approval.
+      4. Accepted Deliverable results and relevant evidence.
+      5. Final Job Completion.
    7. Each item with User Review Yes keeps an edit record for every round.
    8. Every report and all other valuable content are in the record itself, beyond a local path.
+   9. Each round of a loop has its full reports and its rows in the round table.
 
 7. **Service Agent.** A Service Agent uses this file with these differences:
 
@@ -83,4 +95,4 @@
    4. Chapter 4 holds each item with its own status, result and reports.
    5. Chapter 5 holds what the Service Guideline requires at the end of a Job, each fallback and its Handoff.
    6. No person approves the Plan. The record holds no Scope Confirmation or Plan Approval time.
-   7. The governing Meeting Agent owns cleaning. The Service Agent removes nothing.
+      Local QA point 6 then covers its other three checkpoints.

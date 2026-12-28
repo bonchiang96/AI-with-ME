@@ -7,7 +7,7 @@ compatibility: Requires git and the gh CLI with a writable file system, or a Git
 # Storage module: GitHub
 
 The [ai-with-me](../ai-with-me/SKILL.md) Skill loads this module when Storage Rules rule 1 of System Rules names GitHub.
-The module stays loaded for the whole Conversation.
+The module serves the whole Conversation. After a compaction, load it again under Section 5.3 of that Skill.
 Every Lifecycle and Workflow calls the operations below by number and name.
 Each Section number is the number of its operation.
 
@@ -29,7 +29,7 @@ A resource without pages is one Markdown file.
 
 ## 1. Access check
 
-1. **Google.** Check Google access only when an asset or a Google Doc review copy is needed.
+1. **Google.** Check Google access only when an asset, a Google Doc review copy or the Doc “System Rules” is needed.
    Then confirm a real read of the folder “AI with me”. A review copy also needs Doc creation in the Agent Key folder.
 2. **Read.** Run `git ls-remote <repository URL>`, or read `System_Context.md` through a connector.
 3. **Write.** `gh api repos/<owner>/<repo> --jq .permissions.push` returns `true`, or the first push succeeds.
@@ -49,7 +49,8 @@ Read each one as a raw file through `gh api repos/<owner>/<repo>/contents/<path>
 
 Open the workspace after the user selects an Identity.
 
-1. **Path.** The clone is `~/ai-with-me/<agent-key>/_hub/`. It is this Identity's own clone.
+1. **Path.** The clone is `<agent-key>/_hub/` in the workspace root. It is this Identity's own clone.
+   The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.1 sets the root. The paths in this Section show the default root.
    No two Agents share a clone.
 2. **First entry on a device.** Make a partial clone with a sparse checkout:
 
@@ -145,6 +146,8 @@ Write(item):
 1. Records are written in place in the clone. The clone is the workspace for records.
 2. The Final Minutes draft is written in the working folder until Close record.
 3. Every other working file stays in the working folder.
+4. The Doc “System Rules” in Google Drive is a second copy of Chapter 1 and Storage Rules rules 1 and 2.
+   When one of these parts changes in `System_Rules.md`, make the same change directly in the Doc.
 
 ### 4.4 Without a clone
 
@@ -191,7 +194,8 @@ The Final Minutes page enters `04-Minutes/` only in the closing commit under Sec
    - The Meeting Record with Status Closed and the Closing Time.
 2. **Job.** One Write holds the Completion Report, the QA evidence and the Completion time.
 3. Verify the closing commit under Section 10.
-4. A closed Meeting Record, Final Minutes page or Job Record is never edited after its closing commit.
+4. After verified closure, the Final Minutes page stays unchanged.
+   A Meeting Record or a Job Record takes the later entries that its Lifecycle names. Each entry is one Write under Section 4.
 
 ## 9. Sync
 
@@ -295,6 +299,7 @@ The Bootstrap Post-Meeting Actions have created the folder “AI with me” and 
 3. Write these files from the Plugin templates:
    - `System_Rules.md` from the [System Rules](../../templates/system-rules.md) template, with every active rule.
    - `System_Context.md` from the [System Context](../../templates/system-context.md) template. Name `general-meeting` in its Governance Chapter.
+     Write the current Plugin version there as the Calibrated Plugin version.
    - `Knowledge_Bases/00-Operating_Guide.md` from the [00 Operating Guide](../../templates/knowledge-base-operating-guide.md) template.
    - `Knowledge_Bases/General_Knowledge_Base.md` from the [general Knowledge Base](../../templates/general-knowledge-base.md) template.
    - The `general-meeting` and `general-execution` identity folders under the Identity setup in [meeting-agent](../meeting-agent/SKILL.md) Section 13.

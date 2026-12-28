@@ -35,23 +35,26 @@
    Keep the directory compact.
    Add a field only when it serves a genuine directory purpose.
    Inactive or archived Identities remain registered but leave normal active choices.
-   A Status change keeps the identity folder and its records unchanged.
+   The Retired Identity folder rule of System Rules sets what happens to the identity folder after a Status change.
 
    The Responsibility and Scope of a Service Agent begins with the Meeting Identity it serves.
    When a Service Agent becomes Inactive or Archived, its governing Meeting Agent stops or removes its scheduled task.
 
    Chapter 3 holds the Locators of the Knowledge Base folder and its 00 Operating Guide.
    Chapter 4 names the General Meeting Agent: the Identity that owns System Governance.
+   It also holds the Calibrated Plugin version: the Plugin version at System setup or at the last Calibration.
+   An example is 0.42.0. The General Meeting Agent writes it at the end of each Calibration.
    Bootstrap fills the Registry, Chapter 3 and Chapter 4.
 
 6. **Local QA criteria.** Check these points after each change:
 
    1. Each Identity has exactly one registration.
    2. Each registration has every Registry field.
-   3. Each Location opens the registered identity folder.
+   3. Each Location opens the registered identity folder, or the place that System Rules set for a retired Identity.
    4. The Knowledge Base Folder Chapter opens the folder and its 00 Operating Guide.
    5. Chapter 4 names exactly one registered Identity with Status Active.
-   6. The file holds only current truth.
+   6. Chapter 4 holds the Calibrated Plugin version.
+   7. The file holds only current truth.
 
 ## 2. Identity Registry
 
@@ -63,3 +66,5 @@
 ## 4. Governance
 
 General Meeting Agent: 
+
+Calibrated Plugin version:

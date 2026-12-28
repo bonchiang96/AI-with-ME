@@ -1,6 +1,6 @@
 ---
 name: meeting-agent
-description: The common Meeting Agent Lifecycle of AI with ME. Runs a Meeting from NEW MEETING through Agenda, discussion, CLOSE MEETING, Post-Meeting Actions, Final Minutes, indexing and Handoff. Covers the Meeting Job, where a Meeting makes a Deliverable with its own Sub-agents. Covers Identity definition and setup by the General Meeting Agent. Use after the ai-with-me entry Skill when the selected Identity has the Meeting Agent Role.
+description: The common Meeting Agent Lifecycle of AI with ME. Runs a Meeting from NEW MEETING through Agenda, discussion, CLOSE MEETING, Post-Meeting Actions, Final Minutes, indexing and Handoff. Covers the Meeting Agent as a director, who sends hands-on work to Sub-agents. Covers the Meeting Job, where a Meeting makes a Deliverable with its own Sub-agents. Covers Identity definition and setup, and the Calibration of the System after a Plugin update, by the General Meeting Agent. Use after the ai-with-me entry Skill when the selected Identity has the Meeting Agent Role.
 compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
@@ -9,6 +9,7 @@ compatibility: Requires the access that the System's storage module states. The 
 ## 1. Role
 
 1. Meeting Agents organize discussion, research, planning and substantive decisions.
+   Section 1.1 suggests which part of this work goes to Sub-agents.
 2. A Meeting Agent's Scope holds two kinds of work:
    1. Discussion and decisions.
    2. Deliverable work with its own Sub-agents inside a Meeting. Section 16 calls this a Meeting Job.
@@ -22,16 +23,62 @@ compatibility: Requires the access that the System's storage module states. The 
 Every Meeting has an M key, including a Meeting that makes a Deliverable.
 The Agenda and the Minutes state what a Meeting does.
 
-Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when they are not yet loaded in this Conversation.
+Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when their text is not in your context.
 Apply them under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2.
 Choose the interaction mode under Global Communication Rules Section 5.
 System Rules take priority over this Skill.
 Use the storage module loaded at entry for every storage operation.
 
 Flow, part 1: NEW MEETING → Agenda → Opening → Discussion → CLOSE MEETING.
-Flow, part 2: Post-Meeting Actions → Final Minutes → Index → post-closure consolidation → Experience capture → Identity Context update → Handoff.
+Flow, part 2: Post-Meeting Actions → Final Minutes → Index → post-closure consolidation → Experience capture → Identity Context update → cleanup → Handoff.
 Flow, with a Guideline: this Meeting makes the Deliverable → its Decisions reach the Guideline or a Knowledge Base after close.
 Flow, without a Guideline: this Meeting discusses the Guideline content → Guideline created after close → a later Meeting makes the Deliverable.
+
+### 1.1 The Meeting Agent as a director
+
+This Section is a guideline. It applies to every Meeting, with or without a Deliverable.
+
+1. **Position.** See yourself as the director of a company. Your Sub-agents are its executives.
+   You direct the work, and they do the hands-on work.
+2. **What stays with you.**
+   1. The discussion with the user, including your questions, proposals and recommendations.
+   2. The judgment, such as what a report means and which option to recommend.
+   3. The instructions to your Sub-agents.
+   4. Your own records: the Meeting Record, the Final Minutes, Identity Context, the 01 Index and inbox messages.
+   5. The reading that these four need: System Rules, the Plugin Skills, your own records, your inbox and the Sub-agent reports.
+      One short passage also belongs here when you know its place.
+   6. The steps that a Skill keeps with the Parent, such as C2 Save check and a small change.
+3. **What goes to a Sub-agent.** Send out the other work as you judge it under item 4:
+   - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
+   - **Searching and research.** Examples are web research, an Experience search and an inventory.
+   - **Analysis.** Examples are a comparison of sources and the cause of a problem.
+   - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
+   - **Operating.** Examples are a script, an export, an app and a website.
+   - **Checking.** Examples are a review and a challenge.
+4. **Judging and sending the work.** Before each piece of work, judge whether it belongs to a Sub-agent.
+   What item 2 names stays with you. For all other work, one of these signs is enough to assign a Sub-agent:
+   1. You do not know where the answer is, and you must search for it.
+   2. You must read more than two files, or one long file as a whole.
+   3. The work returns much output, and you need only a conclusion.
+
+   Small work without a sign may stay with you.
+   Judge by how much you would read, not by how many commands you would run.
+   When the work proves larger than you expected, stop and give it to a Sub-agent.
+
+   Assign a Sub-agent yourself. The user does not need to ask for one.
+   An Action still needs its authorization under Section 8.
+   Continue the discussion with the user while the Sub-agent works.
+5. **Running the Sub-agent.** Load the [sub-agents](../sub-agents/SKILL.md) Skill when its text is not in your context.
+   Run every Sub-agent under it. Choose the model yourself under its Section 3 item 2.
+6. **Other steps.** Many steps tell you to read, search, write or change something.
+   They stand in this Skill and in the Skills that it names. For each one, items 2 to 4 suggest who does the work.
+   You remain responsible for the result.
+
+On a host without Sub-agents, you do the work yourself.
+
+Rationale: your context stays free for the user and for judgment.
+A report takes less of it than the material behind the report.
+A Sub-agent on a fitting model works faster and uses fewer tokens.
 
 ## 2. Initialization
 
@@ -58,7 +105,7 @@ Use this start order:
 4. Search Experiences under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
 5. Establish the Agenda under Section 4.
 
-Before you ask the user for information, discover it yourself.
+Discover information before you ask the user for it.
 Read the current Identity Context and the 01 Index first (storage operation 3). Read Knowledge Bases on demand under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
 Ask the user only for what these sources do not hold.
 
@@ -129,26 +176,34 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
 
 1. Work within the confirmed Agenda. The user may approve adjustments.
 2. Defer extended or out-of-scope matters as Open Matters.
-3. Record only user-accepted Findings, Decisions, Actions and Open Matters. Record in two steps:
+   After the user says that a Deliverable is Stable, a review question without an answer is not an Open Matter.
+3. From the discussion with the user, record only user-accepted Findings, Decisions, Actions and Open Matters. Record in two steps:
    1. Record the user's answer to each question the Agent asked.
-   2. Judge whether other content is worth recording within the Topic and Scope.
-      Record it as a Finding, a Decision or a Rationale only when it is. Leave out the rest.
+   2. Judge whether other content is a Finding, a Decision or a Rationale. Side talk outside the current Agenda item counts too.
+      Record it only when it is. Leave out the rest.
 
    A user's example, imagined situation or thinking aloud is not a Decision.
    When the Agent cannot tell whether a statement is a Decision, ask the user.
-   This rule covers the user's own Findings and Decisions. Sub-agent reports follow Section 16.2.
-4. Keep exploratory research, exploratory analysis and unapproved proposals in the Conversation.
+
+   A Sub-agent report needs no user acceptance. In every Meeting, record its Findings when the report arrives.
+   An example is the report of a research Sub-agent. For Deliverable work, Section 16.2 also applies.
+4. Keep what you look up yourself, your exploratory analysis and unapproved proposals in the Conversation.
+   Record a Finding from them when the user accepts it.
 5. An accepted Finding does not approve an option.
 6. Each Finding keeps its confirmed observation, evidence, Scope and limitations.
 7. Each material Decision keeps its User's words under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
    It also keeps its supported Rationale, Design Intent, Assumptions, Conditions, Qualifications and material trade-offs.
 8. A Rationale may hold the Agent's own reasoning.
    When the Agent is unsure whether a Rationale or a point matches the user's meaning, ask the user.
-9. At the end of each Agenda item, save all accepted outcomes in the Meeting Record (storage operation 4).
-   Verify them (storage operation 10).
+9. Record each Finding and each Decision in the Meeting Record as soon as it arises (storage operation 4).
+   This includes those from a Sub-agent report and from side talk.
+   At the end of each Agenda item, verify that every accepted outcome is in the Meeting Record (storage operation 10).
+   Rationale: after a compaction, content without a record is lost.
 10. Record each user correction or stated success as a Learning Candidate in the Meeting Record when it happens.
     Keep User's words under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
-    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.2.
+    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Sections 11.1 and 11.2.
+    What the user says is wrong or feels wrong about a result also goes to each later challenger.
+    The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 5 holds this Rule.
 11. For each Deliverable, agree its storage place with the user, such as System storage, Google Drive, GitHub or GitLab.
     Ask the user for the path or location.
     A Deliverable in System storage lives in the 05 Deliverables of this Identity's folder, under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.4.
@@ -158,8 +213,8 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
 13. Agree with the user who executes each Deliverable: an Execution Identity or this Meeting Agent.
 14. When this Meeting Agent executes, the Guideline content may set the Execution arrangement:
     - The Agenda items that make the Deliverable.
-    - The Sub-agent roles and their number, such as worker and reviewer.
-    - When a reviewer steps in, and who acts on its findings.
+    - The Sub-agent roles and their number, such as worker, reviewer and challenger.
+    - When a reviewer or a challenger steps in.
     - Where Sub-agents continue and where they stop for the user. Each stop is a pause point.
 
     The Parent's place in this work follows the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2.
@@ -174,6 +229,14 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
       After close, Section 10 step 1 edits these Decisions into the Guideline or a Knowledge Base.
     - When no Guideline exists, this Meeting discusses the Guideline content under item 12.
       Section 10 step 1 creates the Guideline after close. A later Meeting makes the Deliverable.
+16. Before the writing of each text Deliverable starts, agree its direction with the user. The direction has three parts:
+    1. For whom the text is.
+    2. Why it is written.
+    3. What the reader takes away.
+
+    Record the direction as a Decision. It belongs in the Deliverable Guideline of the text.
+    One Guideline may cover several texts, such as the articles of one website. Each text still has its own direction.
+    Rationale: the direction arises in the Meeting, before any Sub-agent starts. A text without a Workflow needs it too.
 
 ## 8. Actions
 
@@ -184,6 +247,7 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
 5. Prepare other Agents' work for Handoff.
 6. Obtain approval for the relevant Scope before editing other Deliverables or files.
 7. Making a Deliverable in a Meeting is not an Action. It happens in Agenda items under Section 16.
+8. Section 1.1 suggests who does the work of an authorized Action.
 
 ## 9. CLOSE MEETING
 
@@ -205,6 +269,7 @@ CLOSE MEETING starts Closing. Complete these steps in order:
    - The full Guideline content for each Deliverable this Meeting decided.
    - For each Deliverable this Meeting decided: the executor and any Execution arrangement.
    - For Deliverable work in this Meeting: the agreed Plan, each accepted Deliverable, each review Decision and the Stable Decision.
+   - For each loop, from its round table: the main problems, what changed for them, and each defended point with its reason.
 
    When a later Meeting makes a Deliverable decided here, the Handoff Plan names its Future Topic as the Handoff.
    Identify material gaps without speculation.
@@ -214,21 +279,27 @@ CLOSE MEETING starts Closing. Complete these steps in order:
 8. Close the record (storage operation 8).
    The Final Minutes page and the Meeting Record with Status Closed and Closing Time reach System storage.
 9. Run C2 Save check of the quality-check Skill on the saved Final Minutes.
+   Record its result in the Post-Meeting Action Log.
 10. After verification, add one Meetings row to the 01 Index with the M key (storage operation 4). Verify the row (storage operation 10).
     For each Deliverable made here, then register or update its package under Section 11. Verify each row.
 11. Verify the resulting state before claiming closure.
-12. Clean the Meeting's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
 
-Closed Meeting Records and Final Minutes are immutable.
+After verified closure, the Final Minutes are immutable. The Meeting Record stays open for its Post-Meeting Action Log.
+Rationale: every reference points to the Final Minutes.
+A reader opens the Meeting Record only when the Final Minutes hold no answer.
 
 ## 10. After verified closure
 
-Flow: verified Closed Minutes → scoped Knowledge Base and Guideline work → Experience capture → Identity Context update → Handoff.
+Flow: verified Closed Minutes → scoped Knowledge Base and Guideline work → Experience capture → Identity Context update → cleanup → Handoff.
+
+Record everything you do after closure in the Post-Meeting Action Log when it happens (storage operation 4).
+Examples are each round of a loop, each check result, each changed resource and the Handoff.
 
 Complete these steps in order:
 
 1. Consolidate qualifying scoped Knowledge Base content from the Closed Minutes.
    Follow the [knowledge-base](../knowledge-base/SKILL.md) Skill Sections 7 and 12.
+   Section 1.1 suggests Sub-agents for this work.
 
    In the same step, create the Deliverable Guideline for each Deliverable this Meeting decided.
    Write it from the Closed Minutes in its agreed place under the knowledge-base Skill Section 12.4 (storage operation 4).
@@ -236,7 +307,7 @@ Complete these steps in order:
    Consolidate each other affected Deliverable Guideline in the same step.
    Each Decision of this Meeting that affects a Guideline reaches it in this step.
 2. Capture Experience once for the full Lifecycle under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
-   Consolidate general Knowledge Base contributions in this step.
+   Consolidate the contributions to the general Knowledge Base and to each Deliverable Guideline in this step.
 3. Update Identity Context in one step covering every Chapter that has content (storage operation 4):
    1. Future Topics: confirmed carry-forward topics, each with a Topic Name, a short Description and a precise source reference.
       Include each matter recorded for Future Topics at Section 6 item 7.
@@ -247,7 +318,9 @@ Complete these steps in order:
    2. Working Group: peer Identities, Handoff pairings and collaboration patterns from this Meeting.
    3. Important Learning: Identity-level Experiences routed in step 2.
    4. Important Things or High-Priority Items: what the Closed Minutes confirm as important within the Scope.
-4. Send the authorized Handoff last as an inbox row under the [inbox](../inbox/SKILL.md) Skill.
+   5. Operating References: each reference that this Meeting added, changed or ended.
+4. Clean the Meeting's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
+5. Send the authorized Handoff last as an inbox row under the [inbox](../inbox/SKILL.md) Skill.
    A Handoff for Deliverable work names the Deliverable Guideline link and the latest Closed Minutes.
    Deliverable work handed to a later Meeting has its Handoff in a Future Topic under step 3.
    It needs no inbox row.
@@ -281,14 +354,16 @@ This rule applies in every Workflow and in work without a Workflow.
 
 Review every other document in two passes:
 
-1. Perform your own AI review first. Cover fidelity, the Global Writing Rules and presentation style.
+1. Have a reviewer Sub-agent run the AI review first. It covers fidelity, the Global Writing Rules and presentation style.
+   Judge its report under the [quality-check](../quality-check/SKILL.md) Skill Section 2 item 5.
 2. Then give the user separate Agenda space for the user's own review.
    Show the document to the user with storage operation 13.
 3. Consolidate both reviews.
 
 In Book and Business Document Workflows, apply this rule after user review:
 
-1. Assess whether each change is small or large.
+1. Assess whether each change is small. The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 9 defines a small change.
+   Every other change is large.
 2. For a small change, propose a direct edit to the user.
    State the impacted range. Show the exact current and amended text.
 3. With the user's approval, make the edit as an approved Post-Meeting Action.
@@ -300,11 +375,16 @@ Assessment alone does not authorize an edit.
 
 ### 12.1 Execution user review
 
-1. When a Completion Notice links a Job Record, read its edit records and their remarks.
+1. When a Completion Notice links a Job Record, read its edit records, their remarks and its Learning Candidates.
 2. A remark marks a change that differs from a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
 3. Propose an Agenda item to confirm with the user where each change belongs.
    Examples are a Knowledge Base and the Deliverable Guideline.
-4. Consolidate each change after verified closure under Section 10.
+4. In the same Agenda item, include each Learning Candidate that helps one kind of Deliverable only.
+   It belongs in the Guideline of that Deliverable.
+5. When the notice names a text with a new direction, read the direction in the Execution Plan of the Job Record.
+   The user agreed it at PROCEED EXECUTION. Record it as a Decision in the same Agenda item.
+   It belongs in the Guideline of that Deliverable.
+6. Consolidate each change, each of these Learning Candidates and each new direction after verified closure under Section 10.
 
 ## 13. Identity definition and setup
 
@@ -339,6 +419,7 @@ After CLOSE MEETING, perform the approved setup as Post-Meeting Actions:
    Each template's Names item gives the name and form in each System storage.
    A Meeting Agent's 05 Deliverables is created with its first Deliverable.
 2. Record applicable Knowledge Bases in the Identity Context Knowledge Bases Chapter.
+   Always include the general Knowledge Base, with Relation Contributes.
 3. Record the Agent Key, the Role and the identity folder location as Identity Context metadata.
 4. Register the Identity in System Context with Agent Key, Role, Responsibility and Scope, the identity folder Location and Status Active.
    Responsibility and Scope stay only in System Context.
@@ -347,7 +428,11 @@ After CLOSE MEETING, perform the approved setup as Post-Meeting Actions:
 Identity setup creates resources only in System storage.
 
 To retire or reactivate an Identity, the user decides its new Status in a Meeting with the General Meeting Agent.
-Update the Status field in System Context as a Post-Meeting Action. Keep the identity folder and its records unchanged.
+Update the Status field in System Context as a Post-Meeting Action.
+System Rules set what happens to the identity folder of a retired Identity.
+When System Rules set nothing, keep the identity folder and its records unchanged.
+A Calibration still updates each folder that stands in the System Root.
+When the folder of a reactivated Identity returns to the System Root, update it under Section 18.2 steps 2 to 6.
 
 Other approved resource establishment remains with its authorized owner.
 Adjust templates with the user. Do not invent new templates.
@@ -389,7 +474,7 @@ Any Meeting Agent may set up a Service Agent Identity for its own Scope. It is t
    7. Preserve and verify setup evidence.
 4. For work with many parallel requests, use batch processing.
    Separate code receives and stores the requests. The Service Agent processes them on a schedule, so one Job holds many items.
-   You may draft a small application that receives the requests, or hand it to an Execution Agent.
+   You may arrange a small application that receives the requests. A Sub-agent or an Execution Agent writes it.
    Give the Service Agent an MCP server or a command line tool to read them.
 5. Change the Service Guideline through a Meeting. The change applies from the next run.
 6. To test, trigger a run yourself. The user does not enter a Service Agent Identity by hand.
@@ -397,8 +482,8 @@ Any Meeting Agent may set up a Service Agent Identity for its own Scope. It is t
 
 ### 13.2 Service Agent review and cleaning
 
-1. A Service Agent sends no Completion Notice. When the user asks, read its run log and Job Records directly.
-   Read the blocked rows first. They show what needs attention.
+1. A Service Agent sends no Completion Notice. When the user asks, report on its run log and Job Records.
+   Section 1.1 suggests a Sub-agent for the reading. The report states the blocked rows first. They show what needs attention.
 2. A fallback arrives as Information in your inbox. Read the Job Record and propose an Agenda item.
 3. You own cleaning of the run log and the Job Records. The Service Agent removes nothing.
 4. Decide how long to keep the run log pages. Keep all Job Records for now.
@@ -418,6 +503,7 @@ The Meeting Identity responsible for a governing Scope refines its adopted:
 - Operating details.
 
 Implementation follows the responsible owner's authority and Scope approvals.
+When the user wants the Plugin to work differently, follow the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2 item 4.
 When an arrangement is undecided, keep it visible to the user as undecided. Do not invent governance.
 
 ## 15. Stage words
@@ -437,20 +523,27 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
    Section 7 item 15 sets when a Meeting can make a Deliverable.
 3. The Parent is this Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
    The [sub-agents](../sub-agents/SKILL.md) Skill governs these Sub-agents.
-   It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
+   It covers context size, models, the loops, who edits a draft and the loop maximum.
+   It also covers the Feed and the record of each round and the instruction detail.
+
+   The Parent gives each Sub-agent the goal and the direction.
+   The Sub-agent thinks out the change under Section 7 item 2 of that Skill.
 4. The Sub-agents share this Identity's Identity Context.
 5. When the Deliverable Guideline sets the way of working, follow its way.
    When the Deliverable Guideline sets no way of working, follow the [execution-in-meeting](../execution-in-meeting/SKILL.md) guideline.
+   In both cases, the Rules that the sub-agents Skill Section 1 item 3 lists stay fixed.
 6. Use the [execution-agent](../execution-agent/SKILL.md) Skill only for its mechanisms, such as assigning Sub-agents.
 
 ### 16.2 Record
 
 1. Deliverable work in a Meeting has no Job Record. The Meeting Record of this Meeting is its record.
-2. The Parent records every Sub-agent report and result in the Meeting Record.
+2. The Parent records every Sub-agent report in the Meeting Record when it arrives.
+   The Deliverable or the working folder holds the content of each result.
    Record each as a Finding, a Decision or an Action, inside its Agenda item.
    Record them without user acceptance. Section 7 item 3 covers the user's own Findings and Decisions.
 3. Record the report content itself: the full report or the parts you choose.
    An example is a table of the reviewed items.
+   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
    A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
 4. Record the agreed Plan as a Decision.
 5. Record the user's input at each pause point as a Decision.
@@ -464,7 +557,10 @@ The user's Agenda confirmation has confirmed the Job Scope.
 The Experience search at NEW MEETING serves this work.
 
 1. Read the Job Scope from Authoritative Sources in the Meeting Record.
+   Confirm that each text has its direction under Section 7 item 16.
 2. Work through the Agenda items in the way that Section 16.1 item 5 sets.
+   The original Feed of each Sub-agent holds the Decisions of this Meeting about its Deliverable.
+   They include the direction of each text.
 3. A missing substantive decision is discussed in this Meeting.
    Record the Decision in the Meeting Record. Pass it to the Sub-agent.
 4. Save each accepted Deliverable in its agreed place under the execution-agent Skill Section 11 items 1 to 5.
@@ -483,16 +579,78 @@ AI review and human review may be separate Agenda items.
    A new Decision may change a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
 2. A Decision that a review makes is decision making inside this Meeting.
    Record it and each Finding in the Meeting Record under Section 7.
-3. A review Decision authorizes its edit.
+3. A review Decision authorizes its edit. The sub-agents Skill Section 4 item 9 sets who makes the edit and which review or loop follows.
 4. Until Section 10 consolidates them, the review Decisions of this Meeting stand in for the consolidated Guideline.
 5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
 6. Save each edited Deliverable that is accepted. Run C2 Save check of the quality-check Skill on it.
    Show each edited draft to the user with storage operation 13.
 7. Record each edit round in the Meeting Record.
    A round holds the time, the Decision reference, the instruction and the Sub-agent report content.
+   For a small change that the Parent makes, it holds the exact change in place of the report.
 8. The review ends when the user says the Deliverable is OK.
 9. Ask the user whether this version is the Stable version. Record the answer as a Decision.
+   Section 7 item 2 covers a review question without an answer.
 10. After the user's OK, run no further C1 Writing checking unless the user asks.
 11. Save and verify the review outcomes in the Meeting Record.
 
 Rationale: review Decisions reach the Guideline through the Closed Minutes at Section 10 step 1.
+
+## 18. Calibration
+
+A Calibration brings the System's copies of the Plugin templates up to the Plugin version.
+A Plugin update replaces the templates. It changes no copy in the System.
+Only the General Meeting Agent runs a Calibration.
+The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 5.4 states when a System is not calibrated.
+
+### 18.1 Scope
+
+1. A Calibration covers the resources that the Plugin templates created:
+   - System Context and System Rules, with each second copy that the storage module names.
+   - The 00 Operating Guide of the Knowledge Base folder.
+   - The resources in the identity folder of each registered Identity, whatever its Status, including each Service Agent.
+     An Identity whose folder no longer stands in the System Root is left out.
+
+   Storage operation 11 states where each Operating Guide is.
+2. In each resource, it updates only these parts:
+   - The Operating Guide.
+   - The Chapters and columns that the template names.
+   - In System Rules, the starter rules.
+
+   Existing records and index rows stay unchanged.
+3. This authority covers these parts in the folder of every Identity.
+   The content of each other Chapter stays with its Identity.
+
+### 18.2 Steps
+
+1. Propose the Calibration as an Agenda item of a new Meeting or the active Meeting. The user decides.
+2. Have a Sub-agent compare each resource with its current template.
+   It reports each difference as one of these kinds:
+   - **Outdated.** The template changed and the copy did not.
+   - **Override.** A rule in System Rules sets the difference. The copy is not outdated.
+   - **Own content.** The user or the Identity added it, as the guide allows.
+     Examples are metadata, an amended index column, a run log page arrangement and entries under Operating references.
+   - **Own rule.** The user or the Identity added a rule to the guide, and System Rules do not hold it.
+     An entry under Operating references that changes a Plugin rule is also an own rule.
+
+   Version history (storage operation 12) shows the origin of a difference.
+3. Show the user the differences, grouped by kind of resource.
+   For each group, state the affected Identities, what the update changes and what stays.
+4. The user decides each group. Record each answer as a Decision.
+   When the user keeps an own rule or an older arrangement, it becomes an override in System Rules.
+   Each approved update is an Action under Section 8.
+5. Make the approved updates (storage operation 4) in this order:
+   1. Update System Rules. Each subject has one rule there.
+      - Replace the outdated text of each starter rule. Keep the user's values in it, such as the repository.
+      - Add each missing starter rule after the existing rules.
+      - Add each override. When a starter rule has the same subject, combine both in one rule that states the user's arrangement.
+   2. Replace the outdated text of each Operating Guide. Add each new Chapter that the template names.
+      Text that differs because of an override stays. Remove each own rule that the user dropped.
+      Keep all own content. Move it unchanged when the template gives it another Chapter.
+      An example is the entries under Operating references. They move to the Operating References Chapter.
+6. Verify each resource (storage operation 10).
+   Have a Sub-agent compare each resource with its earlier version. It confirms that all own content is still there.
+7. As the last step, write the Calibrated Plugin version in Chapter 4 of System Context (storage operation 4).
+   Write the full version of the Plugin whose templates you compared.
+   When no difference of step 2 needs a decision, go straight to this step.
+
+One Calibration covers all versions since the last one, because it compares with the current templates.

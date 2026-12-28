@@ -1,6 +1,6 @@
 ---
 name: profit-a
-description: The AI with ME PROFIT + A Framework for defining AI tasks and Prompts. PROFIT defines the task through Persona, Result, Objective, Feed, Insight and Template. A defines the readiness Acknowledgement for the selected Feed Mode. Use for every Sub-agent Prompt, every Plugin Development Prompt and any AI task or Prompt the user wants defined.
+description: The AI with ME PROFIT + A Framework for defining AI tasks and Prompts. PROFIT defines the task through Persona, Result, Objective, Feed, Insight and Template. A defines the readiness Acknowledgement for the selected Feed Mode. Use for every Sub-agent Prompt and any AI task or Prompt the user wants defined.
 compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
@@ -8,7 +8,7 @@ compatibility: Requires the access that the System's storage module states. The 
 
 ## 1. Applicability
 
-1. All Sub-agent Prompts and Plugin Development Prompts use the PROFIT + A Framework.
+1. All Sub-agent Prompts use the PROFIT + A Framework.
    PROFIT is always complete. For a Sub-agent Prompt, the A is optional.
    Rationale: a Sub-agent has no user to give a start signal.
 2. Write them in Strict Mode under the [Global Writing Rules](../global-writing-rules/SKILL.md).
@@ -26,18 +26,19 @@ Define these six elements:
    Feed is the material itself: data, documents, images, references, product information, previous outputs or other inputs.
    It includes details, guidelines and criteria.
    The Feed may state what each material is and what it holds.
-   The Feed must not plan the Sub-agent's work in detail.
+   The Feed must not plan the Sub-agent's work.
 5. **I — Insight.** How to use the material in the Feed and shape the Result.
    Insight also states who receives the Result, for what purpose, and its quality.
    Insight may cover audience, platform, tone, constraints, priorities, research findings, strategic direction or other interpretation.
-   Insight may give a direction for the steps, such as about three commands to use and what each does.
-   Insight must not fence how each step must be done.
+   Insight also gives the goal and the hard limits.
+   In a Sub-agent Prompt, the steps and the method stay with the Sub-agent.
 6. **T — Template.** Template covers two parts:
    1. **Output.** How the Result is presented, such as a file, a plan, data or code.
       This covers the Result's structure, format and presentation.
    2. **Report.** What the Sub-agent replies to the Parent after the work.
 
 The [sub-agents](../sub-agents/SKILL.md) Skill Section 7 sets where detail fits in a Sub-agent Prompt.
+Its item 2 is a Rule: the Prompt gives the goal and the direction, and the Sub-agent thinks out the change.
 
 ## 3. Feed Modes
 

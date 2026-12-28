@@ -90,8 +90,9 @@ Return to the [Requirements Overview](README.md).
 ## 2. Discussion and outcomes
 
 1. **Agenda boundaries.** Work within the confirmed Agenda. The user may approve adjustments. Defer extended or out-of-scope matters as Open Matters rather than independently expanding the discussion.
+   After the user says that a Deliverable is Stable, a review question without an answer is not an Open Matter.
 
-2. **Accepted outcomes.** Meeting records must distinguish these user-accepted outcomes:
+2. **Accepted outcomes.** From the discussion with the user, Meeting records must distinguish these user-accepted outcomes:
 
    - Findings.
    - Decisions.
@@ -100,17 +101,21 @@ Return to the [Requirements Overview](README.md).
 
    The following remain in Conversation:
 
-   - Exploratory research.
-   - Exploratory analysis.
+   - What the Agent looks up itself.
+   - The Agent's own exploratory analysis.
    - Unapproved proposals.
 
+   A Finding from them is recorded when the user accepts it.
+
    Record in two steps. First record the user's answer to each question the Agent asked.
-   Then judge whether other content is worth recording within the Topic and Scope.
-   Record it as a Finding, a Decision or a Rationale only when it is. Leave out the rest.
+   Then judge whether other content is a Finding, a Decision or a Rationale. Side talk outside the current Agenda item counts too.
+   Record it only when it is. Leave out the rest.
 
    A user's example, imagined situation or thinking aloud is not a Decision.
    When the Agent cannot tell whether a statement is a Decision, ask the user.
-   This rule covers the user's own Findings and Decisions. Sub-agent reports follow [Section 6.2](#6-meeting-job).
+
+   A Sub-agent report needs no user acceptance. In every Meeting, its Findings are recorded when the report arrives.
+   An example is the report of a research Sub-agent. For Deliverable work, [Section 6.2](#6-meeting-job) also applies.
 
    An accepted Finding does not automatically approve an option.
 
@@ -135,12 +140,15 @@ Return to the [Requirements Overview](README.md).
    A Rationale may hold the Agent's own reasoning.
    When the Agent is unsure whether a Rationale or a point matches the user's meaning, ask the user.
 
-4. **Persistence checkpoints.** At the end of each Agenda item, save and verify all accepted outcomes in the Meeting Record.
-   Intermediate saving within an Agenda item is discretionary.
+4. **Persistence checkpoints.** Record each Finding and each Decision in the Meeting Record as soon as it arises.
+   This includes those from a Sub-agent report and from side talk.
+   At the end of each Agenda item, verify that every accepted outcome is in the Meeting Record.
+   Rationale: after a compaction, content without a record is lost.
    The Meeting Record's persistence and QA boundary follows [Quality Section 1.1](06-quality.md#1-quality-checks).
 
 5. **Learning Candidates.** Record each user correction or stated success as a Learning Candidate in the Meeting Record when it happens.
-   Learning Candidates follow [Records, Messaging and Experiences Section 3.6](05-records-messaging-and-experiences.md#3-experience-learning).
+   Learning Candidates follow [Records, Messaging and Experiences Sections 3.6 and 3.7](05-records-messaging-and-experiences.md#3-experience-learning).
+   What the user says is wrong or feels wrong about a result also goes to each later challenger under [Sub-agents Section 4.5](guidelines/sub-agents.md#4-loops).
 
 6. **Deliverable arrangement.** For each Deliverable, agree its storage place with the user and ask for the path or location.
    A Deliverable in System storage lives in the 05 Deliverables of the governing Meeting Agent under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
@@ -153,8 +161,8 @@ Return to the [Requirements Overview](README.md).
    When this Meeting Agent executes, the Guideline content may set the Execution arrangement:
 
    - The Agenda items that make the Deliverable.
-   - The Sub-agent roles and their number, such as worker and reviewer.
-   - When a reviewer steps in, and who acts on its findings.
+   - The Sub-agent roles and their number, such as worker, reviewer and challenger.
+   - When a reviewer or a challenger steps in.
    - Where Sub-agents continue and where they stop for the user. Each stop is a pause point.
 
    The Parent's place in this work follows [Sub-agents Section 4.2](guidelines/sub-agents.md#4-loops).
@@ -172,7 +180,19 @@ Return to the [Requirements Overview](README.md).
      The Guideline is created after close. A later Meeting makes the Deliverable.
 
 7. **Actions.** Identified Actions remain pending until their authorized execution phase unless the user explicitly authorizes earlier execution. Execute only actions within the Meeting Identity's own Responsibility and Scope. Prepare other Agents' work for handoff.
+   [System, Identity and Entry Section 2.21](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows) suggests who does the work of an authorized Action.
    Making a Deliverable in a Meeting is not an Action. It happens in Agenda items under [Section 6](#6-meeting-job).
+
+8. **Direction.** Before the writing of each text Deliverable starts, the Meeting Agent agrees its direction with the user.
+   The direction has three parts:
+
+   1. For whom the text is.
+   2. Why it is written.
+   3. What the reader takes away.
+
+   The direction is recorded as a Decision. It belongs in the Deliverable Guideline of the text.
+   One Guideline may cover several texts, such as the articles of one website. Each text still has its own direction.
+   Rationale: the direction arises in the Meeting, before any Sub-agent starts. A text without a Workflow needs it too.
 
 ## 3. Closing and handoff
 
@@ -192,6 +212,8 @@ Return to the [Requirements Overview](README.md).
    For each Deliverable the Meeting decided, include the executor and any Execution arrangement.
    When a later Meeting makes it, the Handoff Plan names its Future Topic as the Handoff.
    For Deliverable work in the Meeting, include the agreed Plan, the accepted Deliverables, the review Decisions and the Stable Decision.
+   For each loop, include the main problems, what changed for them, and each defended point with its reason.
+   They come from the round table under [Sub-agents Section 6.7](guidelines/sub-agents.md#6-feed-of-each-round).
 
    Record each Deliverable's storage place under [Environments and Acceptance Section 2.6](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
    Identify material gaps without speculation.
@@ -208,8 +230,8 @@ Return to the [Requirements Overview](README.md).
    7. Run C1 Writing checking on the Final Minutes in their final version under [Quality Section 1.4](06-quality.md#1-quality-checks).
    8. Close the record with storage operation 8. The Final Minutes and the closed Meeting Record reach System storage.
    9. Run C2 Save check on the saved Final Minutes under [Quality Section 1.5](06-quality.md#1-quality-checks).
+      Record its result in the Post-Meeting Action Log.
    10. Add the index row under [Section 3.4](#3-closing-and-handoff).
-   11. Clean the Meeting's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
    Complete substantive closing work and required artifact checks before finalizing closure.
 
@@ -219,7 +241,11 @@ Return to the [Requirements Overview](README.md).
    - Time.
    - Time-zone abbreviation.
 
-   Preserve closed Meeting records and Minutes as immutable records.
+   After verified closure, the Final Minutes are immutable. The Meeting Record stays open for its Post-Meeting Action Log.
+   Everything done after closure is recorded there when it happens.
+   Examples are each round of a loop, each check result, each changed resource and the Handoff.
+   Rationale: every reference points to the Final Minutes.
+   A reader opens the Meeting Record only when the Final Minutes hold no answer.
 
 4. **Indexed closure.** After the Final Minutes are verified, add one Meetings row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox).
    The row uses the M key.
@@ -260,14 +286,16 @@ Return to the [Requirements Overview](README.md).
    Complete the following in order after verified Meeting closure:
 
    1. Consolidate qualifying scoped Knowledge Base content under [Foundation Section 4](01-foundation.md#4-scoped-knowledge-base).
+      [System, Identity and Entry Section 2.21](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows) suggests Sub-agents for this work.
       In the same step, create the Deliverable Guideline for each Deliverable the Meeting decided.
       Write it from the Closed Minutes in its agreed place.
       Consolidate each other affected Deliverable Guideline in the same step under [Foundation Section 4.12](01-foundation.md#4-scoped-knowledge-base).
       Each Decision of the Meeting that affects a Guideline reaches it in this step.
    2. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
    3. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
-      Include Future Topics, Working Group, Important Learning and Important Things or High-Priority Items.
-   4. Send the authorized Handoff last as an inbox row under [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging).
+      Include Future Topics, Working Group, Important Learning, Important Things or High-Priority Items and Operating References.
+   4. Clean the Meeting's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   5. Send the authorized Handoff last as an inbox row under [Records, Messaging and Experiences Section 2](05-records-messaging-and-experiences.md#2-messaging).
       A Handoff for Deliverable work names the Deliverable Guideline link and the latest Closed Minutes.
       Deliverable work handed to a later Meeting has its Handoff in a Future Topic under [Section 3.5](#3-closing-and-handoff).
       It needs no inbox row.
@@ -355,19 +383,26 @@ Return to the [Requirements Overview](README.md).
 
    The Parent is the Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
    The [Sub-agents](guidelines/sub-agents.md) module governs these Sub-agents.
-   It covers context size, models, the loops, the loop maximum, the Feed of each round and the instruction detail.
+   It covers context size, models, the loops, who edits a draft and the loop maximum.
+   It also covers the Feed and the record of each round and the instruction detail.
+
+   The Parent gives each Sub-agent the goal and the direction.
+   The Sub-agent thinks out the change under [Sub-agents Section 7.2](guidelines/sub-agents.md#7-instruction-detail).
    The Sub-agents share the Identity's Identity Context.
 
    When the Deliverable Guideline sets the way of working, the Meeting Agent follows its way.
    When the Deliverable Guideline sets no way of working, the Meeting Agent follows the [Execution in Meeting guideline](guidelines/execution-in-meeting.md).
+   In both cases, the Rules that [Sub-agents Section 1.3](guidelines/sub-agents.md#1-nature-and-use) lists stay fixed.
    The Meeting Agent uses [Execution Lifecycle Section 4](04-execution-lifecycle.md#4-execution-parent-and-sub-agents) only for its Sub-agent mechanisms.
 
 2. **Record.** Deliverable work in a Meeting has no Job Record. The Meeting Record of the Meeting is its record.
-   The Parent records every Sub-agent report and result in the Meeting Record as a Finding, a Decision or an Action.
+   The Parent records every Sub-agent report in the Meeting Record when it arrives, as a Finding, a Decision or an Action.
+   The Deliverable or the working folder holds the content of each result.
    These records need no user acceptance.
    Rationale: every action and edit of a Sub-agent must have a record.
 
    The record holds the report content itself: the full report or the parts the Parent chooses, under [Quality Section 1.3](06-quality.md#1-quality-checks). A local path alone does not preserve it.
+   In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
    The agreed Plan and the user's input at each pause point are recorded as Decisions.
    Sub-agents do not modify the Meeting Record.
    The Sub-agents' working files stay in the Meeting's working folder.
@@ -376,7 +411,10 @@ Return to the [Requirements Overview](README.md).
    The Experience search at NEW MEETING serves this work. Complete these steps in order:
 
    1. Read the Job Scope from Authoritative Sources in the Meeting Record.
+      Confirm that each text has its direction under [Section 2.8](#2-discussion-and-outcomes).
    2. Work through the Agenda items in the way of working under [Section 6.1](#6-meeting-job).
+      The original Feed of each Sub-agent holds the Decisions of the Meeting about its Deliverable.
+      They include the direction of each text.
    3. A missing substantive decision is discussed in the Meeting and recorded as a Decision.
    4. Save each accepted Deliverable in its agreed place.
       For a Deliverable made in several steps, run C6 under [Quality Section 1.9](06-quality.md#1-quality-checks) after the last step, before C2.
@@ -392,13 +430,15 @@ Return to the [Requirements Overview](README.md).
    1. A review may make new Decisions. A new Decision may change an earlier Decision.
    2. A Decision that a review makes is decision making inside the Meeting.
       It is recorded with each Finding under [Section 2](#2-discussion-and-outcomes).
-   3. A review Decision authorizes its edit.
+   3. A review Decision authorizes its edit. [Sub-agents Section 4.10](guidelines/sub-agents.md#4-loops) sets who makes the edit and which review or loop follows.
    4. Until the Meeting closes, the review Decisions stand in for the consolidated Guideline.
    5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
    6. Each accepted edited Deliverable is saved and passes C2 Save check.
    7. Each edit round is recorded with its time, Decision reference, instruction and Sub-agent report content.
+      For a small change that the Parent makes, the exact change takes the place of the report.
    8. The review ends when the user says the Deliverable is OK.
       Ask whether this version is the Stable version. Record the answer as a Decision.
+      [Section 2.1](#2-discussion-and-outcomes) covers a review question without an answer.
    9. After the user's OK, no further C1 Writing checking runs unless the user asks.
 
    Review Decisions reach the Guideline through the Closed Minutes at post-closure consolidation under [Section 3.7](#3-closing-and-handoff).

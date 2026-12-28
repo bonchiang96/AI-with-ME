@@ -3,7 +3,7 @@
 ## Operating Guide
 
 1. **Purpose.** Each Meeting Record supports durable Agent continuity.
-   It preserves accepted outcomes, not a conversation transcript.
+   It preserves accepted outcomes and the Findings of Sub-agent reports, not a conversation transcript.
    It is internal to the Meeting Agent.
 
 2. **Names.** It resides in a Meeting Agent's identity folder. Each Meeting has one page.
@@ -38,7 +38,8 @@
    - GitHub: use Markdown under the Documents rule of System Rules. Each new Meeting is a new file.
 
    The record is append-oriented and primarily follows the confirmed Agenda.
-   Record Learning Candidates in Chapter 3 when they happen.
+   Record Findings, Decisions and Learning Candidates in Chapter 3 when they happen.
+   In every Meeting, the Findings of a Sub-agent report enter the record without user acceptance.
 
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Keep User's words with each material Decision the user expressed and each Learning Candidate.
@@ -52,19 +53,26 @@
 
    Agenda items that make a Deliverable hold the agreed Plan and every Sub-agent report as content.
    They also hold each pause-point Decision and each accepted Deliverable as an Action.
-   Sub-agent reports enter the record without user acceptance.
+   Each round of a loop holds its full reports and the round table under the sub-agents Skill Section 6 items 7 and 8.
+   The content of a result stays in the Deliverable or the working folder.
    A review Agenda item holds each edit round and the Stable Decision.
 
    Write each time in the System Rules date and time format.
    The page starts as the entry record with the Meeting Information only.
 
+   Chapter 4 holds the outcome of each Post-Meeting Action and everything done after the Meeting closes.
+   Examples are each round of a loop, each check result, each changed resource and the Handoff.
+   After the close, the page changes only in Chapter 4.
+
 6. **Local QA criteria.** Check these points:
 
-   1. Accepted outcomes are saved and verified at the end of each Agenda item.
+   1. Each Finding and each Decision is recorded as soon as it arises.
+      Every accepted outcome is verified at the end of each Agenda item.
    2. Findings, Decisions, Actions and Open Matters stay distinct.
-   3. Each Post-Meeting Action records its actual outcome.
+   3. Chapter 4 holds the actual outcome of each Post-Meeting Action and of all work after the close.
    4. Closing Time matches the Final Minutes.
    5. Each material Decision the user expressed and each Learning Candidate keeps its User's words.
    6. Each Sub-agent report is recorded as content.
+   7. Each round of a loop has its full reports and its rows in the round table.
 
    Meeting Records need no Global Writing Rules document QA and no Quality Checklist.

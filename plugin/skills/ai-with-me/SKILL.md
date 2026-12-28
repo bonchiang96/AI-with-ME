@@ -1,6 +1,6 @@
 ---
 name: ai-with-me
-description: Starts every AI with ME Conversation. Finds the System storage through the fast entry, from the Project instruction or the user. When the user does not know the storage, it uses the "AI with me" folder in Google Drive. Reads System Rules and loads the storage module. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the System is confirmed absent. Use at the start of every Conversation or when the user asks to enter the AI with ME System.
+description: Starts every AI with ME Conversation. Finds the System storage through the fast entry, from the Project instruction or the user. When the user does not know the storage, it uses the "AI with me" folder in Google Drive. Reads System Rules and loads the storage module. Opens System Context, lets the user select a registered Identity and opens its Identity Context, index and Agent workspace. Loads the Role Lifecycle. Runs Bootstrap when the System is confirmed absent. Checks whether the System is calibrated for the Plugin version. Sets what to reload after a compaction. Use at the start of every Conversation, after every compaction or when the user asks to enter the AI with ME System.
 compatibility: Requires the access that the System's storage module states. A Google Drive entry requires Google Drive. The Plugin does not ship the connectors.
 ---
 
@@ -23,10 +23,19 @@ Flow, part 2: select Identity → open Identity Context and index → open works
 2. Apply global-communication-rules to every reply.
 3. Apply global-writing-rules to every output.
    Before writing an output that the rules govern, load the global-writing-rules Skill.
-   When the Skill is already loaded in this Conversation, apply its rules.
-4. System Rules take priority over the Plugin. Apply the System Rules of the actual environment.
+   When its text is already in your context, apply its rules.
+4. Every rule in the Plugin is a default, including each item marked as a Rule.
+   System Rules take priority over the Plugin and are the one place for an override. Apply the System Rules of the actual environment.
+   A choice that the Plugin itself gives to another place stays in that place.
+   Examples are the way of working in a Deliverable Guideline and the content language in Identity Context.
+
+   Only the Plugin's author changes the Plugin, through the General Meeting Agent of the author's own System.
+
+   Every other user changes its behaviour through a rule in their own System Rules. That rule overrides the Plugin.
+   The user decides the rule in a Meeting with the General Meeting Agent, which adds it to System Rules.
+   Rationale: a Plugin update replaces the Plugin files. It leaves System Rules unchanged.
 5. When an arrangement is undecided, show it to the user as undecided. Do not invent governance.
-6. Rules are fixed. The Global Writing Rules and the Global Communication Rules are Rules.
+6. Rules are fixed. Only System Rules override them, under item 4. The Global Writing Rules and the Global Communication Rules are Rules.
    A guideline tells you what you can do. Adapt it to the situation.
    How Sub-agents divide the work is guideline content, such as the number of workers and reviewers.
    The [sub-agents](../sub-agents/SKILL.md) Skill governs every run of Sub-agents. It marks which of its items are Rules.
@@ -56,7 +65,7 @@ This applies to every Identity and every judgment.
    - [storage-github](../storage-github/SKILL.md) for GitHub.
 5. At a GitHub fast entry, load storage-github. Otherwise load the module that Storage Rules rule 1 of System Rules names.
    Load the module through the host, such as the Skill tool.
-   The module stays loaded for the whole Conversation.
+   The module serves the whole Conversation. Section 5.3 covers a compaction.
 6. Use the loaded module for every storage operation. A Lifecycle names each operation by number and name.
    An example is "Write the Meeting Record (storage operation 4)".
 7. When a connector, capability or permission is unavailable, explain the practical limitation to the user.
@@ -124,6 +133,7 @@ Rationale: a GitHub System reads its rules straight from the repository. Entry i
 5. Load the storage module under Section 4 item 5.
 6. Run the access check (storage operation 1).
 7. Open System Context and the active System Rules (storage operation 2.1).
+   Compare the Calibrated Plugin version with the version from step 1 under Section 5.4 item 1.
 8. Read the user overrides in the active System Rules once.
 9. Reuse existing accessible resources.
 10. Present the registered Identities with Status Active from System Context.
@@ -133,6 +143,7 @@ Rationale: a GitHub System reads its rules straight from the repository. Entry i
     When a trigger starts the Conversation and names a Service Agent's Agent Key, select that Identity. Do not ask the user.
 12. Read the Identity's 00 Identity Context and 01 Index through its registered identity folder (storage operation 3).
 13. Open the Agent workspace (storage operation 2.2). State the working mode to the user. Skip the statement in a Service Agent run.
+    When the System is not calibrated, follow Section 5.4 item 2.
 14. Load the global-communication-rules and global-writing-rules Skills under Section 2.
 15. Load the Skill for that Identity's Role:
     - Meeting Agent: [meeting-agent](../meeting-agent/SKILL.md).
@@ -151,6 +162,40 @@ When the user asks to work as another Identity, ask the user to start a new Conv
 NEW MEETING, CLOSE MEETING, NEW JOB and PROCEED EXECUTION are the user's stage words.
 Each Role Skill holds the flow of its stages.
 
+### 5.3 After a compaction
+
+A compaction replaces the earlier Conversation with a summary.
+After every compaction, complete these steps before any other work:
+
+1. Load again every Plugin Skill that your Identity and your current work use:
+   - This Skill, global-communication-rules and global-writing-rules.
+   - The storage module.
+   - The Role Skill.
+   - Each Skill of the current work, such as [sub-agents](../sub-agents/SKILL.md) or [quality-check](../quality-check/SKILL.md).
+2. Read the active System Rules again, including the user overrides (storage operation 3).
+   They take priority over the Skills that you loaded in step 1.
+3. Read the 00 Identity Context of your Identity again (storage operation 3).
+4. Read the Meeting Record or Job Record of the current work again (storage operation 3).
+5. Continue the work as the same Identity. Do not repeat the other entry steps.
+
+On a host that runs Plugin hooks, a reminder of these steps enters your context after a compaction.
+Rationale: a summary keeps only an impression of the rules. An Agent that works from an impression drifts from them.
+
+### 5.4 Calibration check
+
+A Calibration brings the System's copies of the Plugin templates up to the Plugin version.
+
+1. Chapter 4 of System Context holds the Calibrated Plugin version. A version has the form X.Y.Z.
+   Compare X first, then Y, as numbers. Leave Z out.
+   The System is not calibrated when the Plugin's X.Y is higher, or when Chapter 4 holds no version.
+   Rationale: a release that raises only Z changes no file of the user.
+2. When the System is not calibrated, act by the selected Identity:
+   - **General Meeting Agent.** Propose a Calibration to the user under the [meeting-agent](../meeting-agent/SKILL.md) Skill Section 18.
+   - **Every other Meeting Agent or Execution Agent.** Tell the user in one line that the System is not calibrated.
+     Ask the user to open a Meeting with the General Meeting Agent for a Calibration.
+   - **Service Agent.** Skip this item. No person attends the run.
+3. Then continue the work as usual. A System that is not calibrated works without an error.
+
 ## 6. Identity resolution
 
 1. Accept a directly supplied Identity Context Locator or a registered Identity resolved through System Context.
@@ -161,7 +206,8 @@ Each Role Skill holds the flow of its stages.
 6. Do not default an unresolved scoped assignment to another Identity.
 7. Inactive or archived Identities are excluded from normal active choices.
 8. An inactive or archived Identity may be reactivated when appropriate.
-9. The user changes a Status in a Meeting with the General Meeting Agent. Its records stay unchanged.
+9. The user changes a Status in a Meeting with the General Meeting Agent.
+   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 13 covers the identity folder.
 10. The General Meeting Agent is the Identity named in the System Context Governance Chapter.
     It owns System Governance, Identity definition and registration, and Handoff coordination.
     At Bootstrap it is `general-meeting`. The user may name another Identity in a Meeting with the current General Meeting Agent.
@@ -208,9 +254,10 @@ System storage remains the authority.
 ### 8.1 Workspace
 
 1. Open the workspace at entry step 13 (storage operation 2.2).
-2. The workspace root is `~/ai-with-me/`. Each Identity has one folder there, named by its Agent Key.
+2. The default workspace root is `~/ai-with-me/`. Local System Rules may set another root under Section 8.5.
+   Each Identity has one folder there, named by its Agent Key.
    Each Meeting or Job has one working folder inside it, named like its record page.
-3. When `~/ai-with-me/` is not writable, choose another persistent path and state it to the user.
+3. When the workspace root is not writable, choose another persistent path and state it to the user.
 4. Never use a temporary folder as the workspace, such as `/tmp` or a session scratch folder.
    Rationale: the host may delete a temporary folder at any time, and the working records with it.
 
@@ -244,6 +291,13 @@ System storage remains the authority.
 
 1. Local System Rules define the local folder and its arrangement.
    They reside in Chapter 4 of [System Rules](../../templates/system-rules.md#4-local-system-rules).
+   They also govern:
+   - Local file formats and naming.
+   - Directories and working paths.
+   - The creation of local records and Deliverables.
+   - When and how work returns to System storage.
+
+   Local Bootstrap establishes only missing Local System Rules and required working paths.
 2. The local root holds one folder per Identity, named by its Agent Key.
 3. Each Identity folder holds one folder per Meeting or Job, named like its record page.
 4. Workspace files do not establish independent governance authority.
@@ -251,6 +305,7 @@ System storage remains the authority.
 ### 8.6 Cleanup
 
 1. Clean the working folder of a Meeting or a Job after its record is closed and verified.
+   The Role Lifecycle names the step. A Meeting or a Job first finishes its consolidation work after the close.
    Each Sub-agent report is then in the record. Its working copy needs no keeping.
 2. Clean only when each Deliverable is in its agreed place.
 3. Before deleting renders or other candidates shown to the user, ask the user which to keep.
@@ -258,5 +313,5 @@ System storage remains the authority.
    Content shown at a Meeting Job pause point needs no keep question.
 4. A Service Agent run has no user. It keeps only the Deliverables that its Service Guideline names.
 5. Run the cleanup with storage operation 14.
-6. Rationale: after the close, the valuable content is in System storage and each Deliverable is in its agreed place.
+6. Rationale: at this step, the valuable content is in System storage and each Deliverable is in its agreed place.
    Nobody reads or reuses the local working files.

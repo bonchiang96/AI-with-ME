@@ -5,7 +5,8 @@
 1. **Purpose.** System Rules express the user's shared operating conventions for the System.
    They govern document creation, locations and storage structure, and resource maintenance.
    Chapter 4 holds the Local System Rules for local working.
-   System Rules take priority over the Plugin.
+   Every rule in the Plugin is a default. System Rules take priority over it and are the one place for an override.
+   A user who is not the Plugin's author changes the behaviour of the Plugin through a rule here.
 
    The Doc “System Rules” in the Google Drive root folder is the entry point of a Conversation that starts in Google Drive.
    The default name of the root folder is “AI with me”.
@@ -29,13 +30,13 @@
    4. Local System Rules.
 
    Chapter 2 starts with the starter rules for the System storage, numbered in sequence.
-   - Google Drive System: System storage, Documents, Page names, Date and time, and Sub-agent loop maximum.
-   - GitHub System: System storage, Repository, Branch, Documents, Page names, Date and time, and Sub-agent loop maximum.
+   - Google Drive System: System storage, Documents, Page names, Date and time, Sub-agent loop maximum, and Retired Identity folder.
+   - GitHub System: System storage, Repository, Branch, Documents, Page names, Date and time, Sub-agent loop maximum, and Retired Identity folder.
 
-   The user may add rules, such as a further inbox Type.
-   Chapter 3 holds user overrides of the Global Communication Rules. Agents read them once at Conversation start.
+   The user may add rules, such as a further inbox Type or a rule that overrides the Plugin.
+   Chapter 3 holds user overrides of the Global Communication Rules. Agents read them once at Conversation start and again after a compaction.
    Chapter 4 starts with the decided local rules.
-   Local Bootstrap adds the local root path and other local rules to Chapter 4, following Environments and Acceptance Section 2.2.
+   Local Bootstrap adds the local root path and other local rules to Chapter 4, following Section 8.5 of the ai-with-me Skill.
 
 5. **Formatting.**
    - Google Drive: use a Google Docs file.
@@ -70,6 +71,9 @@
    Add the time-zone abbreviation. An example is 2026-10-27 19:45 MYT.
 7. **Sub-agent loop maximum.** The default is three rounds.
    The Parent agrees the maximum for a task with the user, mainly by quota.
+8. **Retired Identity folder.** When an Identity becomes Inactive or Archived, keep its identity folder and records unchanged.
+   A Calibration still updates the folder.
+   This is the default. The user may set another arrangement.
 
 ## 3. User Communication Overrides
 

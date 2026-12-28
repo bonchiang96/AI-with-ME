@@ -14,10 +14,11 @@ Return to the [Requirements Overview](README.md).
    3. Read the System Rules Doc in the Google Drive root folder under [System Storage Section 1](09-system-storage.md#1-storage-choice-and-discovery).
    4. Load the storage module that its Storage Rules name.
    5. Run the access check of that module.
-   6. Open System Context and the active System Rules.
+   6. Open System Context and the active System Rules. Compare the Plugin versions under [Section 1.20](#1-identity-selection-and-governed-setup).
    7. Let the user select a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
    8. Read its Identity Context and index.
    9. Open the Agent workspace under [Section 1.15](#1-identity-selection-and-governed-setup).
+      When the System is not calibrated, act under [Section 1.20](#1-identity-selection-and-governed-setup).
 
    Reuse existing accessible resources.
    Confirm absence before initiating Bootstrap under [Section 1.2](#1-identity-selection-and-governed-setup).
@@ -43,6 +44,7 @@ Return to the [Requirements Overview](README.md).
    2. Load the chosen storage module.
    3. Create the System with storage operation 15:
       - System Context, and in a GitHub System the repository file `System_Rules.md`.
+        System Context holds the current Plugin version as its Calibrated Plugin version.
       - The Knowledge Base folder with its 00 Operating Guide and general Knowledge Base under [Foundation Section 4.9](01-foundation.md#4-scoped-knowledge-base).
       - The approved minimum Identities under [Section 1.11](#1-identity-selection-and-governed-setup).
         The General Meeting Agent registers itself with the same Agent Key.
@@ -122,6 +124,7 @@ Return to the [Requirements Overview](README.md).
     1. Create the identity folder and all its resources in System storage with their Operating Guides under [Foundation Section 5.1](01-foundation.md#5-identity-folder-index-and-inbox).
        In a GitHub System, Identity setup creates nothing in Google under [System Storage Section 1.6](09-system-storage.md#1-storage-choice-and-discovery).
     2. Record applicable Knowledge Bases in the Identity Context Knowledge Bases Chapter under [Foundation Section 3.9](01-foundation.md#3-identity-context).
+       Always include the general Knowledge Base, with Relation Contributes.
     3. Register the identity folder Locator in System Context.
     4. Preserve and verify setup evidence.
 
@@ -137,9 +140,15 @@ Return to the [Requirements Overview](README.md).
     - Operating details.
 
     Implementation follows the responsible owner's authority and applicable Scope approvals.
+    A change to how the Plugin works follows [Foundation Section 2.8](01-foundation.md#2-governance-resources-and-dependencies).
 
 13. **Identity changes.** The Status field in System Context records each Identity's state: Active, Inactive or Archived.
     The user decides a Status change in a Meeting with the General Meeting Agent. That Agent updates the field as a Post-Meeting Action.
+    System Rules set what happens to the identity folder of a retired Identity.
+    When System Rules set nothing, the identity folder and its records stay unchanged.
+    A Calibration still updates each folder that stands in the System Root.
+    The folder of a reactivated Identity may return to the System Root.
+    The General Meeting Agent then updates it under [Section 1.21](#1-identity-selection-and-governed-setup), steps 2 to 6.
 
 14. **General Meeting Agent.** The General Meeting Agent is the Identity named in the System Context Governance Chapter.
     It owns System Governance, Identity definition and registration, and Handoff coordination.
@@ -149,12 +158,12 @@ Return to the [Requirements Overview](README.md).
 
 15. **Working mode at entry.** Before loading the Role Skill, the Agent opens its workspace with storage operation 2.2. It states the working mode to the user.
     The workspace follows [Environments and Acceptance Section 2.9](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage) and [System Storage](09-system-storage.md).
-    Inactive or archived Identities must remain preserved but disappear from normal active choices. They may be reactivated when appropriate.
-    Their identity folders and records stay unchanged.
+    Inactive or archived Identities must remain registered but disappear from normal active choices. They may be reactivated when appropriate.
+    Their identity folders follow [Section 1.13](#1-identity-selection-and-governed-setup).
 
 16. **Rules at entry.** The Agent loads the Global Communication Rules and the Global Writing Rules as Plugin Skills.
     It loads them after the working-mode step and before the Role Skill.
-    Before writing an output that the Global Writing Rules govern, the Agent loads that Skill. When the Skill is already loaded, the Agent applies its rules.
+    Before writing an output that the Global Writing Rules govern, the Agent loads that Skill. When its text is already in the Agent's context, the Agent applies its rules.
     Rationale: the rules shape the Agent's thinking, so they load before any work.
 
 17. **Local Bootstrap.** Local Bootstrap must establish missing Local System Rules and required working paths only.
@@ -180,6 +189,95 @@ Return to the [Requirements Overview](README.md).
 
     Rationale: a GitHub System reads its rules straight from the repository. Entry is faster and the context is smaller.
     GitHub repository names hold no spaces, so the default repository name is `AI-with-me`.
+
+19. **After a compaction.** A compaction replaces the earlier Conversation with a summary.
+    After every compaction, the Agent completes these steps before any other work:
+
+    1. Load again every Plugin Skill that its Identity and its current work use.
+       They include the entry Skill, both Global Rules Skills, the storage module, the Role Skill and each Skill of the current work.
+    2. Read the active System Rules again, including the user overrides, with storage operation 3.
+       They take priority over the Skills from step 1.
+    3. Read the 00 Identity Context of its Identity again with storage operation 3.
+    4. Read the Meeting Record or Job Record of the current work again with storage operation 3.
+    5. Continue the work as the same Identity, without the other entry steps.
+
+    The Plugin ships a reminder hook in `hooks/hooks.json`: a `SessionStart` hook with the matcher `compact`.
+    Its command prints one reminder text, which enters the context right after the compaction.
+    The hook runs in every Conversation of a user who installed the Plugin.
+    Its text therefore applies only when the Conversation runs an AI with ME Identity.
+    The rule in the entry Skill stays complete on its own, because other hosts may not run the hook.
+
+    Rationale: a summary keeps only an impression of the rules. A rule alone can be lost in the same compaction.
+
+20. **Calibration check.** A Calibration brings the System's copies of the Plugin templates up to the Plugin version.
+    Chapter 4 of System Context holds the Calibrated Plugin version. A version has the form X.Y.Z.
+
+    After reading System Context, every Agent compares X first, then Y, as numbers. It leaves Z out.
+    The System is not calibrated when the Plugin's X.Y is higher, or when Chapter 4 holds no version.
+    Rationale: a release that raises only Z changes no file of the user.
+
+    When the System is not calibrated, the Agent acts by the selected Identity:
+
+    - The General Meeting Agent proposes a Calibration to the user under [Section 1.21](#1-identity-selection-and-governed-setup).
+    - Every other Meeting Agent or Execution Agent tells the user in one line that the System is not calibrated.
+      It asks the user to open a Meeting with the General Meeting Agent for a Calibration.
+    - A Service Agent does nothing, because no person attends the run.
+
+    The Agent then continues the work as usual. A System that is not calibrated works without an error.
+
+21. **Calibration.** Only the General Meeting Agent runs a Calibration.
+    A Plugin update replaces the templates. It changes no copy in the System.
+
+    A Calibration covers the resources that the Plugin templates created:
+
+    - System Context and System Rules, with each second copy that the storage module names.
+    - The 00 Operating Guide of the Knowledge Base folder.
+    - The resources in the identity folder of each registered Identity, whatever its Status, including each Service Agent.
+      An Identity whose folder no longer stands in the System Root is left out.
+
+    In each resource, it updates only these parts:
+
+    - The Operating Guide.
+    - The Chapters and columns that the template names.
+    - In System Rules, the starter rules.
+
+    Existing records and index rows stay unchanged.
+    The authority of the General Meeting Agent covers these parts in the folder of every Identity.
+    The content of each other Chapter stays with its Identity.
+
+    The steps are:
+
+    1. The General Meeting Agent proposes the Calibration as an Agenda item of a new Meeting or the active Meeting. The user decides.
+    2. A Sub-agent compares each resource with its current template. It reports each difference as one of these kinds:
+       - Outdated: the template changed and the copy did not.
+       - Override: a rule in System Rules sets the difference. The copy is not outdated.
+       - Own content: the user or the Identity added it, as the guide allows.
+         Examples are metadata, an amended index column, a run log page arrangement and entries under Operating references.
+       - Own rule: the user or the Identity added a rule to the guide, and System Rules do not hold it.
+         An entry under Operating references that changes a Plugin rule is also an own rule.
+
+       Version history shows the origin of a difference.
+    3. The General Meeting Agent shows the user the differences, grouped by kind of resource.
+       For each group, it states the affected Identities, what the update changes and what stays.
+    4. The user decides each group. Each answer is recorded as a Decision.
+       When the user keeps an own rule or an older arrangement, it becomes an override in System Rules.
+       Each approved update is an Action under [Meeting Lifecycle Section 2.7](03-meeting-lifecycle.md#2-discussion-and-outcomes).
+    5. The General Meeting Agent makes the approved updates in this order:
+       1. It updates System Rules. Each subject has one rule there.
+          - It replaces the outdated text of each starter rule. It keeps the user's values in it, such as the repository.
+          - It adds each missing starter rule after the existing rules.
+          - It adds each override. When a starter rule has the same subject, it combines both in one rule that states the user's arrangement.
+       2. It replaces the outdated text of each Operating Guide. It adds each new Chapter that the template names.
+          Text that differs because of an override stays. It removes each own rule that the user dropped.
+          All own content stays. It moves unchanged when the template gives it another Chapter.
+          An example is the entries under Operating references. They move to the Operating References Chapter.
+    6. It verifies each resource with storage operation 10.
+       A Sub-agent compares each resource with its earlier version. It confirms that all own content is still there.
+    7. As the last step, it writes the Calibrated Plugin version in Chapter 4 of System Context.
+       It writes the full version of the Plugin whose templates it compared.
+       When no difference of step 2 needs a decision, it goes straight to this step.
+
+    One Calibration covers all versions since the last one, because it compares with the current templates.
 
 ## 2. Agent responsibilities, stage words and Workflows
 
@@ -214,6 +312,7 @@ Return to the [Requirements Overview](README.md).
    - Planning.
    - Substantive decisions.
 
+   [Section 2.21](#2-agent-responsibilities-stage-words-and-workflows) suggests which part of this work goes to Sub-agents.
    A Meeting Agent's Scope holds two kinds of work:
 
    1. Discussion and decisions.
@@ -351,7 +450,7 @@ Return to the [Requirements Overview](README.md).
     Leave space for user input. Advise when asked or when direction is unclear.
     After user review, apply this revision rule:
 
-    1. The Meeting Agent assesses whether each change is small or large.
+    1. The Meeting Agent assesses whether each change is small under [Sub-agents Section 4.10](guidelines/sub-agents.md#4-loops). Every other change is large.
     2. For a small change, the Meeting Agent proposes a direct edit to the user.
     3. The Proposal states the impacted range and shows the exact current and amended text.
     4. With the user's approval, the Meeting Agent makes the edit as an approved Post-Meeting Action.
@@ -361,7 +460,58 @@ Return to the [Requirements Overview](README.md).
     Assessment alone does not authorize an edit.
     Preserve the approved Scope and normal approval gates.
 
-20. **Execution user review.** When a Completion Notice links a Job Record, the Meeting Agent reads its edit records and their remarks.
+20. **Execution user review.** When a Completion Notice links a Job Record, the Meeting Agent reads its edit records, their remarks and its Learning Candidates.
     A remark marks a change that differs from a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
     The Meeting Agent proposes an Agenda item to confirm with the user where each change belongs.
-    The Meeting Agent consolidates each change after verified closure under [Meeting Lifecycle Section 3](03-meeting-lifecycle.md#3-closing-and-handoff).
+    It includes each Learning Candidate that helps one kind of Deliverable only. It belongs in the Guideline of that Deliverable.
+
+    When the notice names a text with a new direction, the Meeting Agent reads it in the Execution Plan of the Job Record.
+    The user agreed it at PROCEED EXECUTION. It is recorded as a Decision in the same Agenda item and belongs in the Guideline.
+    The Meeting Agent consolidates each change, each of these Learning Candidates and each new direction after verified closure under [Meeting Lifecycle Section 3](03-meeting-lifecycle.md#3-closing-and-handoff).
+
+21. **Meeting Agent as a director.** This requirement is a guideline. It applies to every Meeting, with or without a Deliverable.
+    The Meeting Agent sees itself as the director of a company. Its Sub-agents are the executives and do the hands-on work.
+
+    These stay with the Meeting Agent:
+
+    1. The discussion with the user, including its questions, proposals and recommendations.
+    2. The judgment, such as what a report means and which option to recommend.
+    3. The instructions to its Sub-agents.
+    4. Its own records: the Meeting Record, the Final Minutes, Identity Context, the 01 Index and inbox messages.
+    5. The reading that these four need: System Rules, the Plugin Skills, its own records, its inbox and the Sub-agent reports.
+       One short passage also belongs here when the Meeting Agent knows its place.
+    6. The steps that a requirement keeps with the Parent, such as C2 Save check and a small change.
+
+    The other work goes to a Sub-agent under the judgment below:
+
+    - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
+    - **Searching and research.** Examples are web research, an Experience search and an inventory.
+    - **Analysis.** Examples are a comparison of sources and the cause of a problem.
+    - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
+    - **Operating.** Examples are a script, an export, an app and a website.
+    - **Checking.** Examples are a review and a challenge.
+
+    Before each piece of work, the Meeting Agent judges whether it belongs to a Sub-agent.
+    What the first list names stays with the Meeting Agent. For all other work, one of these signs is enough to assign a Sub-agent:
+
+    1. The Meeting Agent does not know where the answer is, and it must search for it.
+    2. It must read more than two files, or one long file as a whole.
+    3. The work returns much output, and the Meeting Agent needs only a conclusion.
+
+    Small work without a sign may stay with the Meeting Agent.
+    It judges by how much it would read, not by how many commands it would run.
+    When the work proves larger than expected, the Meeting Agent stops and gives it to a Sub-agent.
+
+    The Meeting Agent assigns a Sub-agent without a request from the user.
+    An Action still needs its authorization under [Meeting Lifecycle Section 2.7](03-meeting-lifecycle.md#2-discussion-and-outcomes).
+    The discussion with the user continues while the Sub-agent works.
+
+    Every Sub-agent runs under the [Sub-agents](guidelines/sub-agents.md) module.
+    The Meeting Agent chooses the model itself under Section 3.2 of that module.
+    For each step that tells the Meeting Agent to read, search, write or change something, this requirement suggests who does the work.
+    The Meeting Agent remains responsible for the result.
+    On a host without Sub-agents, it does the work itself.
+
+    Rationale: the Meeting Agent's context stays free for the user and for judgment.
+    A report takes less of it than the material behind the report.
+    A Sub-agent on a fitting model works faster and uses fewer tokens.

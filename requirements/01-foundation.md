@@ -59,6 +59,7 @@ Return to the [Requirements Overview](README.md).
    - Manually updating it.
 
    The package is the plugin folder with two manifests.
+   It includes the reminder hook under [System, Identity and Entry Section 1.19](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
    An update reinstalls the Plugin from a chosen commit.
 
 7. **AI-led installation.** A user may give an AI the Repository URL.
@@ -125,6 +126,9 @@ Return to the [Requirements Overview](README.md).
    Maintain one authoritative registration per Identity, including its assigned Responsibility and Scope.
    Local environments must use the assigned central Identity without creating a separate Local Identity Registry.
 
+   Its Governance Chapter names the General Meeting Agent and holds the Calibrated Plugin version.
+   The version follows [System, Identity and Entry Section 1.20](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
+
    Preserve current System configuration.
    Routine progress belongs in its owning records or current Identity references.
 
@@ -147,6 +151,9 @@ Return to the [Requirements Overview](README.md).
    4. Date and time: YYYY-MM-DD HH:MM in 24-hour time with the time-zone abbreviation.
       An example is 2026-10-27 19:45 MYT.
    5. Sub-agent loop maximum: the default is three rounds. The Parent agrees the maximum for a task with the user, mainly by quota.
+   6. Retired Identity folder: the identity folder and records of an Inactive or Archived Identity stay unchanged.
+      A Calibration still updates the folder.
+      This is the default. The user may set another arrangement.
 
    A GitHub System starts with these rules:
 
@@ -157,6 +164,7 @@ Return to the [Requirements Overview](README.md).
    5. Page names: the names follow [System Storage Section 4.3](09-system-storage.md#4-github-storage), such as `2026-10-27-Plugin_Build-J-0256.md`.
    6. Date and time: the same rule as in a Google Drive System.
    7. Sub-agent loop maximum: the same rule as in a Google Drive System.
+   8. Retired Identity folder: the same rule as in a Google Drive System.
 
    Local System Rules contents follow [Environments and Acceptance Section 2.2](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
 
@@ -194,7 +202,16 @@ Return to the [Requirements Overview](README.md).
 
    System Context supplies the registered identity folder Locator.
 
-8. **Contextual priority.** System Rules take priority over the Plugin.
+8. **Contextual priority.** Every rule in the Plugin is a default, including each item marked as a Rule.
+   System Rules take priority over the Plugin and are the one place for an override.
+   A choice that the Plugin itself gives to another place stays in that place.
+   Examples are the way of working in a Deliverable Guideline and the content language in Identity Context.
+
+   Only the Plugin's author changes the Plugin, through the General Meeting Agent of the author's own System.
+
+   Every other user changes its behaviour through a rule in their own System Rules. That rule overrides the Plugin.
+   The user decides the rule in a Meeting with the General Meeting Agent, which adds it to System Rules.
+   Rationale: a Plugin update replaces the Plugin files. It leaves System Rules unchanged.
 
    Interpret other governing overlap using:
 
@@ -254,7 +271,7 @@ Return to the [Requirements Overview](README.md).
    Local environments use this authoritative Context without creating a duplicate Local Context.
    It is the 00 Identity Context file in the identity folder under [Section 5.1](#5-identity-folder-index-and-inbox).
 
-2. **Required Chapters.** Identity Context must contain these six Chapters:
+2. **Required Chapters.** Identity Context must contain these seven Chapters:
 
    1. Operating Guide.
    2. Future Topics.
@@ -262,16 +279,18 @@ Return to the [Requirements Overview](README.md).
    4. Important Learning.
    5. Important Things or High-Priority Items.
    6. Knowledge Bases.
+   7. Operating References.
 
    The Operating Guide follows [Section 6](#6-templates-and-operating-guides).
    Working Group contains peer Identities and Handoff relationships.
    Important Learning follows [Section 3.11](#3-identity-context).
    Important Things or High-Priority Items follows [Section 3.12](#3-identity-context).
    Knowledge Bases follows [Section 3.9](#3-identity-context).
+   Operating References follows [Section 3.7](#3-identity-context).
    Metadata follows [Section 3.10](#3-identity-context).
 
 3. **Own record locations.** The identity folder holds the Identity's own Minutes, Meeting Records and Job Records under [Section 5.1](#5-identity-folder-index-and-inbox).
-   Identity Context must reference applicable Target Locations for additional Identity-owned records or resources.
+   The Operating References Chapter must reference applicable Target Locations for additional Identity-owned records or resources.
 
    Distinguish sources for reading from authorized record-writing destinations.
 
@@ -287,7 +306,8 @@ Return to the [Requirements Overview](README.md).
    The Agent determines useful maintenance timing through judgment.
    User-originated decisions follow [Section 3.5](#3-identity-context).
 
-7. **Selected current references.** Identity Context may preserve useful:
+7. **Operating References.** This Chapter holds the references that the Identity's current work needs.
+   Beside the Target Locations of [Section 3.3](#3-identity-context), it may preserve useful:
 
    - Workflow references.
    - Useful Workflow usage.
@@ -295,7 +315,9 @@ Return to the [Requirements Overview](README.md).
    - Related Minutes.
    - Meaningful verified accomplishments.
 
-8. **Organization.** Each Identity controls content organization within the six required Chapters.
+   The Operating Guide Chapter holds only the Operating Guide and the metadata.
+
+8. **Organization.** Each Identity controls content organization within the seven required Chapters.
    Keep each Chapter's meaning within its purpose.
 
 9. **Knowledge Bases Chapter.** The Knowledge Bases Chapter lists each Knowledge Base the Identity uses or contributes to.
@@ -321,8 +343,8 @@ Return to the [Requirements Overview](README.md).
     Responsibility and Scope stay only in System Context under [Section 2.14](#2-governance-resources-and-dependencies).
 
 11. **Important Learning.** Important Learning holds Identity-level Experience.
-    It records what helps this Identity work better.
-    Examples include what failed, what worked better, useful techniques, knowledge and external links.
+    It records what helps this Identity across its Deliverables.
+    Examples include what the user finds wrong or good in its results, and the ways of working that suit the user.
     Its content comes from Experience capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
 
 12. **Important Things or High-Priority Items.** This Chapter holds what is important within the Identity's Scope.
@@ -337,7 +359,7 @@ Return to the [Requirements Overview](README.md).
 13. **Chapter meaning.** One subject may appear in several Chapters.
     Each Chapter holds only its own meaning.
     Example: a core module goes to Important Things or High-Priority Items.
-    The technique for building it goes to Important Learning.
+    A lesson from it that helps across the Identity's Deliverables goes to Important Learning.
 
 14. **Update timing.** Update every Chapter that has content in one step.
     The step runs after Experience capture and before the Handoff or Completion Notices.
@@ -408,7 +430,15 @@ Return to the [Requirements Overview](README.md).
 5. **Consolidation.** For an update, read the complete current Knowledge Base.
    For Closed-Minutes-based consolidation, also read the new relevant verified Closed Minutes.
    Consolidate current scoped subject knowledge throughout the complete resource.
-   A Sub-agent that consolidates receives the whole resource under [Sub-agents Section 7](guidelines/sub-agents.md#7-instruction-detail).
+
+   A Sub-agent that consolidates receives these sources:
+
+   - The whole resource and the complete Closed Minutes.
+   - The Knowledge Base folder 00 Operating Guide.
+   - The knowledge-base Skill, for the format in its Section 3 and the content limits in its Section 5. For a Guideline, also its Section 12.
+
+   It classifies the outcomes for that resource and finds the parts to consolidate itself under [Sub-agents Section 7](guidelines/sub-agents.md#7-instruction-detail).
+   Its direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-of-each-round) comes from the Scope of the resource and the Closed Minutes.
    Consolidate every contribution, including Experience, into the existing content rather than appending it.
    Ordinary updates do not require rereading the full Historical Minutes collection.
 
@@ -475,6 +505,7 @@ Return to the [Requirements Overview](README.md).
     Its headings must be numbered and use heading levels.
     A Knowledge Base holds only its Contents Chapter and its content.
     The next consolidation of a Knowledge Base removes an Operating Guide Chapter that it still holds.
+    It first moves each valid point that only this Chapter holds to the Chapter that owns its meaning.
     The folder 00 Operating Guide keeps the six template items for every Knowledge Base.
     The Index Description states the Scope of each Knowledge Base.
 
@@ -501,10 +532,15 @@ Return to the [Requirements Overview](README.md).
     1. Every Knowledge Base rule in this Section applies to the Guideline. It has no separate rule set.
        The one exception is writing checking. The Guideline follows the Global Writing Rules without writing checking.
     2. It holds current truth only. Exclude historical and superseded content.
+       A user's judgment under rule 8 is current truth as long as it guides the next result.
     3. Keep Rationale and Design Intent with each guidance point.
     4. It uses the Knowledge Base format under [Section 4.11](#4-scoped-knowledge-base). It holds its Contents and its guidance.
     5. Its content depends on the Deliverable. No Workflow fixes a Guideline content template.
     6. When a Meeting Agent executes the Deliverable, the Guideline may hold the Execution arrangement under [Meeting Lifecycle Section 2.6](03-meeting-lifecycle.md#2-discussion-and-outcomes).
+    7. It holds the direction of each text it covers under [Meeting Lifecycle Section 2.8](03-meeting-lifecycle.md#2-discussion-and-outcomes).
+    8. It holds the user's judgments on results of this kind of Deliverable that [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) routes to it.
+       Each one states what the user finds wrong or good, the reason and the User's words.
+       Rationale: the challenger of this Deliverable and of each similar one uses them.
 
     Ownership and timing:
 
@@ -629,3 +665,6 @@ Return to the [Requirements Overview](README.md).
    Each bullet aligns with the start of the item text.
    The indent is 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
    Rationale: without the aligned indent, Markdown does not place the bullets under their item.
+
+4. **Copies in a System.** A Plugin update replaces the templates and changes no copy in the System.
+   A Calibration under [System, Identity and Entry Section 1.21](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup) brings the copies up to date.

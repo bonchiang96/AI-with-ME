@@ -94,7 +94,7 @@ Missing Google or GitHub access never blocks installation.
 - **Documentation hub.** System Context, each Identity's context, the records, the indexes and the inboxes live in your System storage: Google Drive or a private GitHub repository. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
 - **Knowledge Transfer.** Knowledge Bases hold your written knowledge by subject, for people and AI to read, keep and use.
 - **Identity.** Each AI Agent works as an Identity: a named assignment with its own Scope. Identities work side by side and hand work to each other.
-- **Experience.** The System learns from your corrections and from what works. Every Identity can use those lessons.
+- **Experience.** The System learns from your corrections and from what works. Each lesson goes where it helps: one kind of Deliverable, one Identity or every Identity. The next similar work starts from it.
 - **Writing Rules.** Every Agent writes under shared Global Writing Rules. Final Minutes, Knowledge Bases and text Deliverables are checked against them before they are saved.
 
 ## The Agent Roles in detail
@@ -105,7 +105,7 @@ Every Identity has a Role. A Meeting Agent helps you think and decide. An Execut
 
 ### Meeting Agent
 
-A Meeting Agent organises discussion, research, planning and decisions for its Scope. It records only what you confirm, keeps your own words, and hands the agreed work to an Execution Agent.
+A Meeting Agent organises discussion, research, planning and decisions for its Scope. It records what you confirm and what its Sub-agents find, keeps your own words, and hands the agreed work to an Execution Agent. It works like the director of a company: it talks with you, judges and gives instructions, and its Sub-agents do the hands-on work.
 
 ```mermaid
 flowchart TD
@@ -127,7 +127,7 @@ flowchart TD
     A["NEW JOB"] --> B["The Agent reads its inbox and you confirm the Job Scope"]
     B --> C["Execution Plan: each item names the Deliverable, where it is stored,<br/>the expected outcome, the sources, the model and User Review Yes or No"]
     C --> D["PROCEED EXECUTION"]
-    D --> E["An author Sub-agent writes from the Deliverable Guideline,<br/>the Knowledge Bases and the latest Final Minutes.<br/>A reviewer Sub-agent checks against the Workflow"]
+    D --> E["An author Sub-agent writes from the Deliverable Guideline,<br/>the Knowledge Bases and the latest Final Minutes.<br/>A reviewer Sub-agent checks each draft.<br/>Where no standard settles whether it is good,<br/>a challenger Sub-agent tests it"]
     E --> F{"User Review?"}
     F -->|No| G["Item complete"]
     F -->|Yes| H["You review with the Agent and request changes until you say OK.<br/>Each round is recorded in the Job Record"]
@@ -156,7 +156,7 @@ Your settings live in **System Rules**. Every conversation starts with a fast en
 
 If you do not know the storage, the Agent looks for the folder **AI with me** in Google Drive and reads System Rules there.
 
-The first run creates System Rules with starter rules for storage, documents, page names, the date format and the Sub-agent loop maximum. Add your own rules there. They take priority over the Plugin.
+The first run creates System Rules with starter rules for storage, documents, page names, the date format, the Sub-agent loop maximum and the folders of retired Identities. Add your own rules there. Every rule in the Plugin is a default, and System Rules take priority over it. To change how the Plugin works, add a rule there. A Plugin update leaves your System Rules unchanged.
 
 ## What's inside
 
@@ -174,6 +174,8 @@ The first run creates System Rules with starter rules for storage, documents, pa
 
 The Plugin also ships twelve templates. Each gives a Google Docs form and a GitHub Markdown form.
 
+A reminder hook runs after a compaction, on hosts that run Plugin hooks. It tells an AI with ME Agent to load its Skills, your System Rules, its Identity Context and the record of its current work again.
+
 ## Books
 
 The AI with ME Books explain the way of working behind this Plugin. Each Book has its own folder with its cover and Chapters. See [books/](books/README.md). Read them online for free: <https://soonhe.io/books/ai-with-me/>
@@ -182,11 +184,13 @@ The AI with ME Books explain the way of working behind this Plugin. Each Book ha
 
 | Resource | What you will find |
 | --- | --- |
-| [plugin/](plugin/) | The installable Plugin: Skills, rules and templates. |
+| [plugin/](plugin/) | The installable Plugin: Skills, rules, templates and the reminder hook. |
 | [requirements/](requirements/README.md) | The full Framework specification. |
 | [INSTALL.md](INSTALL.md) | Installation, dependencies and updates. |
 
 To update, reinstall the Plugin from a chosen commit. Updates never change your records. GitHub commit history records every change.
+
+A version number has three parts, X.Y.Z. When X or Y goes up, the release concerns the guides in your own files. Your Agent tells you, and your General Meeting Agent offers a **Calibration**: it shows you what differs, and updates your guides after you agree. What you added stays. Your System keeps working until then. When only Z goes up, your files need nothing.
 
 ## License
 

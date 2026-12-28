@@ -19,7 +19,7 @@
 
    Responsibility and Scope stay only in System Context.
 
-4. **Sections.** The file has these six Chapters in this order:
+4. **Sections.** The file has these seven Chapters in this order:
 
    1. Operating Guide.
    2. Future Topics.
@@ -27,6 +27,7 @@
    4. Important Learning.
    5. Important Things or High-Priority Items.
    6. Knowledge Bases.
+   7. Operating References.
 
    The Identity controls content organization within each Chapter.
    Keep each Chapter's meaning within its purpose.
@@ -46,6 +47,7 @@
    3. The metadata holds the Agent Key, the Role and the identity folder location.
    4. Every Future Topic entry has its required fields.
    5. Every Knowledge Bases entry has Name, Location and Relation.
+   6. Chapter 1 holds only the Operating Guide and the metadata. All other content is in Chapters 2 to 7.
 
 7. **Context management.** Apply these rules:
 
@@ -55,13 +57,7 @@
    4. Distinguish sources for reading from authorized record-writing destinations.
    5. The Agent judges when an update is needed.
 
-8. **Operating references.** List here:
-
-   - Target Locations for additional Identity-owned records or resources.
-   - Workflow references, useful Workflow usage and the current Workflow stage.
-   - Related Minutes and meaningful verified accomplishments.
-
-9. **Chapter rules.** Apply these rules to the Chapters:
+8. **Chapter rules.** Apply these rules to the Chapters:
 
    1. Future Topics is one readable list. Exclude statuses, counters and removal history.
    2. A Meeting Agent Future Topic has a Topic Name, a short Description and a precise source reference.
@@ -69,20 +65,17 @@
       Its source references are the Closed Minutes, the Deliverable Guideline link and the storage place.
    3. An Execution Agent Future Topic has the Work Request Ref and From values. It also has an Agent-authored Description, exact sources and relevant prerequisites.
    4. Working Group holds peer Identities, Handoff relationships, useful Identity pairings and collaboration patterns.
-   5. Important Learning holds Identity-level Experience: what helps this Identity work better.
-      Examples are what failed, what worked better, useful techniques, knowledge and external links.
+   5. Important Learning holds Identity-level Experience: what helps this Identity across its Deliverables.
+      Examples are what the user finds wrong or good in its results, and the ways of working that suit the user.
    6. Important Things or High-Priority Items holds what is important within the Scope.
       Examples are the core idea of the Scope or a part of it and important parts of a module or Deliverable.
       It also holds what the user stresses as important and must not go wrong.
    7. One subject may appear in several Chapters. Each Chapter holds only its own meaning.
-   8. Update every Chapter in one step after Experience capture, as each Role Lifecycle states.
-   9. Knowledge Bases holds one row per Knowledge Base the Identity uses or contributes to. Relation is Uses or Contributes.
-   10. Update Knowledge Bases at these points:
-      - Identity setup.
-      - Knowledge Base creation.
-      - Use of a newly found source.
-      - Discovery of a broken link.
-   11. At Identity setup, add the general Knowledge Base row with Relation Contributes.
+   8. Knowledge Bases holds one row per Knowledge Base the Identity uses or contributes to. Relation is Uses or Contributes.
+   9. Operating References holds the references that the Identity's current work needs:
+      - Target Locations for additional Identity-owned records or resources.
+      - Workflow references, useful Workflow usage and the current Workflow stage.
+      - Related Minutes and meaningful verified accomplishments.
 
 ## 2. Future Topics
 
@@ -96,3 +89,5 @@
 
 | Name | Location | Relation |
 | --- | --- | --- |
+
+## 7. Operating References

@@ -13,7 +13,9 @@ The folder contains:
 2. [.claude-plugin/plugin.json](plugin/.claude-plugin/plugin.json): the Claude plugin manifest.
 3. [skills](plugin/skills/): the seventeen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
 4. [templates](plugin/templates/): the standard file templates with their Operating Guides.
-5. [LICENSE](plugin/LICENSE): the MIT License.
+5. [hooks/hooks.json](plugin/hooks/hooks.json): a hook that reminds the Agent to load its Skills, System Rules, Identity Context and the record of its current work again after a compaction.
+   It prints one text and changes nothing.
+6. [LICENSE](plugin/LICENSE): the MIT License.
 
 Both manifests describe the same Skills. The Skills share the templates folder.
 
@@ -59,7 +61,7 @@ The seventeen Skills are:
 ## 3. Install on each host
 
 This guide covers the command-line hosts.
-For Claude chat, the Claude desktop app, Cowork and ChatGPT, follow the [README](README.md#installation).
+For Claude chat, the Claude desktop app, Cowork and ChatGPT, follow the [README](README.md#1-add-the-plugin).
 
 Claude Code CLI uses the root `.claude-plugin/marketplace.json`:
 
@@ -102,4 +104,7 @@ When the System is confirmed absent, it starts Bootstrap.
 An update reinstalls the whole plugin folder from a chosen commit of this Repository.
 Verify again that the host lists all seventeen Skills.
 Installation and updates never change your records or governance resources.
+A version number has the form X.Y.Z. After a release that raises X or Y, the General Meeting Agent proposes a Calibration.
+It brings the Operating Guides in your System up to the new version, after you approve the changes.
+A release that raises only Z needs no Calibration.
 The installed Plugin runs normal work without routine GitHub reads.

@@ -12,7 +12,7 @@ description: The AI with ME Global Communication Rules. Covers the language of r
    Section 7 governs how Agents understand every user input.
 
 2. **User overrides.** User overrides live in the applicable System Rules, such as the User Communication Overrides or the Local System Rules.
-   Agents read them once at Conversation start.
+   Agents read them once at Conversation start and again after a compaction.
 
 3. **Writing rules.** Every reply follows [Global Writing Rules](../global-writing-rules/SKILL.md).
 

@@ -59,7 +59,8 @@ This Overview is the main file of the Requirements. It links every Requirements 
 
 5. **Interaction modes.** Agents choose interaction modes under [Global Communication Rules Section 5](global-communication-rules.md#5-interaction-modes).
 
-6. **Rules and guidelines.** Rules are fixed. The Global Writing Rules and the Global Communication Rules are Rules.
+6. **Rules and guidelines.** Rules are fixed. Only System Rules override them, under [Foundation Section 2.8](01-foundation.md#2-governance-resources-and-dependencies).
+   The Global Writing Rules and the Global Communication Rules are Rules.
    A guideline tells the AI what it can do. The AI may adapt it to the situation.
    How Sub-agents divide the work is guideline content, not Rules.
    Examples are the number of workers and reviewers and when the user steps in.
@@ -190,7 +191,7 @@ These Non-functional Requirements bind relevant design and maintenance of:
 The Requirements consist of this Overview and the files below. Each file links back to this Overview.
 
 1. [Foundation](01-foundation.md) — Repository, distribution, governance resources, Identity Context, Knowledge Bases, identity folders, templates and Operating Guides.
-2. [System, Identity and Entry](02-system-identity-and-entry.md) — System entry, Bootstrap, Identity setup, Agent responsibilities, stage words and Workflow selection.
+2. [System, Identity and Entry](02-system-identity-and-entry.md) — System entry, Bootstrap, Identity setup, Calibration, Agent responsibilities, stage words and Workflow selection.
 3. [Meeting Lifecycle](03-meeting-lifecycle.md) — Meeting stages from preparation to closing, handoff, Meeting artifacts and the Meeting Job.
 4. [Execution Lifecycle](04-execution-lifecycle.md) — Execution Parent stages from intake to completion, Sub-agents and the Job Record.
 5. [Records, Messaging and Experiences](05-records-messaging-and-experiences.md) — Durable records, indexes, inbox messaging and Experience learning.
@@ -204,7 +205,7 @@ The Requirements consist of this Overview and the files below. Each file links b
 13. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
 14. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
 15. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
-16. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the worker and reviewer loop, the worker and challenger loop, the loop maximum and the Feed of each round.
+16. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the loops, what the Parent may do and the Feed and record of each round.
 
 The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.
