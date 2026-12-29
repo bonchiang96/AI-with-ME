@@ -353,6 +353,7 @@ It also covers the Feed and the record of each round and the instruction detail.
 6. **Independent review.** The Child is the worker of each loop.
    Each Deliverable has a reviewer loop under [Sub-agents Section 4.3](guidelines/sub-agents.md#4-loops).
    The Parent chooses a challenger loop and the order under Sections 4.4 and 4.9 of that module.
+   It monitors the reviewer and the challenger under Section 4.2 of that module.
    It combines and records each round under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-of-each-round).
 
    In each round of a challenger loop, a challenger Sub-agent challenges the entire candidate.
@@ -360,7 +361,6 @@ It also covers the Feed and the record of each round and the instruction detail.
 
    In each round of a reviewer loop, a reviewer Sub-agent checks the entire candidate.
    It runs the checks that [Quality Section 1.3](06-quality.md#1-quality-checks) item 9 names.
-   The Parent judges the reviewer's findings under [Quality Section 1.2](06-quality.md#1-quality-checks).
 
    The reviewer compares the candidate with:
 
@@ -370,7 +370,7 @@ It also covers the Feed and the record of each round and the instruction detail.
    - Applicable artifact quality rules.
 
 7. **Feedback and retries.** A FAIL requires specific feedback: each problem under [Sub-agents Section 7.2](guidelines/sub-agents.md#7-instruction-detail).
-   The Parent and the Child handle each point of a reviewer or a challenger under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops).
+   Under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops), the Child answers each point that it receives.
    The loop maximum and the end of the loop follow [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum).
    The Parent must not assume the Child's substantive authorship.
 

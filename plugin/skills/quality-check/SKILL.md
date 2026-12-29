@@ -34,11 +34,9 @@ The checks are:
 3. **New reader Sub-agent.** A Sub-agent that did not write the item. It reads only the final text, as the intended reader.
 4. **Reviewer Sub-agent.** A Sub-agent that did not write the item. It reviews the item against its sources and rules.
 5. **Parent.** When a reviewer Sub-agent runs a check, the Parent does not redo that review.
-   The Parent does not read the delivered work itself. It judges the work through the reports and the points that they lead to.
-   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets what the Parent reads.
-   - Check that the reason behind each item that you read in the reviewer's findings is correct. This includes the items the reviewer passed.
-   - Judge whether each problem that you read there is reasonable. Remove each problem that is not.
-     The worker responds to each other problem under Section 4 item 6 of that Skill. The check then runs again under Section 3 item 6.
+   The Parent does not read the delivered work itself. It judges the work through the reports and every point of the review.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets what the Parent reads, how it judges each point and which points it removes.
+   The worker responds to each other problem under Section 4 item 6 of that Skill. The check then runs again under Section 3 item 6.
 6. Give each Sub-agent its Prompt under the [profit-a](../profit-a/SKILL.md) Skill.
    A Sub-agent that checks written content receives the Global Writing Rules under Section 7 of that Skill.
 7. Run each reviewer and reader Sub-agent under the [sub-agents](../sub-agents/SKILL.md) Skill.
@@ -138,11 +136,12 @@ The author then corrects and enhances the text.
       3. In Knowledge Bases, User's words stay with the knowledge they explain.
       4. User's words stay untranslated. C1 does not check the wording of User's words.
    7. In Final Minutes, confirm that no user example, imagined situation or thinking aloud is recorded as a Decision.
-   8. The author first judges each feedback item about the Global Writing Rules against the rule and the text.
+   8. For a Sub-agent's draft, the Parent first decides on every feedback item under Section 2 item 5.
+      The Sub-agent is the author of this draft.
+      Every author judges each item that it receives about the Global Writing Rules against the rule and the text.
       It applies each item that is right. For each other item, it states why.
-      The author of a Sub-agent's draft is that Sub-agent, not the Parent.
-   9. Leave out feedback that changes the meaning. For a Sub-agent's draft, the Parent judges this under Section 2 item 5.
-      For other text, the author makes the final judgment.
+   9. Leave out feedback that changes the meaning.
+      For text that no Sub-agent wrote, the author makes the final judgment.
    10. The author corrects the text for every feedback item that is right. The items cover:
        - Wording, structure and terminology.
        - Ambiguity and sentence construction.

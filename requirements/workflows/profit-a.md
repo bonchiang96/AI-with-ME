@@ -54,7 +54,7 @@ Return to the [Requirements Overview](../README.md).
       1. **Result.** What the Result contains, where the Sub-agent writes it and which format it has.
          The Parent chooses the format, such as a table, code or a document with given headings and Sections.
       2. **Report to the Parent.** What the Parent wants to know after the work.
-         From the report, the Parent knows what to read in the Result. Each case differs, so these are examples only:
+         From the report, the Parent knows how to read the Result. Each case differs, so these are examples only:
          - A review or a challenge: whether it approves the work, how many points there are, which are serious or minor and where they stand, and what is good.
          - Other work: what was made or changed, and what is uncertain.
 

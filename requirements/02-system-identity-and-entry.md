@@ -196,10 +196,10 @@ Return to the [Requirements Overview](README.md).
 
     1. Load again every Plugin Skill that its Identity and its current work use.
        They include the entry Skill, both Global Rules Skills, the storage module, the Role Skill and each Skill of the current work.
-    2. Read the active System Rules again, including the user overrides, with storage operation 3.
-       They take priority over the Skills from step 1.
+    2. Read System Context and the active System Rules again, including the user overrides, with storage operation 3.
+       System Rules take priority over the Skills from step 1.
     3. Read the 00 Identity Context of its Identity again with storage operation 3.
-    4. Read the Meeting Record, Job Record or Daily Record of the current work again with storage operation 3.
+    4. Decide whether to read the current Meeting Record, Job Record or Daily Record again. Read as much of it as needed.
     5. Continue the work as the same Identity, without the other entry steps.
 
     The Plugin ships a reminder hook in `hooks/hooks.json`: a `SessionStart` hook with the matcher `compact`.
@@ -209,6 +209,7 @@ Return to the [Requirements Overview](README.md).
     The rule in the entry Skill stays complete on its own, because other hosts may not run the hook.
 
     Rationale: a summary keeps only an impression of the rules. A rule alone can be lost in the same compaction.
+    The summary keeps part of the record, and the Agent reads the record when it writes in it.
 
 20. **Calibration check.** A Calibration brings the System's copies of the Plugin templates up to the Plugin version.
     Chapter 4 of System Context holds the Calibrated Plugin version. A version has the form X.Y.Z.

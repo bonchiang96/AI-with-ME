@@ -4,6 +4,17 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.0.1 (2026-12-29)
+
+**After you update:** your System keeps working and your files stay as they are. This version needs no Calibration.
+
+### Changed
+
+- Your Agent is the first to decide on every point of a reviewer or a challenger, also in a writing check of a Sub-agent's draft. It may disagree with either on its own judgment. The worker then receives the points that remain.
+- A later reviewer leaves out the problems that your Agent removed, unless you raise them again. Each later decision of yours about the work reaches the worker and the next reviewer or challenger.
+- Your Agent can add a problem that a reviewer missed. It can also reject the approval of a reviewer or a challenger. The loop then runs another round, up to its maximum.
+- After a long conversation is compacted, your Agent always reads its Skills, System Context, System Rules and its Identity Context again. It decides itself whether to read its current record again, and how much of it.
+
 ## 1.0.0 (2026-12-29)
 
 **After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.

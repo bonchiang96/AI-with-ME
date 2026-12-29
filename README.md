@@ -232,7 +232,7 @@ The first run creates System Rules with starter rules for storage, documents, pa
 
 The Plugin also ships thirteen templates. Each gives a Google Docs form and a GitHub Markdown form. The Daily Records template has only the GitHub form.
 
-A reminder hook runs after a compaction, on hosts that run Plugin hooks. It tells an AI with ME Agent to load its Skills, your System Rules, its Identity Context and the record of its current work again.
+A reminder hook runs after a compaction, on hosts that run Plugin hooks. It tells an AI with ME Agent to load its Skills, your System Context and System Rules, and its Identity Context again. The Agent decides how much of its current record it reads again.
 
 ## Books
 

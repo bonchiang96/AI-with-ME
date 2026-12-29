@@ -126,13 +126,19 @@ Return to the [Requirements Overview](../README.md).
 
    [Section 7.2](#7-instruction-detail) sets how both state a problem.
 
-   The Parent reads the worker's report and the report of the reviewer or the challenger.
-   The second report shows the Parent which points to read in the Result.
-   From the reports and these points, the Parent judges the worker's work.
+   The Parent is the first to decide whether it agrees with a point, and it decides on every point.
+   It has the same freedom with a reviewer and a challenger. It works in this order:
 
-   The Parent first copies the whole Result into the record under [Section 6.8](#6-feed-of-each-round).
-   It then removes each point that is not reasonable from the Result itself.
-   It gives the worker this Result by its path or its Locator. The worker works from every point that remains.
+   1. It reads the worker's report and the report of the reviewer or the challenger.
+      The second report shows how to read the Result.
+   2. It copies the whole Result into the record under [Section 6.8](#6-feed-of-each-round).
+   3. It reads every point. On its own judgment, it removes each point it disagrees with from the Result itself.
+      Examples are a point that does not fit the work and a point that contradicts a later Decision.
+      If a reviewer missed a problem, the Parent adds it as a numbered point to the Result and the record.
+      This point states the problem, its place and its reason.
+   4. It gives the worker this Result by its path or its Locator. The worker works from every point in it.
+
+   From the reports and the points, the Parent judges the worker's work.
 
    The Parent reads the worker's text itself in three cases only:
    1. C2 Save check with C3 Formatting check.
@@ -155,9 +161,8 @@ Return to the [Requirements Overview](../README.md).
    2. **The loop.** The loop has these steps:
       - The reviewer checks the worker's whole output against the standard under [Section 7.7](#7-instruction-detail).
         It judges whether the output is correct.
-      - The Parent reads and removes points under item 2.
-        It judges them under [Quality Section 1.2](../06-quality.md#1-quality-checks).
-      - The worker responds to each point that it receives under item 7.
+      - The Parent decides under item 2 which points stay, as in a challenger loop.
+      - Under item 7, the worker responds to each point that it receives.
 
    Rationale: a standard lets the reviewer judge right and wrong. An author does not see its own mistakes well.
 
@@ -169,14 +174,10 @@ Return to the [Requirements Overview](../README.md).
    It states what is good, what is bad and every doubt, each with its reason.
    For a plan, it asks whether the plan reaches the intended effect.
    The challenger may add a score as a reference. A score never replaces a challenge.
-   The Parent judges whether each point that it reads under item 2 has reason:
+   The Parent decides under item 2 which points stay, as in a reviewer loop.
+   Under item 7, the worker responds to each point that it receives.
 
-   1. A good point: whether it is truly good and truly suitable.
-   2. A bad point: whether it is truly bad or truly unsuitable.
-   3. A doubt: whether it is real.
-
-   The Parent and the worker handle the points under item 7.
-   Rationale: without a standard, no fact settles a point. The Parent judges whether it has reason.
+   Rationale: without a standard, no fact settles a point.
    The challenger's reason gives the worker something to answer.
 
 5. **Challenger basis.** The challenger's basis combines two parts:
@@ -227,8 +228,8 @@ Return to the [Requirements Overview](../README.md).
         To each other point, it defends the work or agrees, and states why.
      3. The worker then decides what to change. Changing nothing is a valid result.
 
-   Rationale: a reviewer usually runs on a lower model than the worker, so its point can be mistaken.
-   The standard settles a review point. No standard settles a challenge, so the worker may defend the work with its own reason.
+   Rationale: a review point can be mistaken. The reviewer may not know a later Decision, or may run on a lower model than the worker.
+   The worker answers a review point from the standard. No standard settles a challenge, so the worker may defend the work with its own reason.
 
 8. **Who edits a draft.** This requirement is a Rule. It covers each draft that a Sub-agent wrote.
    The worker makes every change to the draft. The Parent edits the draft itself in two cases only:
@@ -280,15 +281,18 @@ Return to the [Requirements Overview](../README.md).
 
 2. **Agreement.** The Parent agrees the maximum for a task with the user, mainly by quota.
    With a low quota, the loop stops at three or four rounds.
-   With enough quota, the loop can run until the reviewer or the challenger approves the work.
+   With enough quota, the loop can run until an approval ends it under Section 5.3.
 
 3. **End of a loop.** This requirement is a Rule. A loop ends in one of two cases:
 
-   1. The reviewer or the challenger approves the work and states this in its report.
+   1. The reviewer or the challenger approves the work in its report, and the Parent accepts the approval.
    2. The loop reaches its maximum. The worker then makes its last change from the points of the last round.
       This change starts no new round. The loop needs no further review or challenge.
 
-   The work then goes to its next loop, to the user or to the next step of its Lifecycle.
+   In every other case, such as an approval that the Parent rejects, the next round runs.
+   When the worker receives no point, a new reviewer or challenger checks the same work again.
+
+   After the loop ends, the work goes to its next loop, to the user or to the next step of its Lifecycle.
    After user review, a challenger loop has one review round as its next step under [Section 4.10](#4-loops).
    Rationale: a check that no further change follows has no effect.
 
@@ -297,6 +301,7 @@ Rationale for the maximum: each user has a different quota. The default in Syste
 ## 6. Feed of each round
 
 Every requirement of this Section is a Rule.
+
 Item N is the result that the worker delivers in round N.
 Check N is the complete review or challenge of item N, as the Result of the reviewer or the challenger holds it.
 Earlier rounds include the rounds of earlier loops on the same work.
@@ -307,8 +312,10 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    A worker that continues receives the Result of check N−1 with the points that remain under [Section 4.2](#4-loops). It already holds item N−1.
 2. **New worker.** A new worker receives the original Feed, item N−1 and the same Result of check N−1.
    When the earlier worker wrote a handoff under [Section 2.2](#2-context-size), the new worker also receives the handoff.
-3. **New reviewer.** A new reviewer receives the original Feed, item N and every problem that every earlier review found.
+3. **New reviewer.** A new reviewer receives the original Feed and item N.
+   It also receives every problem of the earlier reviews, including each one that the Parent added.
    Each problem comes with the Parent's judgment and the worker's answer.
+   The reviewer leaves out each problem that the Parent removed, unless a new judgment of the user opens it again.
    It works in this order:
    1. It checks the whole of item N against the original Feed, under [Section 7.7](#7-instruction-detail).
    2. It checks each problem of the earlier reviews again in item N.
@@ -326,7 +333,8 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    It first reads how each point of challenge N−1 was settled.
    It then challenges the whole of item N again and leaves out every settled point.
    Rationale: a challenger that does not know the defended points raises them again.
-5. **Earlier rounds.** A new Sub-agent receives from the earlier rounds only what items 2 to 4 name.
+5. **Earlier rounds and later Decisions.** A new Sub-agent receives from the earlier rounds only what items 2 to 4 name.
+   The Parent adds each later Decision about the work to the original Feed. A worker that continues also receives this Decision.
 6. **Same direction.** The worker, the reviewer and the challenger of a loop receive the same direction in their original Feed.
    The direction states for whom the work is, why it is made and what its reader or user takes away.
    - **A text Deliverable.** The Meeting Agent agrees the direction with the user.
@@ -338,9 +346,12 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    The table stands directly in the record of item 8, for review rounds and challenge rounds alike.
    Each problem of a review and each point of a challenge, good points included, has one row with four columns:
    - **Round.** The loop and the number of the round.
-   - **Point.** Its number in the recorded Result and a few words that state the point.
-   - **Judgment.** The Parent sent the point to the worker, or removed it and why, or did not send it and why.
-     For a point that an approval still lists, the reason can be "Not sent: the loop has ended".
+   - **Point.** Its number in the Result and a few words that state the point.
+   - **Judgment.** One of these entries:
+     - Sent to the worker.
+     - Added by the Parent and sent to the worker.
+     - Removed, with the reason.
+     - Not sent, with the reason. For a point that an approval still lists, the reason can be "The loop has ended".
    - **Answer.** What the worker changed, kept or defends, and why.
      The worker's report gives the number, the few words and this answer for each point it received.
 
@@ -355,8 +366,7 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    It records each part in full when it arrives:
    - The worker's report, with its answers to the reviewer or the challenger.
    - The Result of the reviewer or the challenger, with every point. A point that the Parent removes later stays in the record.
-     The Parent copies the Result from its file and does not need to read all of it.
-     It copies with a command where the host and the storage allow.
+     The Parent copies the Result from its file, with a command where the host and the storage allow.
    - The report of the reviewer or the challenger.
    - The round table.
    - The context size under [Section 2.1](#2-context-size).
@@ -449,8 +459,11 @@ Older versions only take context.
    2. The judgment, such as what a report means and which option to recommend.
    3. The instructions to its Sub-agents.
    4. Its own records, as its Role names them.
-   5. The reading that these four need: System Rules, the Plugin Skills, its own records, the Sub-agent reports and the points that a report leads to.
-      One short passage also belongs here when the Agent knows its place.
+   5. The reading that these four need:
+      - System Rules, the Plugin Skills and its own records.
+      - The Sub-agent reports and the points that they lead to.
+      - Every point of a review or a challenge.
+      - One short passage, when the Agent knows its place.
    6. The steps that a requirement keeps with the Parent, such as C2 Save check and a small change.
 
 4. **What goes to a Sub-agent.** The other work goes out under the judgment of Section 8.5:

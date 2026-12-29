@@ -12,7 +12,7 @@ A Job moves along one path:
 2. The user confirms the Job Scope. You open the Job Record.
 3. You save one Execution Plan for the whole Job.
 4. The user approves it with PROCEED EXECUTION.
-5. A Sub-agent authors each Deliverable where the environment allows. You judge it through the reports and the points that they lead to, and accept it.
+5. A Sub-agent authors each Deliverable where the environment allows. You judge it through the reports and every point of each review or challenge, and accept it.
    An item with User Review Yes then goes to Execution user review.
 6. You close, verify and index the Job Record.
 7. You capture Experience, update Identity Context and clean the Job's working folder.
@@ -216,17 +216,17 @@ It also covers the Feed and the record of each round and the instruction detail.
 7. Sub-agents do not modify the Job Record.
 8. The Child is the worker of each loop. Each Deliverable has a reviewer loop under the sub-agents Skill Section 4 item 3.
    Choose a challenger loop and the order under items 4 and 8 of that Section.
+   Monitor the reviewer and the challenger under item 2 of that Section.
    The loop maximum and the end of a loop follow the sub-agents Skill Section 5.
    Combine and record each round under the sub-agents Skill Section 6 items 7 and 8.
 9. **Reviewer.** In each round, the reviewer Sub-agent checks the entire candidate.
    - It runs the checks that the quality-check Skill Section 3 item 10 names.
    - It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
-   - Judge its findings as the Parent under the quality-check Skill Section 2 item 5.
    - A FAIL requires specific feedback: each problem under the sub-agents Skill Section 7 item 2.
    - The Child judges and answers each problem under Section 4 item 6 of that Skill.
 10. **Challenger.** In each round, the challenger Sub-agent challenges the entire candidate.
     Its basis follows the sub-agents Skill Section 4 item 5.
-    The Parent and the Child handle each point under Section 4 item 6 of that Skill.
+    Under Section 4 item 6 of that Skill, the Child answers each point that it receives.
 11. Do not assume the Child's substantive authorship.
 
 When genuine Sub-agents are unavailable:

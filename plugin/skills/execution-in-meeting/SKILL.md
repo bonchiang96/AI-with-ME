@@ -60,9 +60,8 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 3. Run a reviewer loop for each Deliverable under the sub-agents Skill Section 4 item 3.
    Choose a challenger loop and the order under items 4 and 8 of that Section.
    - **Reviewer.** It runs the checks of the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 10.
-     Judge its findings as the Parent under Section 2 item 5 of that Skill.
    - **Challenger.** It also receives its basis under the sub-agents Skill Section 4 item 5.
-4. Do not redo the review or the challenge.
+4. Monitor the reviewer and the challenger under the sub-agents Skill Section 4 item 2. Do not redo the review or the challenge.
    Rationale: your context holds the whole Meeting. A reviewer or a challenger Sub-agent has a clean context.
    Combine and record each round under the sub-agents Skill Section 6 items 7 and 8.
 5. At each pause point, show the worker's work to the user before any acceptance review (storage operation 13).
@@ -84,7 +83,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 ### 5.2 Human review
 
 1. Present the saved Deliverable to the user (storage operation 13).
-   Present the reports of the reviewer and the challenger with the points that they lead to.
+   Present the reports of the reviewer and the challenger with the points and judgments of the round table.
 2. Give the user Agenda space for the user's own review.
 3. Consolidate these points and the user's review.
 

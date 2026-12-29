@@ -175,14 +175,15 @@ After every compaction, complete these steps before any other work:
    - The storage module.
    - The Role Skill.
    - Each Skill of the current work, such as [sub-agents](../sub-agents/SKILL.md) or [quality-check](../quality-check/SKILL.md).
-2. Read the active System Rules again, including the user overrides (storage operation 3).
-   They take priority over the Skills that you loaded in step 1.
+2. Read System Context and the active System Rules again, including the user overrides (storage operation 3).
+   System Rules take priority over the Skills that you loaded in step 1.
 3. Read the 00 Identity Context of your Identity again (storage operation 3).
-4. Read the Meeting Record, Job Record or Daily Record of the current work again (storage operation 3).
+4. Decide whether to read the current Meeting Record, Job Record or Daily Record again. Read as much of it as you need.
 5. Continue the work as the same Identity. Do not repeat the other entry steps.
 
 On a host that runs Plugin hooks, a reminder of these steps enters your context after a compaction.
 Rationale: a summary keeps only an impression of the rules. An Agent that works from an impression drifts from them.
+The summary keeps part of the record, and you read the record when you write in it.
 
 ### 5.4 Calibration check
 

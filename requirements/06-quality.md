@@ -30,10 +30,9 @@ Return to the [Requirements Overview](README.md).
 
    A reviewer Sub-agent is a Sub-agent that did not write the item.
    When a reviewer Sub-agent runs a check, the Parent does not redo that review.
-   The Parent does not read the delivered work itself. It judges the work through the reports and the points that they lead to, under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
 
-   The Parent checks that the reason behind each item that it reads in the reviewer's findings is correct, including the items the reviewer passed.
-   The Parent judges whether each problem that it reads there is reasonable. It removes each problem that is not.
+   The Parent does not read the delivered work itself. It judges the work through the reports and every point of the review.
+   [Sub-agents Section 4.2](guidelines/sub-agents.md#4-loops) sets what the Parent reads, how it judges each point and which points it removes.
    The worker responds to each other problem under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops). The check then runs again under Section 1.3 item 6.
 
    Reviewer and reader Sub-agents run under the [Sub-agents](guidelines/sub-agents.md) module. When a check runs a reviewer loop, the loop follows that module.
@@ -96,12 +95,13 @@ Return to the [Requirements Overview](README.md).
       It states each place that the author can correct or improve.
       Each feedback item states the problem, its place and its reason under Section 1.3 item 4.
       The author writes the new text. C1 never translates the content.
-   4. The author first judges each feedback item about the Global Writing Rules against the rule and the text.
+   4. For a Sub-agent's draft, the Parent first decides on every feedback item under Section 1.2.
+      The Sub-agent is the author of this draft.
+      Every author judges each item that it receives about the Global Writing Rules against the rule and the text.
       It applies each item that is right. For each other item, it states why.
-      The author of a Sub-agent's draft is that Sub-agent, not the Parent.
 
-      Feedback that changes the meaning is left out. For a Sub-agent's draft, the Parent judges this under Section 1.2.
-      For other text, the author makes the final judgment.
+      Feedback that changes the meaning is left out.
+      For text that no Sub-agent wrote, the author makes the final judgment.
    5. Outside a loop, one reviewer round is enough. In a loop, [Sub-agents Section 5](guidelines/sub-agents.md#5-loop-maximum) sets the rounds.
    6. For a text Deliverable, the author also runs C1 in its own QA.
       Text Deliverables also follow the reviewer roles under [Execution Lifecycle Section 4](04-execution-lifecycle.md#4-execution-parent-and-sub-agents) and the review rounds of their Workflow.

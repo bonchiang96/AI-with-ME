@@ -13,8 +13,8 @@ The folder contains:
 2. [.claude-plugin/plugin.json](plugin/.claude-plugin/plugin.json): the Claude plugin manifest.
 3. [skills](plugin/skills/): the eighteen Agent Skills, including the Global Writing Rules and Global Communication Rules Skills.
 4. [templates](plugin/templates/): the standard file templates with their Operating Guides.
-5. [hooks/hooks.json](plugin/hooks/hooks.json): a hook that reminds the Agent to load its Skills, System Rules, Identity Context and the record of its current work again after a compaction.
-   It prints one text and changes nothing.
+5. [hooks/hooks.json](plugin/hooks/hooks.json): a hook that reminds the Agent to load its Skills, System Context, System Rules and Identity Context again after a compaction.
+   The hook prints one text and changes nothing. The Agent decides how much of its current record it reads again.
 6. [LICENSE](plugin/LICENSE): the MIT License.
 
 Both manifests describe the same Skills. The Skills share the templates folder.
