@@ -103,6 +103,7 @@ When the System is confirmed absent, it starts Bootstrap.
 ## 6. Updates
 
 An update reinstalls the whole plugin folder from a chosen commit of this Repository.
+For the Claude desktop app, follow the steps with pictures in the [README](README.md#1-add-the-plugin).
 Verify again that the host lists all eighteen Skills.
 Installation and updates never change your records or governance resources.
 A version number has the form X.Y.Z. After a release that raises X or Y, the General Meeting Agent proposes a Calibration.

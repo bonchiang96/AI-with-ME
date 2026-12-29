@@ -55,12 +55,57 @@ A plugin adds new skills to your AI. In Claude, this repository works as a custo
 
 **Claude (chat, desktop app or Cowork)**
 
-1. Open **Customize** → **Plugins**.
-2. Select **Add** → **Add custom marketplace**.
-3. Enter the GitHub URL: `https://github.com/bonchiang96/AI-with-ME`.
-4. Claude shows the available plugin. Select **ai-with-me** to add it.
+The pictures show the Claude desktop app. An orange box shows where to click.
+
+1. In the sidebar, open **Plugins**.
+
+   <img src="images/install-1.png" width="260" alt="Step 1: Plugins in the sidebar">
+
+2. Select **Add** → **Add marketplace**.
+
+   <img src="images/install-2.png" width="700" alt="Step 2: the Add menu with Add marketplace">
+
+3. Select **Add from a repository**.
+
+   <img src="images/install-3.png" width="440" alt="Step 3: Add from a repository">
+
+4. Open the URL field and paste `https://github.com/bonchiang96/AI-with-ME`. Then select **Use** at the bottom.
+
+   <img src="images/install-4.png" width="440" alt="Step 4: the address and the Use line">
+
+5. Keep **Sync automatically** on. Select **Sync**.
+
+   <img src="images/install-5.png" width="440" alt="Step 5: the Sync button">
+
+6. Open **AI with ME - Operating Framework** in the list of plugins and select **Add**.
+
+   <img src="images/install-6.png" width="700" alt="Step 6: the Add button on the AI with ME page">
 
 The plugin is ready to use. It also syncs to Claude Code under the same account.
+
+**Update the Plugin in Claude**
+
+1. In the sidebar, open **Plugins**.
+
+   <img src="images/update-1.png" width="260" alt="Step 1: Plugins in the sidebar">
+
+2. Select **Skills** → **AI with ME - Operating Framework**.
+
+   <img src="images/update-2.png" width="700" alt="Step 2: AI with ME under Skills">
+
+3. Select **⋯** → **Check for updates**.
+
+   <img src="images/update-3.png" width="700" alt="Step 3: Check for updates">
+
+4. When Claude shows **Update available**, select **Update**. The page still shows your old version, here v0.42.0.
+
+   <img src="images/update-4.png" width="700" alt="Step 4: the Update button and the old version">
+
+5. Check that **Version** shows the new version, here v1.0.0.
+
+   <img src="images/update-5.png" width="700" alt="Step 5: the new version">
+
+Then start a new conversation. The [change log](CHANGELOG.md) states what is new and whether your System needs a Calibration.
 
 **ChatGPT (chat or work)**
 
