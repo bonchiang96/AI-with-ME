@@ -360,7 +360,7 @@ It also covers the Feed and the record of each round and the instruction detail.
 
    In each round of a reviewer loop, a reviewer Sub-agent checks the entire candidate.
    It runs the checks that [Quality Section 1.3](06-quality.md#1-quality-checks) item 9 names.
-   The Parent checks the reviewer's report under [Quality Section 1.2](06-quality.md#1-quality-checks).
+   The Parent judges the reviewer's findings under [Quality Section 1.2](06-quality.md#1-quality-checks).
 
    The reviewer compares the candidate with:
 

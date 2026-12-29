@@ -170,6 +170,11 @@ When the `sha` is stale, it reads the file again and redoes the change.
 4. **Job.** In the Job Records folder, take the page with the highest J or S key.
    When its Chapter 1 holds the Completion time, the Job is closed. Otherwise it is active.
 5. An active record that holds only the Meeting Information or the Job metadata is an entry record only.
+6. **Daily Record.** In `01-Daily_Records/`, take the page with the latest date. It has no closed state.
+7. **Several Identities.** List the pages of every Identity at once, without adding their folders to the checkout:
+   `git -c core.quotepath=off ls-tree -r --name-only origin/main`.
+   Read one page with `git show origin/main:<path>`.
+   Find the time of its last change with `git log -1 --format=%ci origin/main -- <path>`.
 
 The Final Minutes page enters `04-Minutes/` only in the closing commit under Section 8.
 
@@ -177,6 +182,7 @@ The Final Minutes page enters `04-Minutes/` only in the closing commit under Sec
 
 1. **Next key.** Keys are per Identity. The next key is the highest key in the 01 Index and in the record folder's page names, plus one.
    D keys come from the 01 Index only.
+   The key of a Daily Record is the date on which its day started. Its entry page holds only the Day Information.
 2. **Claim.** Write the entry page under Section 4. The entry page holds only the Meeting Information or the Job metadata.
    The key is claimed when the entry page is on `main`.
 3. **Same Identity in two Conversations.** When the entry-page push is rejected, run `git fetch` before rebasing.
@@ -184,6 +190,7 @@ The Final Minutes page enters `04-Minutes/` only in the closing commit under Sec
    When a page with the claimed key is already there:
    - Meeting or Job: an active record exists. The active-record step of the Lifecycle applies.
    - Service Job: take the next key, rename the page and push.
+   - Daily Record: continue the existing page.
 4. Different Identities never compete for a key, because keys are per Identity.
 5. State the entry page path to the user. Skip the statement in a Service Agent run.
 
@@ -229,6 +236,7 @@ Read a resource's Operating Guide before you write the resource. It states the f
 | Job Records of an Execution Agent | `<agent-key>/03-Job_Records/` | `00-Operating_Guide.md` in the folder |
 | Service Agent run log | `<agent-key>/01-Index/` | `00-Operating_Guide.md` in the folder |
 | Job Records of a Service Agent | `<agent-key>/02-Job_Records/` | `00-Operating_Guide.md` in the folder |
+| Daily Records of the Managing Agent | `<agent-key>/01-Daily_Records/` | `00-Operating_Guide.md` in the folder |
 | A Deliverable in System storage | `<agent-key>/05-Deliverables/<Deliverable_Name>/` | `00-Guideline.md`, the Deliverable Guideline |
 
 1. A single file holds its Operating Guide in its Operating Guide Chapter.

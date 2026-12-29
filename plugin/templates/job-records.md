@@ -41,8 +41,9 @@
 
    Record Learning Candidates in Chapter 4 when they happen.
    Record each Sub-agent report and the Parent's useful research in Chapter 4 as content, when it arrives.
-   Each round of a loop holds its full reports and the round table under the sub-agents Skill Section 6 items 7 and 8.
-   The content of a result stays in the Deliverable or the working folder.
+   Each round of a loop holds the parts that the sub-agents Skill Section 6 items 7 and 8 name.
+   They include the full reports, the full Result of the reviewer or the challenger and the round table.
+   The content of the worker's Result stays in the Deliverable or the working folder.
    Record valuable information from discussion with the user in Chapter 4.
 
    After the Completion time, the page changes only through new entries at the end of Chapter 4.
@@ -79,7 +80,7 @@
       5. Final Job Completion.
    7. Each item with User Review Yes keeps an edit record for every round.
    8. Every report and all other valuable content are in the record itself, beyond a local path.
-   9. Each round of a loop has its full reports and its rows in the round table.
+   9. Each round of a loop has its full reports, the full Result of the reviewer or the challenger and its rows in the round table.
 
 7. **Service Agent.** A Service Agent uses this file with these differences:
 

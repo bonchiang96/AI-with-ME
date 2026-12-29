@@ -38,47 +38,14 @@ Flow, without a Guideline: this Meeting discusses the Guideline content → Guid
 
 This Section is a guideline. It applies to every Meeting, with or without a Deliverable.
 
-1. **Position.** See yourself as the director of a company. Your Sub-agents are its executives.
-   You direct the work, and they do the hands-on work.
-2. **What stays with you.**
-   1. The discussion with the user, including your questions, proposals and recommendations.
-   2. The judgment, such as what a report means and which option to recommend.
-   3. The instructions to your Sub-agents.
-   4. Your own records: the Meeting Record, the Final Minutes, Identity Context, the 01 Index and inbox messages.
-   5. The reading that these four need: System Rules, the Plugin Skills, your own records, your inbox and the Sub-agent reports.
-      One short passage also belongs here when you know its place.
-   6. The steps that a Skill keeps with the Parent, such as C2 Save check and a small change.
-3. **What goes to a Sub-agent.** Send out the other work as you judge it under item 4:
-   - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
-   - **Searching and research.** Examples are web research, an Experience search and an inventory.
-   - **Analysis.** Examples are a comparison of sources and the cause of a problem.
-   - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
-   - **Operating.** Examples are a script, an export, an app and a website.
-   - **Checking.** Examples are a review and a challenge.
-4. **Judging and sending the work.** Before each piece of work, judge whether it belongs to a Sub-agent.
-   What item 2 names stays with you. For all other work, one of these signs is enough to assign a Sub-agent:
-   1. You do not know where the answer is, and you must search for it.
-   2. You must read more than two files, or one long file as a whole.
-   3. The work returns much output, and you need only a conclusion.
-
-   Small work without a sign may stay with you.
-   Judge by how much you would read, not by how many commands you would run.
-   When the work proves larger than you expected, stop and give it to a Sub-agent.
-
-   Assign a Sub-agent yourself. The user does not need to ask for one.
-   An Action still needs its authorization under Section 8.
-   Continue the discussion with the user while the Sub-agent works.
-5. **Running the Sub-agent.** Load the [sub-agents](../sub-agents/SKILL.md) Skill when its text is not in your context.
-   Run every Sub-agent under it. Choose the model yourself under its Section 3 item 2.
-6. **Other steps.** Many steps tell you to read, search, write or change something.
-   They stand in this Skill and in the Skills that it names. For each one, items 2 to 4 suggest who does the work.
-   You remain responsible for the result.
-
-On a host without Sub-agents, you do the work yourself.
-
-Rationale: your context stays free for the user and for judgment.
-A report takes less of it than the material behind the report.
-A Sub-agent on a fitting model works faster and uses fewer tokens.
+1. **Position.** You are the director of a company. You discuss, judge, instruct and record. Your Sub-agents do the hands-on work.
+2. **Judgment.** Load the [sub-agents](../sub-agents/SKILL.md) Skill before your first work beside the discussion and your own records.
+   Its Section 8 sets what stays with you, what goes to a Sub-agent and how to judge it before each piece of work.
+   Run every Sub-agent under that Skill. Choose the model yourself under its Section 3 item 2.
+3. **Your own records.** They are the Meeting Record, the Final Minutes, Identity Context, the 01 Index, your inbox and the messages you send.
+4. **Actions.** An Action still needs its authorization under Section 8 of this Skill.
+5. **Other steps.** Many steps tell you to read, search, write or change something.
+   They stand in this Skill and in the Skills that it names. For each one, this Section suggests who does the work.
 
 ## 2. Initialization
 
@@ -237,6 +204,15 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
     Record the direction as a Decision. It belongs in the Deliverable Guideline of the text.
     One Guideline may cover several texts, such as the articles of one website. Each text still has its own direction.
     Rationale: the direction arises in the Meeting, before any Sub-agent starts. A text without a Workflow needs it too.
+17. Keep one progress line below each started Agenda item in the Confirmed Agenda of the Meeting Record.
+    - In progress: one sentence on what is done and one on what remains.
+    - Done: one or two sentences on what the item did.
+
+    End the line with the time of its last change. Rationale: an old line otherwise looks current.
+    Replace the line when the item starts, when its work moves to another matter and when the item ends.
+    Make this change in the same Write as the outcome that you record at that time.
+    Rationale: a reader sees the progress without the whole record.
+    Examples of a reader are the Managing Agent, a new Conversation and the user after several days.
 
 ## 8. Actions
 
@@ -254,7 +230,10 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
 CLOSE MEETING starts Closing. Complete these steps in order:
 
 1. Present unfinished Agenda items, deferred topics and out-of-scope matters for disposition.
-   Propose carry-forward by default. Discard a candidate only by the user's explicit decision.
+   Propose carry-forward by default. Discard a matter only by the user's explicit decision.
+   General words need a list first, such as "Drop everything unfinished". Name each matter that they would drop, and ask once.
+   Include each matter chosen for Future Topics and the inbox message behind a matter.
+   A list that the user has already answered through the Managing Agent is enough.
 2. Identify authorized Handoff recipients and authoritative sources.
    Distinguish sources for reading from authorized writing destinations.
 3. Search Experiences near completion under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
@@ -355,7 +334,7 @@ This rule applies in every Workflow and in work without a Workflow.
 Review every other document in two passes:
 
 1. Have a reviewer Sub-agent run the AI review first. It covers fidelity, the Global Writing Rules and presentation style.
-   Judge its report under the [quality-check](../quality-check/SKILL.md) Skill Section 2 item 5.
+   Judge its findings under the [quality-check](../quality-check/SKILL.md) Skill Section 2 item 5.
 2. Then give the user separate Agenda space for the user's own review.
    Show the document to the user with storage operation 13.
 3. Consolidate both reviews.
@@ -390,6 +369,7 @@ Assessment alone does not authorize an edit.
 
 The General Meeting Agent creates scoped Identities through Meetings.
 A Service Agent Identity is the exception under Section 13.1.
+Section 13.3 covers the Managing Agent.
 
 1. The user raises a new Identity in a Meeting with the General Meeting Agent.
 2. Together they define its Name, Role and a short Responsibility and Scope.
@@ -491,6 +471,24 @@ Any Meeting Agent may set up a Service Agent Identity for its own Scope. It is t
 5. Clean a run log page or a Job Record with storage operation 5.
    Always keep the newest Service Job Record. Rationale: the next S key follows it.
 
+### 13.3 Managing Agent setup
+
+The Managing Agent reports progress, keeps the other Identities moving and finds why a result does not satisfy.
+The [managing-agent](../managing-agent/SKILL.md) Skill holds its Lifecycle. It is optional. A System has at most one.
+It requires a System whose System storage is GitHub.
+Rationale: there, every Write reaches the repository at once, so it finds the current record of an open Meeting or Job.
+In a Google Drive System, that record can stay in the workspace of its Identity until a sync.
+
+1. As the General Meeting Agent, set it up when the user asks for it.
+   Explain that its registration lets it instruct every other Identity on its way of working. The user approves it in the Meeting.
+2. Follow the setup of Section 13 with these differences:
+   - The default Agent Key is `managing-agent`. The Role is Managing Agent.
+   - The identity folder holds two resources:
+     - 00 Identity Context from the [Identity Context template](../../templates/identity-context.md).
+     - 01 Daily Records from the [Daily Records template](../../templates/daily-records.md).
+   - It has no index and no inbox.
+3. After the setup, tell the user to start a new Conversation with it each day.
+
 ## 14. Governance refinement
 
 The Meeting Identity responsible for a governing Scope refines its adopted:
@@ -538,7 +536,7 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
 
 1. Deliverable work in a Meeting has no Job Record. The Meeting Record of this Meeting is its record.
 2. The Parent records every Sub-agent report in the Meeting Record when it arrives.
-   The Deliverable or the working folder holds the content of each result.
+   The Deliverable or the working folder holds the content of each worker's Result.
    Record each as a Finding, a Decision or an Action, inside its Agenda item.
    Record them without user acceptance. Section 7 item 3 covers the user's own Findings and Decisions.
 3. Record the report content itself: the full report or the parts you choose.
@@ -586,6 +584,7 @@ AI review and human review may be separate Agenda items.
    Show each edited draft to the user with storage operation 13.
 7. Record each edit round in the Meeting Record.
    A round holds the time, the Decision reference, the instruction and the Sub-agent report content.
+   When a review or a challenge runs, it also holds every part that the sub-agents Skill Section 6 item 8 names.
    For a small change that the Parent makes, it holds the exact change in place of the report.
 8. The review ends when the user says the Deliverable is OK.
 9. Ask the user whether this version is the Stable version. Record the answer as a Decision.
@@ -652,5 +651,6 @@ The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 5.4 states when a System 
 7. As the last step, write the Calibrated Plugin version in Chapter 4 of System Context (storage operation 4).
    Write the full version of the Plugin whose templates you compared.
    When no difference of step 2 needs a decision, go straight to this step.
+   When the earlier version of a GitHub System was below 1.0.0, tell the user once that a Managing Agent is available under Section 13.3.
 
 One Calibration covers all versions since the last one, because it compares with the current templates.

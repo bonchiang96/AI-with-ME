@@ -12,7 +12,7 @@ Agents exchange Work Requests, Completion Notices and Information through inboxe
 Each Identity has its own 02 Inbox. No Identity merges another Identity's inbox.
 Use the storage module loaded at entry for every storage operation.
 
-A Service Agent Identity is the exception. It has no inbox and reads no inbox. No Identity sends a message to it.
+A Service Agent Identity and the Managing Agent are the exceptions. They have no inbox. No Identity sends them an inbox message.
 The inbox follows the [Inbox template](../../templates/inbox.md). One message is one row.
 
 Flow, part 1: sender writes one row → sender verifies the row.

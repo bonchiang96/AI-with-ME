@@ -15,7 +15,7 @@ Return to the [Requirements Overview](../README.md).
 3. **Rules and guideline.** Rules and guidelines follow [Requirements Overview Section 1.6](../README.md#1-framework-definition).
    - Rules:
      1. Sections 2.1 and 2.2: the context size and the 200k mark.
-     2. Sections 4.2, 4.7, 4.8 and 4.10: what the Parent may do, what a report states, how the worker responds and what follows user review.
+     2. Sections 4.2, 4.7, 4.8 and 4.10: what the Parent may do, what a review or a challenge states, how the worker responds and what follows user review.
      3. Section 4.3 part 1, the reviewer loop in an Execution Job, and Section 4.5 part 2, the user's judgments for the challenger.
      4. Section 5.3: the end of a loop.
      5. Section 6: the Feed of each round, the same direction, the round table and the record of each round.
@@ -23,7 +23,7 @@ Return to the [Requirements Overview](../README.md).
      7. Section 7.7: the review of the whole result.
    - Guideline: every other requirement of this module.
      Examples are the loops before user review in a Meeting, the order of the loops and the loop maximum.
-     Other examples are the models and the number at a time.
+     Other examples are the models, the number at a time and the work of a director.
      The Agent may adapt the guideline to the situation.
 
 4. **Packaging.** The Plugin packages this module as the sub-agents Skill.
@@ -33,15 +33,17 @@ Return to the [Requirements Overview](../README.md).
 1. **Watching context size.** This requirement is a Rule. An Agent that uses a Sub-agent must watch the Sub-agent's context size.
    The completion notice of a Sub-agent states its context size, such as the value `subagent_tokens`.
    Before the Agent calls a Sub-agent again, it checks the context size in the last completion notice.
-   It writes the number in the record of the work, such as the Meeting Record or the Job Record.
+   It writes the number in the record of the work, such as the Meeting Record, the Job Record or the Daily Record.
    Rationale: context size matters to the quality of the work.
 
 2. **The 200k mark.** This requirement is a Rule. It applies to every Sub-agent.
    - A Sub-agent that passes 200k tokens during a round finishes that round.
    - When the Agent needs it again after that round, the Sub-agent writes a handoff first. The handoff is its progress.
    - A fresh Sub-agent then takes over with the original Feed and the handoff. In a loop, [Section 6](#6-feed-of-each-round) sets its Feed.
+   - A Sub-agent that has not passed the mark may continue under Section 2.3.
 
-   Rationale: a Sub-agent needs no large context.
+   The mark answers one question after a round: who continues.
+   Rationale: a fresh context serves the next round better. The work of one round takes the context that it needs.
 
 3. **Fresh or reused.** Starting a fresh Sub-agent for each step or round is fine.
    - In most cases, a reviewer or a challenger needs no continuation. It gets a fresh context in each round.
@@ -56,7 +58,7 @@ Return to the [Requirements Overview](../README.md).
 
 1. **Heavy work.** The Agent gives heavy work to Sub-agents and keeps only their conclusions in the main Conversation.
    Heavy work includes reading many files, inventories and mechanical conversion.
-   A Meeting Agent sends out more work under [System, Identity and Entry Section 2.21](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
+   A Meeting Agent and the Managing Agent send out more work under [Section 8](#8-work-of-a-director).
 
 2. **Models.** The Agent chooses the model of each Sub-agent by its work.
    It sorts the models that its host offers into three levels, from the strongest to the lowest-cost one.
@@ -85,12 +87,24 @@ Return to the [Requirements Overview](../README.md).
    Rationale: a weaker challenger does not find what is funny, useful or moving. Most other work does not need the strongest model.
    Design Intent: the kind of work sets the level, so the guideline serves every vendor and later models.
 
-3. **Number at a time.** The Agent runs at most three Sub-agents at the same time.
+3. **Dividing work.** If the Parent divides a piece of work between Sub-agents, it does these steps:
+   1. **Plan.** The Parent decides the scope of each Sub-agent, where the parts must connect and where they can conflict.
+      It may have a Sub-agent propose this plan. It then judges the plan.
+   2. **Prompts.** Each Prompt states the whole goal, the Sub-agent's own scope and the scopes of the others.
+      While the parts are made, only one Sub-agent changes each file.
+      A Sub-agent reports to the Parent what it finds outside its scope.
+   3. **Consolidation.** When the parts are done, a Sub-agent consolidates them.
+      It makes them connect from start to end and settles each conflict. The Parent may consolidate conclusions from reports itself.
+      The whole is then checked. For a Deliverable, this is C6 under [Quality Section 1.9](../06-quality.md#1-quality-checks).
+
+   Rationale: the Parent's context holds much other content. A Sub-agent can give its full attention to the plan.
+
+4. **Number at a time.** The Agent runs at most three Sub-agents at the same time.
    When a usage limit stops a Sub-agent, the Agent first checks the target for partial writes.
    It then resumes the stopped Sub-agent with a message instead of starting a new one.
    Rationale: many Sub-agents in parallel can exhaust the account's usage limit within minutes.
 
-4. **Retry instructions.** A retry instruction that restates a Decision or a rule quotes its source wording with its modality.
+5. **Retry instructions.** A retry instruction that restates a Decision or a rule quotes its source wording with its modality.
    It does not paraphrase it.
    Rationale: a paraphrase can turn "may" into a rule and make the corrected file contradict another rule.
 
@@ -102,24 +116,31 @@ Return to the [Requirements Overview](../README.md).
    Rationale: each round faces one kind of problem. The Parent's judgment stays clear.
 
 2. **Parent in the middle.** This requirement is a Rule. The Parent always stands in the middle. It does not read the worker's output itself.
-   The worker's Template has two parts: the actual output and the report to the Parent.
+   The Parent sets the Template of the worker, the reviewer and the challenger.
+   Each Template has two parts, the Result and the report to the Parent, under [PROFIT + A Section 1.3](../workflows/profit-a.md#1-profit--a-framework).
 
-   The Parent reads only the worker's report and the report of the reviewer or the challenger.
-   Each report shows both sides of the work:
+   The reviewer or the challenger writes every point in its Result, each with a number. The Result shows both sides of the work:
 
    - The reviewer states what the work meets and what it does not meet.
    - The challenger states what is good and what is bad or doubtful.
 
-   [Section 7.2](#7-instruction-detail) sets how both reports state a problem.
+   [Section 7.2](#7-instruction-detail) sets how both state a problem.
 
-   From these reports, the Parent judges the worker's work.
-   The Parent reads the text itself in three cases only:
+   The Parent reads the worker's report and the report of the reviewer or the challenger.
+   The second report shows the Parent which points to read in the Result.
+   From the reports and these points, the Parent judges the worker's work.
+
+   The Parent first copies the whole Result into the record under [Section 6.8](#6-feed-of-each-round).
+   It then removes each point that is not reasonable from the Result itself.
+   It gives the worker this Result by its path or its Locator. The worker works from every point that remains.
+
+   The Parent reads the worker's text itself in three cases only:
    1. C2 Save check with C3 Formatting check.
    2. An edit under item 8.
    3. A Plan that a planner Sub-agent prepared. The Parent judges it and presents it to the user.
 
    Rationale: the Parent's context stays small. Its judgment stays clear.
-   The Parent knows the work only through the reports, so it needs both sides.
+   The Parent knows the work only through the review or the challenge, so it needs both sides.
 
 3. **Worker and reviewer loop.** A reviewer is used for what a standard settles.
    Examples of a standard are the Decisions, the sources and the Writing Rules.
@@ -134,9 +155,9 @@ Return to the [Requirements Overview](../README.md).
    2. **The loop.** The loop has these steps:
       - The reviewer checks the worker's whole output against the standard under [Section 7.7](#7-instruction-detail).
         It judges whether the output is correct.
-      - The Parent judges whether each point of the reviewer is reasonable.
-        It checks the report under [Quality Section 1.2](../06-quality.md#1-quality-checks).
-      - The worker responds to each reasonable point under item 7.
+      - The Parent reads and removes points under item 2.
+        It judges them under [Quality Section 1.2](../06-quality.md#1-quality-checks).
+      - The worker responds to each point that it receives under item 7.
 
    Rationale: a standard lets the reviewer judge right and wrong. An author does not see its own mistakes well.
 
@@ -148,7 +169,7 @@ Return to the [Requirements Overview](../README.md).
    It states what is good, what is bad and every doubt, each with its reason.
    For a plan, it asks whether the plan reaches the intended effect.
    The challenger may add a score as a reference. A score never replaces a challenge.
-   The Parent judges whether each point has reason:
+   The Parent judges whether each point that it reads under item 2 has reason:
 
    1. A good point: whether it is truly good and truly suitable.
    2. A bad point: whether it is truly bad or truly unsuitable.
@@ -190,18 +211,18 @@ Return to the [Requirements Overview](../README.md).
    Rationale: the choice follows real reasons. An AI sometimes chooses first and writes the reason after.
    Challenge reverses this order: the reasons come first, then the choice.
 
-7. **Response to a report.** This requirement is a Rule. The worker responds to a reviewer and to a challenger in different ways.
+7. **Response to the points.** This requirement is a Rule. The worker responds to a reviewer and to a challenger in different ways.
    The Parent checks which loop runs. It states the loop and the matching response in the worker's Prompt.
 
    - **Reviewer.** The response has three steps:
-     1. The Parent sends each reasonable point.
+     1. The Parent gives the worker the Result with the points that remain under item 2.
      2. The worker judges each point against the standard and the work before it changes anything.
      3. The worker fixes each point that is right.
         When a point is wrong or the work already meets it, the worker keeps the work.
         It then states the proof, such as the Decision, the source or the place in the work.
    - **Challenger.** The response has three steps:
-     1. The Parent stops each point without reason.
-        It sends every other point, good points included, in the challenger's own words, without its own opinion.
+     1. The Parent gives the worker the Result with the points that remain under item 2, good points included.
+        The points keep the challenger's own words. The Parent adds no opinion.
      2. The worker answers every point first. It keeps what a good point names.
         To each other point, it defends the work or agrees, and states why.
      3. The worker then decides what to change. Changing nothing is a valid result.
@@ -246,7 +267,7 @@ Return to the [Requirements Overview](../README.md).
    - In every review round after a remark of the user, the reviewer checks two things in the whole Deliverable:
      1. The change that the user asked for is complete.
      2. The change has broken nothing else.
-   - When a row states one review round, the worker responds to its report under item 7.
+   - When a row states one review round, the worker responds to its points under item 7.
      The Deliverable then returns to the user.
 
    Rationale: a reviewer on the middle level costs little. It finds an unfinished change and new damage.
@@ -277,14 +298,14 @@ Rationale for the maximum: each user has a different quota. The default in Syste
 
 Every requirement of this Section is a Rule.
 Item N is the result that the worker delivers in round N.
-Report N is the review or the challenge of item N.
+Check N is the complete review or challenge of item N, as the Result of the reviewer or the challenger holds it.
 Earlier rounds include the rounds of earlier loops on the same work.
-A point is settled when the worker has answered it or the Parent has stopped it. A new judgment of the user opens it again.
+A point is settled when the worker has answered it or the Parent has removed it. A new judgment of the user opens it again.
 The original Feed holds the goal, the standard or the basis, the Decisions and the other sources.
 
 1. **Same worker.** [Section 2](#2-context-size) sets whether the same worker continues or a new worker starts.
-   A worker that continues receives the points of report N−1 that the Parent sends under [Section 4](#4-loops). It already holds item N−1.
-2. **New worker.** A new worker receives the original Feed, item N−1 and the same points of report N−1.
+   A worker that continues receives the Result of check N−1 with the points that remain under [Section 4.2](#4-loops). It already holds item N−1.
+2. **New worker.** A new worker receives the original Feed, item N−1 and the same Result of check N−1.
    When the earlier worker wrote a handoff under [Section 2.2](#2-context-size), the new worker also receives the handoff.
 3. **New reviewer.** A new reviewer receives the original Feed, item N and every problem that every earlier review found.
    Each problem comes with the Parent's judgment and the worker's answer.
@@ -300,7 +321,7 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    - The original Feed and item N.
    - Challenge N−1, with the Parent's judgment and the worker's answer for each point.
    - The settled list: one sentence for each point of the challenges before N−1.
-     The sentence states whether the worker changed, kept or defended the work, or the Parent stopped the point, and why.
+     The sentence states whether the worker changed, kept or defended the work, or the Parent removed or did not send the point, and why.
 
    It first reads how each point of challenge N−1 was settled.
    It then challenges the whole of item N again and leaves out every settled point.
@@ -313,27 +334,34 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
      In a Job, the direction stands in the Execution Plan under [Execution Lifecycle Section 2.2](../04-execution-lifecycle.md#2-proposal-and-execution).
    - **Other work.** Examples are a Knowledge Base consolidation and a plan.
      The Parent takes the direction from the Decisions and the sources of the work before the loop starts.
-7. **Round table.** The Parent combines the reports of all rounds in one table.
+7. **Round table.** The Parent combines the points of all rounds in one table.
    The table stands directly in the record of item 8, for review rounds and challenge rounds alike.
    Each problem of a review and each point of a challenge, good points included, has one row with four columns:
    - **Round.** The loop and the number of the round.
-   - **Point.** The point in the words of the reviewer or the challenger, with its place and its reason.
-   - **Judgment.** The Parent sent the point to the worker, or stopped it and why.
+   - **Point.** Its number in the recorded Result and a few words that state the point.
+   - **Judgment.** The Parent sent the point to the worker, or removed it and why, or did not send it and why.
+     For a point that an approval still lists, the reason can be "Not sent: the loop has ended".
    - **Answer.** What the worker changed, kept or defends, and why.
-     The worker's report gives this answer for each point it received.
+     The worker's report gives the number, the few words and this answer for each point it received.
 
-   The Parent adds the rows when the review or the challenge arrives. It adds the answers when the worker's report arrives.
-   It takes the points and the settled list for the next Feed from this table and writes no separate document.
+   The Parent adds a row for each point that it removes or does not send. It adds the other rows from the worker's report when that arrives.
+   For the next Feed, it gives the Results that items 3 and 4 need by their paths or Locators.
+   It takes the removed points, the judgments, the answers and the settled list from this table.
+   It writes no separate document.
 8. **Record of each round.** The Parent records each round in the Meeting Record. In a Job, it records the round in the Job Record.
+   The Managing Agent records it in the Daily Record.
    After a Meeting closes, the round goes into the Post-Meeting Action Log of its Meeting Record.
    After a Job closes, the round goes at the end of Chapter 4 of its Job Record.
    It records each part in full when it arrives:
    - The worker's report, with its answers to the reviewer or the challenger.
+   - The Result of the reviewer or the challenger, with every point. A point that the Parent removes later stays in the record.
+     The Parent copies the Result from its file and does not need to read all of it.
+     It copies with a command where the host and the storage allow.
    - The report of the reviewer or the challenger.
    - The round table.
    - The context size under [Section 2.1](#2-context-size).
 
-   The content of a result stays out of the record. The Deliverable or the working folder holds it.
+   The content of the worker's Result stays out of the record. The Deliverable or the working folder holds it.
    Rationale: an intermediate draft has no lasting value, and its content makes the record too long.
    The problems, the changes and the defended points of each round have lasting value.
    The Minutes can trace each step from them. Later work learns from them and does not repeat a mistake.
@@ -346,20 +374,21 @@ Older versions only take context.
 1. **No fence.** The Agent does not fence a Sub-agent's work.
    It does not decide in advance what the Sub-agent may change and what it may not.
    A reviewer or a challenger checks the work afterwards under [Section 4](#4-loops).
+   When the Parent divides work under [Section 3.3](#3-work-and-models), this requirement applies inside each scope.
    Rationale: a fence makes the result worse.
    In one consolidation, the Parent limited the worker to the later sections. A format that a Decision changed stayed out of date.
 
 2. **The Sub-agent thinks out the change.** This requirement is a Rule for every Parent.
    It covers the first assignment, every retry and every change after user review.
    The Parent gives the whole goal and the direction. The Sub-agent finds what to change and decides how to change it.
-   - **First assignment.** The Prompt names the materials, the goal, the hard limits and the report format.
+   - **First assignment.** The Prompt names the materials, the goal, the hard limits and the Template.
      It points to each source, such as the Closed Minutes. It does not list the points of a source or the changes to make.
      The Sub-agent finds every relevant point in the sources itself.
    - **Retry.** The Prompt states each problem, its place and its reason.
      A reason is a Decision, a rule or the effect on the reader. The Sub-agent decides the new text.
    - **Exact change from the user.** A change that the user states exactly is the user's own Decision.
      The Parent passes it on in the User's words.
-   - **Reports.** A reviewer, a challenger and a reader also state each problem, its place and its reason.
+   - **Points of a check.** A reviewer, a challenger and a reader also state each problem, its place and its reason.
      They leave the new text to the worker.
 
    The method, the file edits and the line choices stay with the Sub-agent.
@@ -385,11 +414,12 @@ Older versions only take context.
    A single agent that received only the materials and one line of goal designed the picture itself.
    The user found the rhythm much better, and it cost less than the split roles.
 
-5. **Where detail fits.** Detail fits in three places under [PROFIT + A Section 1.3](../workflows/profit-a.md#1-profit--a-framework):
+5. **Where detail fits.** Detail fits in four places under [PROFIT + A Section 1.3](../workflows/profit-a.md#1-profit--a-framework):
 
    1. A checker's standard goes in the Feed.
    2. Hard limits, and the few "do not" items that have already caused a loss, go in the Insight.
    3. The problem that a failed round showed goes in the Feed of the retry, in the form that Section 7.2 sets.
+   4. What the Result and the report hold goes in the Template. The changes to make stay with the Sub-agent under Section 7.2.
 
 6. **Failed Result.** When a Result fails, the Agent first asks the worker why it could not do it.
    It then decides whether to add a constraint.
@@ -403,3 +433,49 @@ Older versions only take context.
 
    A challenger also challenges the whole result in every round.
    Rationale: when the worker and the reviewer both follow the Parent's list, neither finds what the Parent missed.
+
+## 8. Work of a director
+
+1. **Use.** This Section is a guideline. It applies to a Meeting Agent in every Meeting and to the Managing Agent.
+   [System, Identity and Entry Section 2.21](../02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows) and [Managing Lifecycle Section 5.1](../10-managing-lifecycle.md#5-sub-agents-record-and-host) name the points that belong to one Role only.
+   An Execution Agent and a Service Agent follow their own Lifecycle.
+   Design Intent: both Roles need the same judgment, so it stands in one place.
+
+2. **Position.** The Agent sees itself as a director. Its Sub-agents are the executives and do the hands-on work.
+
+3. **What stays with the director.** These stay with the Agent:
+
+   1. The discussion with the user, including its questions, proposals and recommendations.
+   2. The judgment, such as what a report means and which option to recommend.
+   3. The instructions to its Sub-agents.
+   4. Its own records, as its Role names them.
+   5. The reading that these four need: System Rules, the Plugin Skills, its own records, the Sub-agent reports and the points that a report leads to.
+      One short passage also belongs here when the Agent knows its place.
+   6. The steps that a requirement keeps with the Parent, such as C2 Save check and a small change.
+
+4. **What goes to a Sub-agent.** The other work goes out under the judgment of Section 8.5:
+
+   - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
+   - **Searching and research.** Examples are web research, an Experience search and an inventory.
+   - **Analysis.** Examples are a comparison of sources and the cause of a problem.
+   - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
+   - **Operating.** Examples are a script, an export, an app and a website.
+   - **Checking.** Examples are a review and a challenge.
+
+5. **Judgment.** Before each piece of work, the Agent judges whether it belongs to a Sub-agent.
+   What Section 8.3 names stays with the Agent. For all other work, one of these signs is enough to assign a Sub-agent:
+
+   1. The Agent does not know where the answer is, and it must search for it.
+   2. It must read more than two files, or one long file as a whole.
+   3. The work returns much output, and the Agent needs only a conclusion.
+
+   Small work without a sign may stay with the Agent.
+   It judges by how much it would read, not by how many commands it would run.
+   When the work proves larger than expected, the Agent stops and gives it to a Sub-agent.
+
+   The Agent assigns a Sub-agent without a request from the user. It continues with the user while the Sub-agent works.
+   It remains responsible for the result. On a host without Sub-agents, it does the work itself.
+
+   Rationale: the Agent's context stays free for the user and for judgment.
+   A report takes less of it than the material behind the report.
+   A Sub-agent on a fitting model works faster and uses fewer tokens.

@@ -4,6 +4,44 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.0.0 (2026-12-29)
+
+**After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.
+
+### Added
+
+**The Managing Agent, an optional new Role for a GitHub System.** It acts as the managing director of your Identities.
+
+- Say `UPDATE ME` to see at once how many Meetings are active, which ones, and which Agenda item each has reached. The important results so far and what is still to do come next, then the active Jobs. It then suggests what could move and names its own unfinished matters.
+- Tell it which Identity must do what. It finds where that session stopped, reminds you what was done before and gives the next step.
+- For a new Meeting, it works out the Agenda with the session. You read the Agenda in that session and open the Meeting there.
+- Tell it what you do not know how to say to a session. It arranges your points and sends them in your language, with your own words beside them. It also passes on a remark on one point of a result, and offers to find out why it happened.
+- Tell it what does not satisfy you. It looks for the cause and tells you. When the session broke a rule, it has that corrected at once and tells you in one sentence. When a cause lies elsewhere, it tells you where it thinks the problem lies, and you decide.
+- It never changes a rule and never edits an Identity's work.
+- You still confirm an Agenda, say `PROCEED EXECUTION` and review results in the session. A Meeting closes only on your order, which you can give to the Managing Agent.
+- It keeps one Daily Record for each day it acts.
+- It works fully where a session can read and message other sessions. Elsewhere it writes the instruction for you to paste.
+
+To get one, ask your General Meeting Agent in a Meeting.
+
+### Changed
+
+- Your other Agents follow the Managing Agent on their way of working, once they have checked where each message comes from.
+- Each Meeting Record shows one progress line below each started Agenda item, so you and your Agents see quickly where a Meeting stands.
+- When you close a Meeting and drop everything unfinished in general words, your Agent first lists what would be lost and asks once.
+- If your Agent divides a piece of work between Sub-agents, it plans the parts and how they come together. The parts are then consolidated, so that they connect and do not conflict.
+- The 200k mark only decides, after a round, whether the same Sub-agent may continue or a fresh one takes over. One piece of work may use more.
+- For each Sub-agent, your Agent now sets what the result holds, where it goes and its format, and what the report back must say. When it needs the content itself, such as from reading records, everything comes back in the report.
+- A reviewer or a challenger writes every point in its result, and your record keeps that result in full. Its report shows your Agent which points to read. Your Agent removes the unreasonable ones, and the writer receives the rest.
+
+### Your files this version concerns
+
+| Your file | What differs |
+| --- | --- |
+| `System_Context.md` | The guide names the new Role and what its registration allows. |
+| Meeting Record guide | Each started Agenda item has one progress line. Each review or challenge round keeps the full result of the reviewer or the challenger. |
+| Job Record guide | Each review or challenge round keeps the full result of the reviewer or the challenger. |
+
 ## 0.42.0 (2026-12-28)
 
 **After you update:** your System keeps working and your files stay as they are. To bring them up to date, open a Meeting with your General Meeting Agent for a **Calibration**.

@@ -68,7 +68,7 @@ Return to the [Requirements Overview](../README.md).
    The Parent chooses a challenger loop and the order under Sections 4.4 and 4.9 of that module.
 
    - **Reviewer.** It runs the checks under [Quality Section 1.3](../06-quality.md#1-quality-checks) item 9.
-     The Parent checks its report under [Quality Section 1.2](../06-quality.md#1-quality-checks).
+     The Parent judges its findings under [Quality Section 1.2](../06-quality.md#1-quality-checks).
    - **Challenger.** It also receives its basis under [Sub-agents Section 4.5](sub-agents.md#4-loops).
 
    The Parent does not redo the review or the challenge.
@@ -90,8 +90,9 @@ Return to the [Requirements Overview](../README.md).
    The review covers fidelity, the Global Writing Rules and presentation style.
    The Feed of the reviewer or the challenger holds the saved Deliverable and the original Feed of Section 4.2.
 
-2. **Human review.** Present the saved Deliverable and the reports of the reviewer and the challenger to the user.
-   Give the user Agenda space for the user's own review. Consolidate these reports and the user's review.
+2. **Human review.** Present the saved Deliverable to the user.
+   Present the reports of the reviewer and the challenger with the points that they lead to.
+   Give the user Agenda space for the user's own review. Consolidate these points and the user's review.
 
 3. **Revision.** [Sub-agents Section 4.10](sub-agents.md#4-loops) sets what follows each remark of the user.
    It states who makes the change and which review or loop runs.

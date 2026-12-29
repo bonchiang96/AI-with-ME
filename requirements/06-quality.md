@@ -30,11 +30,11 @@ Return to the [Requirements Overview](README.md).
 
    A reviewer Sub-agent is a Sub-agent that did not write the item.
    When a reviewer Sub-agent runs a check, the Parent does not redo that review.
-   The Parent does not read the delivered work itself. It judges the work through the reports under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
+   The Parent does not read the delivered work itself. It judges the work through the reports and the points that they lead to, under [Sub-agents Section 4](guidelines/sub-agents.md#4-loops).
 
-   The Parent checks that the reason behind each item in the report is correct, including the items the reviewer passed.
-   The Parent judges whether each problem that the reviewer found is reasonable.
-   The worker responds to each reasonable problem under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops). The check then runs again under Section 1.3 item 6.
+   The Parent checks that the reason behind each item that it reads in the reviewer's findings is correct, including the items the reviewer passed.
+   The Parent judges whether each problem that it reads there is reasonable. It removes each problem that is not.
+   The worker responds to each other problem under [Sub-agents Section 4.7](guidelines/sub-agents.md#4-loops). The check then runs again under Section 1.3 item 6.
 
    Reviewer and reader Sub-agents run under the [Sub-agents](guidelines/sub-agents.md) module. When a check runs a reviewer loop, the loop follows that module.
    Each check states what it checks, what it applies to, who performs it, its steps and how its result is recorded.
@@ -45,14 +45,17 @@ Return to the [Requirements Overview](README.md).
       A check must not mark it FAIL, unverified or Unable to Verify for lack of third-party sources.
    2. A check records PASS only for a check actually performed. An earlier run, source, draft or pre-translation version is not evidence.
    3. A length figure is a reference only, never a target or a minimum. Reviewers check whether the content is complete and clear. Never check a Deliverable's word count against a length figure.
-   4. Each checked item in a report has exact source and target references, criteria, evidence, findings and a result: PASS, FAIL or Unable to Verify.
-      A reviewer's report shows both sides: what the item meets and what it does not meet.
+   4. Each checked item has exact source and target references, criteria, evidence, findings and a result: PASS, FAIL or Unable to Verify.
+      A reviewer Sub-agent shows both sides: what the item meets and what it does not meet.
+      A reviewer or a reader Sub-agent writes its findings in its Result.
+      When the Parent itself needs all of them, the report holds them instead, under [PROFIT + A Section 1.3](workflows/profit-a.md#1-profit--a-framework).
+      An example is C1 on text that the Parent wrote.
       A finding of a Sub-agent states the problem, its place and its reason.
       The author decides the change under [Sub-agents Section 7.2](guidelines/sub-agents.md#7-instruction-detail).
    5. A report states inadequate evidence without presuming compliance. A fidelity finding identifies the place where the divergence starts and its final impact.
    6. Correct every FAIL of a check you run yourself.
       For a Sub-agent's draft, [Sub-agents Section 4.8](guidelines/sub-agents.md#4-loops) sets who makes the correction.
-      For a reviewer Sub-agent's findings, the Parent judges each one under Section 1.2.
+      For a reviewer Sub-agent's findings, the Parent judges and removes problems under Section 1.2.
 
       Outside a loop, run the check again on each corrected item. For C1, Section 1.4 item 5 sets the rounds.
       In a loop, item 9 applies.
@@ -65,6 +68,7 @@ Return to the [Requirements Overview](README.md).
       Without a genuine Sub-agent, the author runs a separate complete pass of the check, and the record states that.
    8. A Sub-agent report is part of the Meeting Record or the Job Record as evidence.
       The Parent pastes the full report or records the parts it chooses, such as a table of the reviewed items.
+      It records every point of a reviewer or a challenger in full, from its Result or its report.
       In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
       The report reaches the record when it arrives, before any cleanup of the working folder.
    9. **Checks in a loop.** When a Sub-agent makes a draft in a loop, C4 runs inside the loop. For text under C1, C1 also runs there.
@@ -89,7 +93,7 @@ Return to the [Requirements Overview](README.md).
       Google Drive storage follows [System Storage Section 3.6](09-system-storage.md#3-google-drive-storage).
       In a loop, C1 runs on each version that the worker delivers. Section 1.3 item 9 sets who runs it.
    3. Outside a loop, a new reviewer Sub-agent receives only the final version, its Writing Mode and the Global Writing Rules.
-      It reports each place that the author can correct or improve.
+      It states each place that the author can correct or improve.
       Each feedback item states the problem, its place and its reason under Section 1.3 item 4.
       The author writes the new text. C1 never translates the content.
    4. The author first judges each feedback item about the Global Writing Rules against the rule and the text.
@@ -168,11 +172,11 @@ Return to the [Requirements Overview](README.md).
    Trace the earliest verified divergence and its downstream effect. Source citations alone do not establish fidelity.
 
 8. **C5 Reader check.** Before delivery, a new reader Sub-agent reads only the final text of a reader-facing Deliverable, as the intended reader.
-   It reports stops, terms that seem to mean two things and repeated points.
+   It states stops, terms that seem to mean two things and repeated points.
    The author fixes real blockers and keeps the user's decided wording. The user's own model or numbers return to the Meeting.
 
-   The author receives one numbered retry list built from the report, with the user's own numbers marked as fixed.
-   Each item holds the place and the problem that the reader reported. The author decides the change.
+   The author receives one numbered retry list built from the real blockers, with the user's own numbers marked as fixed.
+   Each item holds the place and the problem that the reader found. The author decides the change.
 
 9. **C6 Whole-result check.** For a Deliverable or change that Sub-agents make in several steps, each step has its own checks.
    Each step makes a different part of the result, such as one Chapter of a Book.

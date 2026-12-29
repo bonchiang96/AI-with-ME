@@ -194,6 +194,17 @@ Return to the [Requirements Overview](README.md).
    One Guideline may cover several texts, such as the articles of one website. Each text still has its own direction.
    Rationale: the direction arises in the Meeting, before any Sub-agent starts. A text without a Workflow needs it too.
 
+9. **Progress line.** Each started Agenda item has one progress line below it in the Confirmed Agenda of the Meeting Record.
+
+   - In progress: one sentence on what is done and one on what remains.
+   - Done: one or two sentences on what the item did.
+
+   The line ends with the time of its last change. Rationale: an old line otherwise looks current.
+   The Meeting Agent replaces the line when the item starts, when its work moves to another matter and when the item ends.
+   The change is part of the same Write as the outcome that it records at that time.
+   Rationale: a reader sees the progress without the whole record.
+   Examples of a reader are the Managing Agent, a new Conversation and the user after several days.
+
 ## 3. Closing and handoff
 
 1. **Closing dispositions.** At CLOSE MEETING, present the following for disposition:
@@ -202,7 +213,11 @@ Return to the [Requirements Overview](README.md).
    - Deferred topics.
    - Out-of-scope matters.
 
-   Carry-forward is the default proposal. Discard a candidate only through the user's explicit decision.
+   Carry-forward is the default proposal. Discard a matter only through the user's explicit decision.
+   General words need a list first, such as "Drop everything unfinished".
+   The Meeting Agent names each matter that they would drop, and asks once.
+   The list includes each matter chosen for Future Topics and the inbox message behind a matter.
+   A list that the user has already answered through the Managing Agent is enough.
 
 2. **Final Minutes.** Compile self-contained Final Minutes under [Section 5](#5-meeting-artifacts) after completing the approved actions in [Section 4](#4-post-meeting-actions).
    Preserve essential constraints and supported outcomes.
@@ -397,7 +412,7 @@ Return to the [Requirements Overview](README.md).
 
 2. **Record.** Deliverable work in a Meeting has no Job Record. The Meeting Record of the Meeting is its record.
    The Parent records every Sub-agent report in the Meeting Record when it arrives, as a Finding, a Decision or an Action.
-   The Deliverable or the working folder holds the content of each result.
+   The Deliverable or the working folder holds the content of each worker's Result.
    These records need no user acceptance.
    Rationale: every action and edit of a Sub-agent must have a record.
 
@@ -435,6 +450,7 @@ Return to the [Requirements Overview](README.md).
    5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
    6. Each accepted edited Deliverable is saved and passes C2 Save check.
    7. Each edit round is recorded with its time, Decision reference, instruction and Sub-agent report content.
+      When a review or a challenge runs, it also holds every part that [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) names.
       For a small change that the Parent makes, the exact change takes the place of the report.
    8. The review ends when the user says the Deliverable is OK.
       Ask whether this version is the Stable version. Record the answer as a Decision.

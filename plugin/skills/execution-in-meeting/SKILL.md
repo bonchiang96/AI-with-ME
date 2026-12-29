@@ -1,6 +1,6 @@
 ---
 name: execution-in-meeting
-description: The AI with ME Execution in Meeting guideline. Suggests how a Meeting Agent makes a Deliverable with its own Sub-agents inside a Meeting. Covers the suggested Agenda, the Plan, how Sub-agents divide the work, AI review and human review. Use in a Meeting Job when the Deliverable Guideline sets no way of working.
+description: The AI with ME Execution in Meeting guideline. Suggests how a Meeting Agent makes a Deliverable with its own Sub-agents inside a Meeting. Covers the suggested Agenda, the Plan, how Sub-agents make the Deliverable, AI review and human review. Use in a Meeting Job when the Deliverable Guideline sets no way of working.
 compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
@@ -60,7 +60,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 3. Run a reviewer loop for each Deliverable under the sub-agents Skill Section 4 item 3.
    Choose a challenger loop and the order under items 4 and 8 of that Section.
    - **Reviewer.** It runs the checks of the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 10.
-     Check its report as the Parent under Section 2 item 5 of that Skill.
+     Judge its findings as the Parent under Section 2 item 5 of that Skill.
    - **Challenger.** It also receives its basis under the sub-agents Skill Section 4 item 5.
 4. Do not redo the review or the challenge.
    Rationale: your context holds the whole Meeting. A reviewer or a challenger Sub-agent has a clean context.
@@ -83,9 +83,10 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 
 ### 5.2 Human review
 
-1. Present the saved Deliverable and the reports of the reviewer and the challenger to the user (storage operation 13).
+1. Present the saved Deliverable to the user (storage operation 13).
+   Present the reports of the reviewer and the challenger with the points that they lead to.
 2. Give the user Agenda space for the user's own review.
-3. Consolidate these reports and the user's review.
+3. Consolidate these points and the user's review.
 
 ### 5.3 Revision
 

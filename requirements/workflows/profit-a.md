@@ -49,10 +49,23 @@ Return to the [Requirements Overview](../README.md).
 
       Insight also gives the goal and the hard limits.
       In a Sub-agent Prompt, the steps and the method stay with the Sub-agent.
-   6. **T — Template.** Define two parts:
-      1. **Output.** How the Result is presented, such as a file, a plan, data or code.
-         This covers the Result's structure, format and presentation.
-      2. **Report.** What the Sub-agent replies to the Parent after the work.
+   6. **T — Template.** Define what the Result and the report hold.
+      The Parent sets this for each Sub-agent Prompt, to fit the work at hand:
+      1. **Result.** What the Result contains, where the Sub-agent writes it and which format it has.
+         The Parent chooses the format, such as a table, code or a document with given headings and Sections.
+      2. **Report to the Parent.** What the Parent wants to know after the work.
+         From the report, the Parent knows what to read in the Result. Each case differs, so these are examples only:
+         - A review or a challenge: whether it approves the work, how many points there are, which are serious or minor and where they stand, and what is good.
+         - Other work: what was made or changed, and what is uncertain.
+
+      One question decides the parts of the Template for every Sub-agent: does the Parent itself need the content of the Result?
+      - **No: two parts.** The Sub-agent writes the Result in its place and returns the report.
+        A reviewer loop and a challenger loop always have two parts.
+        The Result of a reviewer or a challenger is its complete check or challenge, with every point.
+      - **Yes: the report only.** Examples are the reading of a script and of records.
+        The Sub-agent returns the whole content in the report and writes no file.
+
+      A Prompt for any other AI task has only the first part, the Result.
 
    [Sub-agents Section 7](../guidelines/sub-agents.md#7-instruction-detail) sets where detail fits in a Sub-agent Prompt.
    Its Section 7.2 is a Rule: the Prompt gives the goal and the direction, and the Sub-agent thinks out the change.

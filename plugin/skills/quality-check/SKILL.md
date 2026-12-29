@@ -32,13 +32,13 @@ The checks are:
 1. **Self.** The Agent that wrote or saved the item performs the check.
 2. **New reviewer Sub-agent.** A Sub-agent that did not write the item. It receives only the final version and the rules it checks against.
 3. **New reader Sub-agent.** A Sub-agent that did not write the item. It reads only the final text, as the intended reader.
-4. **Reviewer Sub-agent.** A Sub-agent that did not write the item. It reviews the item against its sources and rules and returns a report.
+4. **Reviewer Sub-agent.** A Sub-agent that did not write the item. It reviews the item against its sources and rules.
 5. **Parent.** When a reviewer Sub-agent runs a check, the Parent does not redo that review.
-   The Parent does not read the delivered work itself. It judges the work through the reports.
-   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets which reports.
-   - Check that the reason behind each item in the report is correct. This includes the items the reviewer passed.
-   - Judge whether each problem that the reviewer found is reasonable.
-     The worker responds to each reasonable problem under Section 4 item 6 of that Skill. The check then runs again under Section 3 item 6.
+   The Parent does not read the delivered work itself. It judges the work through the reports and the points that they lead to.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 2 sets what the Parent reads.
+   - Check that the reason behind each item that you read in the reviewer's findings is correct. This includes the items the reviewer passed.
+   - Judge whether each problem that you read there is reasonable. Remove each problem that is not.
+     The worker responds to each other problem under Section 4 item 6 of that Skill. The check then runs again under Section 3 item 6.
 6. Give each Sub-agent its Prompt under the [profit-a](../profit-a/SKILL.md) Skill.
    A Sub-agent that checks written content receives the Global Writing Rules under Section 7 of that Skill.
 7. Run each reviewer and reader Sub-agent under the [sub-agents](../sub-agents/SKILL.md) Skill.
@@ -55,21 +55,24 @@ These rules apply to every check.
 3. **Length figures.** A length figure is a reference only. It is never a target or a minimum.
    Check whether the content is complete and clear. Never check a Deliverable's word count against a length figure.
    Tell each reviewer this rule in its Prompt.
-4. **Findings report.** Each checked item in a report needs:
+4. **Findings.** Each checked item needs:
    - Exact source and target references.
    - Criteria.
    - Evidence.
    - Findings.
    - A result: PASS, FAIL or Unable to Verify.
 
-   A reviewer's report shows both sides: what the item meets and what it does not meet.
+   A reviewer Sub-agent shows both sides: what the item meets and what it does not meet.
+   A reviewer or a reader Sub-agent writes its findings in its Result.
+   When the Parent itself needs all of them, the report holds them instead, under the [profit-a](../profit-a/SKILL.md) Skill Section 2 item 6.
+   An example is C1 on text that the Parent wrote.
    A finding of a Sub-agent states the problem, its place and its reason. The author decides the change.
    The [sub-agents](../sub-agents/SKILL.md) Skill Section 7 item 2 holds this Rule.
 5. **Evidence.** Report inadequate evidence without presuming compliance.
    A fidelity finding names the place where the divergence starts and its final impact.
 6. **Correction.** Correct every FAIL of a check you run yourself.
    For a Sub-agent's draft, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 7 sets who makes the correction.
-   For a reviewer Sub-agent's findings, the Parent judges each one under Section 2 item 5.
+   For a reviewer Sub-agent's findings, the Parent judges and removes problems under Section 2 item 5.
 
    Outside a loop, run the check again on each corrected item. For C1, Section 4.1 item 4 sets the rounds.
    In a loop, item 10 applies.
@@ -84,6 +87,7 @@ These rules apply to every check.
    Without a genuine Sub-agent, the author runs a separate complete pass of the check itself. Record that.
 8. **Sub-agent reports.** A Sub-agent report is part of the Meeting Record or the Job Record as evidence.
    Paste the full report, or record the parts you choose, such as a table of the reviewed items.
+   Record every point of a reviewer or a challenger in full, from its Result or its report.
    In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
    Record the report when it arrives, before any cleanup of the working folder.
 9. **Language.** Apply the language rules of the [global-communication-rules](../global-communication-rules/SKILL.md) Skill.
@@ -120,7 +124,7 @@ The author then corrects and enhances the text.
       In a loop, run C1 on each version that the worker delivers.
    2. Outside a loop, give the reviewer only the final version, its Writing Mode and the Global Writing Rules.
    3. The reviewer checks the text against every rule of the [global-writing-rules](../global-writing-rules/SKILL.md) Skill and its Writing Mode.
-   4. The reviewer reports each place that the author can correct or improve.
+   4. The reviewer states each place that the author can correct or improve.
       Each feedback item states the problem, its place and its reason under Section 3 item 4.
       The author writes the new text. C1 never translates the content.
    5. When the Agent can run a script, include a mechanical scan:
@@ -199,7 +203,7 @@ C3 checks heading levels and readability.
 C4 checks that the content is complete, correct, inside the approved Scope and faithful to its sources.
 
 1. **Applies to.** Every Deliverable and Final Minutes, against their Decisions, Deliverable Guideline and sources.
-2. **Performed by.** A reviewer Sub-agent. The Parent checks its report under Section 2 item 5.
+2. **Performed by.** A reviewer Sub-agent. The Parent judges its findings under Section 2 item 5.
    In a loop, Section 3 item 10 sets who runs C4.
 3. **Steps.**
    1. Compare the full substantive meaning of the whole item with the Decisions, the Deliverable Guideline and the sources.
@@ -213,7 +217,7 @@ C4 checks that the content is complete, correct, inside the approved Scope and f
       Rationale: later sentences follow the premise's logic. One impossible premise breaks the paragraph.
    4. Trace the earliest verified divergence and its downstream effect.
    5. Source citations alone do not establish fidelity.
-4. **Result.** Report each finding under Section 3 item 4. Record PASS or FAIL for C4.
+4. **Result.** State each finding under Section 3 item 4. Record PASS or FAIL for C4.
 
 ### 4.5 C5 Reader check
 
@@ -224,13 +228,13 @@ C5 checks that a reader-facing text reads well. A check that each requirement is
 3. **Steps.**
    1. Give the reader only the final text and a description of the intended reader.
    2. The reader reads the text as the intended reader.
-   3. The reader reports each place where it stops, each term that seems to mean two things and each repeated point.
-   4. Select the real blockers from the report.
+   3. The reader states each place where it stops, each term that seems to mean two things and each repeated point.
+   4. Select the real blockers from these findings.
       Keep the user's decided wording. Return the user's own model or numbers to the Meeting.
-   5. Send the author one numbered retry list built from the report. Mark the user's own numbers as fixed.
-      Each item holds the place and the problem that the reader reported. The author decides the change.
+   5. Send the author one numbered retry list built from these blockers. Mark the user's own numbers as fixed.
+      Each item holds the place and the problem that the reader found. The author decides the change.
       One retry is usually enough.
-4. **Result.** Record the reader report and the retry list.
+4. **Result.** Record the reader's findings and the retry list.
 
 ### 4.6 C6 Whole-result check
 
@@ -240,13 +244,13 @@ C6 checks the whole result of work made in steps. It finds what step checks miss
    Each step makes a different part of the result, such as one Chapter of a Book.
    The rounds and the loops on the same part belong to one step.
    When one loop covers the whole result, its reviewer runs C6 inside that loop.
-2. **Performed by.** A reviewer Sub-agent. The Parent checks its report under Section 2 item 5.
+2. **Performed by.** A reviewer Sub-agent. The Parent judges its findings under Section 2 item 5.
 3. **Steps.**
    1. Run the checks for each step after that step.
    2. After the last step, run one final check over the whole result, such as the whole diff.
    3. Find copies that return in a later step and rules that are split again.
    4. Find text that describes removed parts.
-4. **Result.** Report each finding under Section 3 item 4. Record PASS or FAIL for C6.
+4. **Result.** State each finding under Section 3 item 4. Record PASS or FAIL for C6.
 
 ## 5. Operating Guides
 

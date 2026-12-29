@@ -27,7 +27,7 @@
    Each Identity has one Registry row with five fields:
 
    1. Agent Key: the exact Agent Key.
-   2. Role: Meeting Agent, Execution Agent or Service Agent.
+   2. Role: Meeting Agent, Execution Agent, Service Agent or Managing Agent.
    3. Responsibility and Scope: one line or a few sentences.
    4. Location: the Locator of the identity folder.
    5. Status: Active, Inactive or Archived.
@@ -40,10 +40,13 @@
    The Responsibility and Scope of a Service Agent begins with the Meeting Identity it serves.
    When a Service Agent becomes Inactive or Archived, its governing Meeting Agent stops or removes its scheduled task.
 
+   At most one Identity has the Role Managing Agent.
+   Its registration authorizes it to instruct every other Identity on its way of working.
+
    Chapter 3 holds the Locators of the Knowledge Base folder and its 00 Operating Guide.
    Chapter 4 names the General Meeting Agent: the Identity that owns System Governance.
    It also holds the Calibrated Plugin version: the Plugin version at System setup or at the last Calibration.
-   An example is 0.42.0. The General Meeting Agent writes it at the end of each Calibration.
+   An example is 1.0.0. The General Meeting Agent writes it at the end of each Calibration.
    Bootstrap fills the Registry, Chapter 3 and Chapter 4.
 
 6. **Local QA criteria.** Check these points after each change:
@@ -54,7 +57,8 @@
    4. The Knowledge Base Folder Chapter opens the folder and its 00 Operating Guide.
    5. Chapter 4 names exactly one registered Identity with Status Active.
    6. Chapter 4 holds the Calibrated Plugin version.
-   7. The file holds only current truth.
+   7. At most one registered Identity has the Role Managing Agent.
+   8. The file holds only current truth.
 
 ## 2. Identity Registry
 

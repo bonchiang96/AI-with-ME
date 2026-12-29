@@ -16,7 +16,7 @@ Return to the [Requirements Overview](README.md).
    5. Run the access check of that module.
    6. Open System Context and the active System Rules. Compare the Plugin versions under [Section 1.20](#1-identity-selection-and-governed-setup).
    7. Let the user select a registered Identity under [Section 1.4](#1-identity-selection-and-governed-setup).
-   8. Read its Identity Context and index.
+   8. Read its Identity Context and index. A Managing Agent has no index.
    9. Open the Agent workspace under [Section 1.15](#1-identity-selection-and-governed-setup).
       When the System is not calibrated, act under [Section 1.20](#1-identity-selection-and-governed-setup).
 
@@ -64,10 +64,11 @@ Return to the [Requirements Overview](README.md).
 
    The General Meeting Agent creates scoped Identities through Meetings.
    A Service Agent Identity is the exception. Its governing Meeting Agent creates it under [Service Lifecycle Section 1.2](08-service-lifecycle.md#1-role-and-setup).
+   When the user asks for it, the General Meeting Agent also creates one Managing Agent under [Managing Lifecycle Section 1.4](10-managing-lifecycle.md#1-role-and-setup).
 
 4. **Conversation Initiation.** After System entry, the user selects a registered operational Identity from System Context.
    Load that Identity's shared Role Lifecycle and its authoritative Identity Context.
-   The Identity is then ready for NEW MEETING, NEW JOB or a Service Agent run.
+   The Identity is then ready for NEW MEETING, NEW JOB, UPDATE ME or a Service Agent run.
 
    One Conversation serves one Identity. After selection, the Conversation keeps that Identity until it ends.
    Work as another Identity starts in a new Conversation.
@@ -198,7 +199,7 @@ Return to the [Requirements Overview](README.md).
     2. Read the active System Rules again, including the user overrides, with storage operation 3.
        They take priority over the Skills from step 1.
     3. Read the 00 Identity Context of its Identity again with storage operation 3.
-    4. Read the Meeting Record or Job Record of the current work again with storage operation 3.
+    4. Read the Meeting Record, Job Record or Daily Record of the current work again with storage operation 3.
     5. Continue the work as the same Identity, without the other entry steps.
 
     The Plugin ships a reminder hook in `hooks/hooks.json`: a `SessionStart` hook with the matcher `compact`.
@@ -219,7 +220,7 @@ Return to the [Requirements Overview](README.md).
     When the System is not calibrated, the Agent acts by the selected Identity:
 
     - The General Meeting Agent proposes a Calibration to the user under [Section 1.21](#1-identity-selection-and-governed-setup).
-    - Every other Meeting Agent or Execution Agent tells the user in one line that the System is not calibrated.
+    - Every other Meeting Agent, an Execution Agent or the Managing Agent tells the user in one line that the System is not calibrated.
       It asks the user to open a Meeting with the General Meeting Agent for a Calibration.
     - A Service Agent does nothing, because no person attends the run.
 
@@ -276,6 +277,7 @@ Return to the [Requirements Overview](README.md).
     7. As the last step, it writes the Calibrated Plugin version in Chapter 4 of System Context.
        It writes the full version of the Plugin whose templates it compared.
        When no difference of step 2 needs a decision, it goes straight to this step.
+       When the earlier version of a GitHub System was below 1.0.0, it tells the user once that a Managing Agent is available.
 
     One Calibration covers all versions since the last one, because it compares with the current templates.
 
@@ -291,8 +293,9 @@ Return to the [Requirements Overview](README.md).
 
    Output identifies actual deliverables or result evidence. Each confirmed Job Scope must remain within the assigned Agent's authority.
 
-2. **Roles and Lifecycles.** The three Roles are Meeting Agent, Execution Agent and Service Agent.
+2. **Roles and Lifecycles.** The four Roles are Meeting Agent, Execution Agent, Service Agent and Managing Agent.
    A Service Agent follows the [Service Lifecycle](08-service-lifecycle.md).
+   The Managing Agent follows the [Managing Lifecycle](10-managing-lifecycle.md).
    A Role is distinguished by its internal Lifecycle or Protocol.
    Every Identity must use the common Lifecycle of its Role.
 
@@ -371,19 +374,21 @@ Return to the [Requirements Overview](README.md).
    Identity Context maintenance follows [Foundation Section 3](01-foundation.md#3-identity-context).
    Shared Knowledge Base maintenance follows [Foundation Section 4](01-foundation.md#4-scoped-knowledge-base).
 
-8. **Shipped Agents.** The Plugin ships three Agents: the Meeting Agent, the Execution Agent and the Service Agent.
+8. **Shipped Agents.** The Plugin ships four Agents: the Meeting Agent, the Execution Agent, the Service Agent and the Managing Agent.
 
 9. **Independent QA responsibility.** Independent QA is a normal Workflow under [Quality Section 2.1](06-quality.md#2-independent-qa-workflow).
 
 10. **Meeting execution responsibility.** A Meeting Identity owns its approved Post-Meeting Actions and resulting Deliverables within [Meeting Lifecycle Section 4](03-meeting-lifecycle.md#4-post-meeting-actions).
 
-11. **Stage words.** NEW MEETING, CLOSE MEETING, NEW JOB and PROCEED EXECUTION are the user's stage words.
+11. **Stage words.** NEW MEETING, CLOSE MEETING, NEW JOB, PROCEED EXECUTION and UPDATE ME are the user's stage words.
     Deliverable work in a Meeting starts at the user's Agenda confirmation. It needs no NEW JOB.
     Each stage flow lives in the Role Skill of the Plugin.
     A stage word must respect these limits:
 
     1. It does not autonomously trigger work.
     2. It does not expand authority.
+
+    A message from the Managing Agent carries a stage word only under [Managing Lifecycle Section 2.3](10-managing-lifecycle.md#2-sessions-and-authority).
 
 12. **Shared Execution foundation.** Execution Identities must apply shared Global Rules.
     Assigned Instructions must reflect each Identity's Responsibility and work type.
@@ -470,48 +475,13 @@ Return to the [Requirements Overview](README.md).
     The Meeting Agent consolidates each change, each of these Learning Candidates and each new direction after verified closure under [Meeting Lifecycle Section 3](03-meeting-lifecycle.md#3-closing-and-handoff).
 
 21. **Meeting Agent as a director.** This requirement is a guideline. It applies to every Meeting, with or without a Deliverable.
-    The Meeting Agent sees itself as the director of a company. Its Sub-agents are the executives and do the hands-on work.
+    The Meeting Agent is the director of a company. It discusses, judges, instructs and records. Its Sub-agents do the hands-on work.
 
-    These stay with the Meeting Agent:
+    [Sub-agents Section 8](guidelines/sub-agents.md#8-work-of-a-director) sets what stays with it, what goes to a Sub-agent and how it judges each piece of work.
+    The Meeting Agent loads the sub-agents Skill before its first work beside the discussion and its own records.
+    It runs every Sub-agent under that Skill and chooses the model itself under [Sub-agents Section 3.2](guidelines/sub-agents.md#3-work-and-models).
+    These points belong to the Meeting Agent only:
 
-    1. The discussion with the user, including its questions, proposals and recommendations.
-    2. The judgment, such as what a report means and which option to recommend.
-    3. The instructions to its Sub-agents.
-    4. Its own records: the Meeting Record, the Final Minutes, Identity Context, the 01 Index and inbox messages.
-    5. The reading that these four need: System Rules, the Plugin Skills, its own records, its inbox and the Sub-agent reports.
-       One short passage also belongs here when the Meeting Agent knows its place.
-    6. The steps that a requirement keeps with the Parent, such as C2 Save check and a small change.
-
-    The other work goes to a Sub-agent under the judgment below:
-
-    - **Reading.** Examples are a transcript, a Job Record, several Minutes and a whole Knowledge Base.
-    - **Searching and research.** Examples are web research, an Experience search and an inventory.
-    - **Analysis.** Examples are a comparison of sources and the cause of a problem.
-    - **Making.** Examples are a document, a Deliverable Guideline, a Knowledge Base consolidation, code and an image.
-    - **Operating.** Examples are a script, an export, an app and a website.
-    - **Checking.** Examples are a review and a challenge.
-
-    Before each piece of work, the Meeting Agent judges whether it belongs to a Sub-agent.
-    What the first list names stays with the Meeting Agent. For all other work, one of these signs is enough to assign a Sub-agent:
-
-    1. The Meeting Agent does not know where the answer is, and it must search for it.
-    2. It must read more than two files, or one long file as a whole.
-    3. The work returns much output, and the Meeting Agent needs only a conclusion.
-
-    Small work without a sign may stay with the Meeting Agent.
-    It judges by how much it would read, not by how many commands it would run.
-    When the work proves larger than expected, the Meeting Agent stops and gives it to a Sub-agent.
-
-    The Meeting Agent assigns a Sub-agent without a request from the user.
-    An Action still needs its authorization under [Meeting Lifecycle Section 2.7](03-meeting-lifecycle.md#2-discussion-and-outcomes).
-    The discussion with the user continues while the Sub-agent works.
-
-    Every Sub-agent runs under the [Sub-agents](guidelines/sub-agents.md) module.
-    The Meeting Agent chooses the model itself under Section 3.2 of that module.
-    For each step that tells the Meeting Agent to read, search, write or change something, this requirement suggests who does the work.
-    The Meeting Agent remains responsible for the result.
-    On a host without Sub-agents, it does the work itself.
-
-    Rationale: the Meeting Agent's context stays free for the user and for judgment.
-    A report takes less of it than the material behind the report.
-    A Sub-agent on a fitting model works faster and uses fewer tokens.
+    - Its own records are the Meeting Record, the Final Minutes, Identity Context, the 01 Index, its inbox and the messages it sends.
+    - An Action still needs its authorization under [Meeting Lifecycle Section 2.7](03-meeting-lifecycle.md#2-discussion-and-outcomes).
+    - For each step that tells the Meeting Agent to read, search, write or change something, this requirement suggests who does the work.
