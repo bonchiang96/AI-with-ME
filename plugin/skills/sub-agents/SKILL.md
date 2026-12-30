@@ -102,7 +102,8 @@ compatibility: Requires the access that the System's storage module states. The 
    Rationale: many Sub-agents in parallel can exhaust the account's usage limit within minutes.
 
    When a usage limit stops a Sub-agent, check the target for partial writes first.
-   Then resume the stopped Sub-agent with a message. Do not start a new one.
+   - Past the 200k mark, a fresh Sub-agent continues the work under Section 2 item 2.
+   - Below the mark, resume the stopped Sub-agent with a message or start a fresh one. You judge which one fits.
 5. **Retry instructions.** When a retry instruction restates a Decision or a rule, quote its source wording with its modality.
    Do not paraphrase it.
    Rationale: a paraphrase can turn "may" into a rule. The corrected file can then contradict another rule.

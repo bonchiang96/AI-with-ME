@@ -4,6 +4,14 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.1.1 (2026-12-30)
+
+**After you update:** your System keeps working and your files stay as they are. After 1.1.0, this version needs no Calibration. From an earlier version, follow the note of 1.1.0.
+
+### Changed
+
+- **When a usage limit stops a Sub-agent,** your Agent judges whether to resume it or to start a fresh one. Past the 200k mark, a fresh one always continues the work.
+
 ## 1.1.0 (2026-12-30)
 
 **After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.

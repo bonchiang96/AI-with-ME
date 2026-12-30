@@ -105,7 +105,8 @@ Return to the [Requirements Overview](../README.md).
 
 4. **Number at a time.** The Agent runs at most three Sub-agents at the same time.
    When a usage limit stops a Sub-agent, the Agent first checks the target for partial writes.
-   It then resumes the stopped Sub-agent with a message instead of starting a new one.
+   Past the 200k mark, a fresh Sub-agent continues the work.
+   Below the mark, the Agent judges whether to resume the stopped Sub-agent with a message or to start a fresh one.
    Rationale: many Sub-agents in parallel can exhaust the account's usage limit within minutes.
 
 5. **Retry instructions.** A retry instruction that restates a Decision or a rule quotes its source wording with its modality.
