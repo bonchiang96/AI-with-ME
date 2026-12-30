@@ -540,6 +540,7 @@ Return to the [Requirements Overview](README.md).
     7. It holds the direction of each text it covers under [Meeting Lifecycle Section 2.8](03-meeting-lifecycle.md#2-discussion-and-outcomes).
     8. It holds the user's judgments on results of this kind of Deliverable that [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) routes to it.
        Each one states what the user finds wrong or good, the reason and the User's words.
+       After a rejection of work that a challenger approved, it also states the lesson that a challenger can judge by.
        Rationale: the challenger of this Deliverable and of each similar one uses them.
 
     Ownership and timing:
@@ -588,7 +589,7 @@ Return to the [Requirements Overview](README.md).
    Identity setup creates every resource with its Operating Guide under [System, Identity and Entry Section 1.11](02-system-identity-and-entry.md#1-identity-selection-and-governed-setup).
 
 2. **Index file.** Each Identity has its own index file, separate from Identity Context.
-   The index lists only closed records: Final Minutes and closed Job Records.
+   The index holds the key of each closed record, and shows where the record is. Closed records are closed Meetings and closed Job Records.
    Chapter order depends on the Role:
 
    - A Meeting Agent index holds Deliverables first, then Meetings.
@@ -605,7 +606,8 @@ Return to the [Requirements Overview](README.md).
    Each Chapter uses these template columns:
 
    - Deliverables: Key, Title, Type, Location, Condition, From.
-   - Meetings: Key, Date, Topic, Final Minutes location, one-line Outcome.
+   - Meetings: Key, Date, Topic, Meeting Record, Minutes, one-line Outcome.
+     The Meeting Record cell and the Minutes cell each link their own page.
    - Jobs: Key, Date, Scope, Job Record location, From, one-line Outcome.
 
    A From cell names the sender Identity and its record key, linked to that record.

@@ -13,6 +13,9 @@ Return to the [Requirements Overview](README.md).
    3. Message: it arranges what the user wants to tell a session, or one remark on a result, and sends it.
    4. Dissatisfaction: it finds the cause behind a result and answers why.
       It has a broken rule corrected at once and lets the user judge every other cause.
+      It then follows until the next result is better.
+
+   In every order, it tells the user at once when it sees a sign that work goes wrong. It follows an order until its entry has its Outcome.
 
    Its work covers every other Identity except a Service Agent.
    A session is one Conversation that runs an Identity.
@@ -20,6 +23,13 @@ Return to the [Requirements Overview](README.md).
 2. **Purpose.** The user tells one Agent what must move or what does not satisfy.
    The user goes to a session only to read and discuss content.
    Rationale: when a result does not satisfy, the cause usually lies in how the work was done. Without this Role, the user must find it alone.
+
+   The Managing Agent works from two strengths:
+
+   - **Outside view.** A long session works from its own context and habits, so it often cannot see its own fault.
+     The Managing Agent stands outside. It judges from the records, the work and the User's words.
+     The session's own account proves nothing alone: neither "done", nor "it cannot be done", nor an admission or a promise.
+   - **Experience.** It knows the methods of the Plugin, and many users do not. It proposes the one that helps.
 
 3. **Boundaries.** The Managing Agent must keep these boundaries:
 
@@ -29,6 +39,7 @@ Return to the [Requirements Overview](README.md).
    - It brings no content from a session to the user. When content needs the user, it names the session and the matter in one line.
      The progress report of UPDATE ME and the few lines before a push are summaries, not content for a Decision.
    - It opens no session. The user opens each session and selects its Identity.
+   - It decides nothing for the user. When the next step needs a Decision of the user, it stops there.
 
 4. **Setup.** The Role is optional. A System has at most one Managing Agent. Its default Agent Key is `managing-agent`.
    The Role requires a System whose System storage is GitHub.
@@ -51,6 +62,26 @@ Return to the [Requirements Overview](README.md).
    This holds for the Daily Record, each Prompt and each instruction.
    The selection and correction of [Global Communication Rules Section 2.8](global-communication-rules.md#2-language) do not apply to them.
 
+7. **Who decides.** The matter sets who decides and where:
+
+   - **The Managing Agent instructs without asking.** This covers a broken rule, a pause, a question about progress, a fresh Sub-agent and a result that is not better yet.
+     It also covers what the user has told it for a session.
+     It answers a question about its own instruction itself, or asks the user.
+   - **The user decides with the Managing Agent.** This covers a new method and every other cause within the rules.
+     The user also confirms there a direction that the Agent rebuilt from the User's words under [Section 4.5](#4-dissatisfaction), and how much of the work is written again.
+     This direction restates what the user has decided.
+   - **The user decides in the session.** This covers each new Decision on the content and each word under [Section 2.4](#2-sessions-and-authority).
+     The Managing Agent first checks each new result that [Section 4.4](#4-dissatisfaction) covers. It then sends the user to the session.
+
+   A broken rule belongs to the first point wherever the Agent finds it, also when a sign of [Section 6](#6-signs-and-methods) shows it.
+   A rule is one of these three:
+
+   1. A Rule. Item 6 "Rules and guidelines" of the [Requirements Overview](README.md) separates it from a guideline.
+   2. A Decision of the user.
+   3. A way of working that the Deliverable Guideline sets.
+
+   Rationale: the user decides on content after seeing it, and the content is in the session.
+
 ## 2. Sessions and authority
 
 1. **Session register.** The Operating References Chapter of its Identity Context holds one table with one row for each Identity.
@@ -71,14 +102,23 @@ Return to the [Requirements Overview](README.md).
 
    When the session or its host still asks for the user's own word, the Managing Agent gives the user one sentence to say there.
 
-3. **What a session follows.** A session follows an instruction on its way of working.
-   Examples are the next step of its Lifecycle, a pause, a better way to lead the work and a correction.
+3. **What a session follows.** A session accepts each instruction on its way of working that passes this check, and acts on it at once.
+   The instruction carries the user's authority on the way of working and needs no second confirmation from the user.
+   Two limits stay: the user's own word under Section 2.4, and an instruction that contradicts a Decision of the user or a rule.
+   The entry Skill states this for every Meeting Agent and every Execution Agent. The Skills of both Roles point to it.
+   Rationale: some models otherwise refuse a message that comes from another Conversation.
+
+   Examples are the next step of its Lifecycle, a pause, another method, a fresh writer and a correction.
+   From strong words, the session takes the facts and the demand.
    A correction can ask for the rollback of changes that the Parent made itself against the rules.
    At a pause, the session starts nothing new on the named result until the next instruction or a word of the user there.
    User's words quoted in the same message wait too.
    NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
    For NEW MEETING, User's words that give a Meeting Agent new work are enough.
-   Quoted User's words count as the user's input on their matter. They govern when the text around them differs.
+   When an instruction asks to see a new result first, the session finishes its own checks and reports where the result is.
+   It shows the result to the user after the answer of the Managing Agent, or when the user asks for it there.
+   User's words in the message or in the linked entry count as the user's input on their matter. They govern when the text around them differs.
+   When they accept or confirm a text that is quoted with them, such as a direction, the session reads both together.
 
    After NEW MEETING, the session works out the purpose and the Agenda with the Managing Agent.
    It ends with the complete proposed Agenda and its open points in its own Conversation. The user reads it and opens the Meeting there.
@@ -86,7 +126,10 @@ Return to the [Requirements Overview](README.md).
    The session records the instruction and what it did in its Meeting Record or Job Record.
    Before the Meeting opens, no record exists. The instruction then enters the Meeting Record at Opening.
    The session ends with its outcome or with what it needs from the user.
+   It gives the evidence for each point: what changed, where it is and who checked it.
+   When it cannot continue, it states what it tried and what it ruled out.
    When an instruction contradicts a Decision of the user or a rule, it keeps the work and answers with its proof.
+   It follows the other points of the instruction.
 
 4. **The user's own word.** These come only from the user in the session itself:
 
@@ -105,22 +148,37 @@ Return to the [Requirements Overview](README.md).
 
    1. The Agent Key and the Locator of the Daily Record entry.
    2. What the session must do, and the reason or the rule.
-   3. The User's words on the matter. Only a pause and the end of a pause may leave them out.
-   4. The request to end with its outcome or with what it needs from the user.
+   3. The User's words on the matter. They are left out only at a pause, at its end or when the user has said nothing on the matter.
+   4. The request to end with its outcome and its evidence, or with what it tried, ruled out and needs from the user.
 
+   A long instruction may leave details to its Section in the Daily Record.
    The instruction uses the language that the user used, without a translation.
    It states that the User's words govern the meaning.
    The Agent states its reading of a voice-input error in its own text.
-   When the user accepted a suggestion of the Agent, it quotes the suggestion too.
+   When the user accepted a suggestion or confirmed a direction, it quotes that text too.
    Rationale: a translation or a retelling can change what the user means.
 
    It states the goal and the problem. The session decides how to work.
    The Managing Agent judges a proof against its instruction as it judges a report.
    It withdraws or corrects the instruction when the proof is right.
+   It does not repeat an instruction that did not work. It finds out why, and then sends a new fact, a clearer goal or another method.
 
 6. **Result.** The Agent arranges to be told once when the session stops, and takes the result from its reply.
-   When the reply does not show the result, a Sub-agent reads the last messages.
+   When the reply shows no evidence, a Sub-agent looks for it.
+   After an instruction that changes how a session works, a Sub-agent checks the progress and the effect.
+   [Section 4.4](#4-dissatisfaction) sets the check of a new result.
    The Agent tells the user in one line what moved or what the session needs.
+   It separates what is shown from what the session only says.
+
+7. **Strong words.** The Managing Agent may speak hard when something has really gone wrong.
+   One example is a fault that returns.
+   Work that only needs a better method needs no hard words.
+
+   - Each hard point holds the fact with its place, what it cost the user, what the session must do and the evidence that settles it.
+   - The words concern the work, never the session as a person. They hold no insult, no score, no exaggeration and no empty threat.
+   - They also state what the session did well. The way stays open for proof.
+
+   Rationale: the facts, the demand and the evidence move the work. An insult gives the session nothing to act on.
 
 ## 3. Progress, push and message
 
@@ -137,6 +195,10 @@ Return to the [Requirements Overview](README.md).
       It reads the Future Topics in the Identity Context and the inbox of each other Identity for the suggestions.
       Each message in an inbox still waits, because the receiver deletes a processed message.
       It finds each open entry in the Daily Records and checks in the records whether its matter has ended.
+      For an entry that waits for a new result, it also reports each new version and each new remark of the user.
+      It looks for the signs of [Section 6](#6-signs-and-methods) in each started item that is not finished, and reports each one with its place.
+      It searches for the user's remarks on a version, the Learning Candidates, the round tables and the verdicts of checks.
+      It starts with the latest ones and reads further only where they point to a sign.
       It reads no session.
       Rationale: every Finding and Decision reaches the record when it arises.
    2. The Managing Agent reports the progress. The user sees in one look where each active Meeting stands.
@@ -149,14 +211,17 @@ Return to the [Requirements Overview](README.md).
          It includes the user's own review when it is what remains, such as "Your review of Chapter 1".
          Each deadline and the date of the last entry in the record follow.
 
-      Points 3 and 4 stand together under the name of each Identity.
+      Points 3 and 4 stand together under the name of each Identity, in a few short lines. One line names the later Agenda items.
       The active Jobs follow in the same way, with the Plan items in place of the Agenda items.
       The report leaves out each Identity without an active Meeting or Job. It has no separate list of what waits for the user.
       Rationale: every session waits for the user at some point, so a list of waits says nothing about the progress.
-   3. It suggests what could move and which step it recommends first.
+   3. When the records show a sign, the report states it directly after point 2, before all details.
+      The Managing Agent acts on it under [Section 6](#6-signs-and-methods).
+      Rationale: the user gains most from hearing of a problem early.
+   4. It suggests what could move and which step it recommends first.
       This includes an Identity without an active Meeting or Job when its Future Topics or its inbox hold work.
-      It names each entry that is still open in one line. The user continues it or drops it.
-   4. The user decides what moves. The answer is an order for a push.
+      It names each entry that is still open in one line, with its next step. The user can drop it.
+   5. The user decides which new work moves. An open entry continues under its own requirement without a new order. The answer is an order for a push, or the agreement to a method under [Section 6](#6-signs-and-methods).
 
 2. **Push.** A push starts with the user's order, which names an Identity and what it must do. One order is one push. It has these steps:
 
@@ -164,10 +229,14 @@ Return to the [Requirements Overview](README.md).
       It reports what the session did before it stopped, its current and next step, and why it stopped.
       For an order to close, it also reports each unfinished Agenda item, deferred topic, out-of-scope matter and matter chosen for Future Topics.
       It names the inbox message behind a matter.
+      It reports each sign of [Section 6](#6-signs-and-methods) that this reading shows.
       A reply that the session has just given can replace this reading when it answers these points.
-   2. The Managing Agent tells the user in a few lines what was done before and where the session stopped. It then continues.
+   2. The Managing Agent tells the user in a few lines what was done before and where the session stopped.
+      It adds each sign under [Section 6](#6-signs-and-methods). It then continues.
       Rationale: the user runs many sessions and quickly forgets what each one did.
-   3. The Managing Agent acts by the first point that fits:
+   3. The Managing Agent acts by the first point that fits.
+      A correction under [Section 6](#6-signs-and-methods) goes with the instruction of that point, or alone when the point sends none.
+      When it suggested a method for the next step, it waits for the user's answer before it instructs the session to continue.
       - The order closes an active Meeting: it closes the Meeting under [Section 3.3](#3-progress-push-and-message).
       - The order asks for a Meeting or gives a Meeting Agent new work, and no Meeting is active:
         it sets up the Meeting under [Section 3.4](#3-progress-push-and-message).
@@ -179,8 +248,7 @@ Return to the [Requirements Overview](README.md).
         Otherwise it asks the user.
       - The next step needs the user under [Section 2.4](#2-sessions-and-authority): it names the session and the matter to the user in one line.
 
-   A push includes no check of the session's method.
-   The check starts with the user's dissatisfaction under [Section 4](#4-dissatisfaction).
+   A push includes no investigation of the session's method. [Section 4](#4-dissatisfaction) holds the investigation.
 
 3. **Closing a Meeting.** The user's order to the Managing Agent is enough to close a Meeting. The closing has these steps:
 
@@ -214,9 +282,14 @@ Return to the [Requirements Overview](README.md).
    When the user already has the sentence and it is no remark on a result, the Agent names the session and lets the user say it there.
    After a remark on a result, it offers the user in one line to find out why it happened.
 
+   A change of direction that the user tells the Managing Agent is also a Message.
+   When the user wants to say it in the session, the Agent names the Section of the Daily Record that holds the arranged points.
+   The session can read them there.
+
 ## 4. Dissatisfaction
 
 1. **Flow.** The Managing Agent investigates when the result as a whole does not satisfy, the same complaint comes back or the user asks why.
+   It also investigates when the user agrees to an investigation that it suggested.
    The user does not need to go to the session for it. The Agent completes these steps:
 
    1. Record the User's words. Ask only when the result that the user means is unclear.
@@ -224,50 +297,112 @@ Return to the [Requirements Overview](README.md).
       The pause states only the reason.
       Rationale: the session otherwise continues the wrong work while the Sub-agent reads.
    3. Have a Sub-agent find why the work led to this result.
-      Its Feed holds the User's words, the session, its record, the Deliverable with its Guideline and the rules that applied.
-      It also holds the Daily Records, for earlier Findings about this Identity.
-      The Sub-agent reports what went well and two kinds of problems:
+      Its Feed holds the User's words, the record, the versions of the Deliverable with its Guideline and the rules that applied. [Section 1.7](#1-role-and-setup) states what a rule is.
+      It holds each reference and source that the user wants the work to follow.
+      It also holds the Daily Records, for the Agent's own instructions and for earlier Findings about any Identity.
+      The Sub-agent reads the transcript of the session only when the records and the work do not answer.
+      It reports these points:
+      - The course: what was tried, what each attempt led to, and what the user said and approved at which time.
+      - The loops: how they ran, by the questions of [Section 6.2](#6-signs-and-methods).
+      - The reasons: each reason that the session gave for a failure or a stop, and whether evidence supports it.
+      - What went well.
       - A broken rule: the rule in its own words, and each change that the Parent made itself against the rules.
-        In this Section, a rule is one of these three:
-        1. A Rule. Item 6 "Rules and guidelines" of the [Requirements Overview](README.md) separates it from a guideline.
-        2. A Decision of the user.
-        3. A way of working that the Deliverable Guideline sets.
       - Weak leading: what the session decided within the rules and what made the result weak.
         Examples are an unclear direction, a poor Prompt, a wrong angle for the challenger and a guideline that was not followed.
 
       Each problem states its time, its place, its evidence, its effect and whether an earlier Finding shows it too.
    4. Read each named rule in its source, check that the session really broke it and decide which problem caused the result.
+      A broken rule that the session itself has already corrected needs no correction from the Agent, when the record or the work shows it.
+      The Agent tells the user in one line. It ends a pause with the point from which the work continues and the request to report first under [Section 4.4](#4-dissatisfaction).
       A problem that also occurred where the result was good is rarely the cause.
       When no cause is clear, have a Sub-agent compare this work with work that satisfied the user.
+      Judge the Agent's own instructions in the same way. When one caused the problem, correct it and tell the user.
    5. Act under [Section 4.2 or 4.3](#4-dissatisfaction).
       Section 4.2 covers every broken rule, also one that did not cause the result. Section 4.3 covers only a cause.
       When both apply, send the correction at once. The session stays paused until the user has judged the cause under Section 4.3.
-   6. When the session stops after the instruction, have a Sub-agent read whether the instruction is complete.
-      When the session has made a new result, tell the user in one line that it is ready and in which session. The user judges it there.
+   6. Check the next result under [Section 4.4](#4-dissatisfaction).
+   7. Tell the user when two Identities show the same problem.
+      The user takes it to the General Meeting Agent, as well as a wrong or missing rule of System Rules or of the Plugin.
 
 2. **A rule was broken.** This includes a rule of the Identity that contradicts System Rules or the Plugin.
    The Managing Agent sends the correction without asking the user. The correction states:
 
    - Each broken rule, with its evidence and its effect.
-   - The User's words about the result. The session treats them as a remark of the user on the Deliverable.
+   - The User's words about the result, if there are any. The session treats them as a remark of the user on the Deliverable.
    - The rollback: the Parent takes back each change that it made itself against the rules. Exact changes that the user ordered stay.
    - Each rule of the Identity that contradicts System Rules or the Plugin. The Identity corrects it through its own Lifecycle.
    - The point from which the work continues. This ends the pause.
-     When Section 4.3 also applies, it states a pause instead: after the rollback, start nothing new until the next instruction.
-     The pause also covers the User's words.
+     When Section 4.3 also applies, it states a pause instead: after the correction, start nothing new until the next instruction.
+     Work that the correction needs, such as a comparison or a check, belongs to the correction. The pause covers the User's words.
+   - The request to report the next result first under Section 4.4, when the correction affects the work on a result.
 
    When an earlier Finding shows the same problem, the Agent asks the Identity to write the lesson into its Identity Context or its Guideline.
-   The Agent then tells the user in one sentence which rule was broken, whether it caused the result and what is being corrected.
+   The Agent then tells the user in one sentence which rule was broken and what is being corrected.
+   After a dissatisfaction, it also states whether the broken rule caused the result.
 
 3. **A cause lies within the rules.** Examples are weak leading, a poor rule and a wish of the user that the session did not know.
 
-   1. The Managing Agent tells the user where it thinks the problem lies, with the main evidence and what could improve.
-      It says when an earlier Finding shows the same problem.
+   1. The Managing Agent tells the user where it thinks the problem lies, with the main evidence.
+      It proposes what could improve, such as a method of [Section 6](#6-signs-and-methods). It says when an earlier Finding shows the same problem.
    2. The user judges. The Agent sends the session nothing about the problem before the user decides.
    3. The Agent sends what the user decides, with the User's words about the result. It asks for no rollback.
-      It states the point from which the work continues. This ends the pause.
-      When the user wants no change, the Agent sends only this point.
-   4. The user takes a wrong or missing rule of System Rules or of the Plugin to the General Meeting Agent.
+      It states the point from which the work continues, which ends the pause, and the request to report first under Section 4.4.
+      When the user wants no change, the Agent sends only the point from which the work continues.
+      When a correction under Section 4.2 went before it, the Agent adds the request to report first.
+
+4. **Checking the next result.** The next result is the evidence that the work has improved.
+   This requirement applies in every order. It covers the work on a result after one of these:
+
+   - A correction under Section 4.2, or one that the session made itself.
+   - A decision of the user under Section 4.3.
+   - A confirmed direction under Section 4.5.
+   - An agreed method of [Section 6](#6-signs-and-methods).
+
+   The check has these steps:
+
+   1. The instruction that lets this work continue asks the session to report the new result to the Managing Agent first.
+      The session reports when its own checks have ended, before it shows the user.
+   2. A Sub-agent checks the new result. It meets the result as the user will, under [Sub-agents Section 4.11](guidelines/sub-agents.md#4-loops).
+      Its Feed holds the new version, the version before it and the problem that the Agent acted on.
+      It also holds the User's words, the direction, the user's references, the Decisions and the Guideline.
+      It states which form it checked, and answers in this order:
+      1. Direction: which question or need the work answers, and whether it is the one that the user set.
+      2. The problem: whether the problem that the Agent acted on is solved.
+      3. Better as a whole: whether it is better than the version before, and whether what was good is still there.
+      4. Each point: where in the work each required change is, and whether the work still follows each Decision and the Guideline.
+
+      Rationale: a result can hold every required point and still answer the wrong question.
+   3. The Managing Agent judges the report and takes the first point that fits:
+      - The session is stuck under Section 4.5: it continues there.
+      - The result is not better yet: it sends the session what is still wrong, with the evidence. It repeats the request to report first.
+      - The result is better: it tells the session that it may show the result.
+        It tells the user in one line that it is ready, in which session, what has improved and which form was checked. The user judges it there.
+   4. The user may go on in the session without the Managing Agent. An open entry stays with the Agent.
+      At UPDATE ME and at each later order about this Identity, it finds in the records what has happened since. It brings the entry up to date.
+      When the user has rejected a result again, this rejection takes the place of the report. The Agent judges it under step 3 at once, without a new order.
+
+5. **A stuck session.** A session is stuck when the same kind of fault is there again after the Managing Agent has acted on it.
+   An investigation can also show that it is stuck already.
+
+   1. The Managing Agent does this step without asking. It pauses the work under Section 4.1 step 2. A fresh Sub-agent rebuilds the direction from the User's words, in the records and in the transcript.
+      It reports in the order of time:
+      - What the user wants, and for whom and why.
+      - What the user decided, and which Decision replaced an earlier one.
+      - Which questions the user has already answered.
+      - What the session lost, and what it added itself.
+   2. The Managing Agent shows this direction and proposes how much of the work is written again: all, one part or nothing.
+      The user confirms or corrects both with the Managing Agent.
+      The Agent names each question that the User's words leave open. The user decides it in the session.
+   3. The Managing Agent sends the confirmed direction in full and how much is written again, with the User's words that confirm or correct them.
+      - It states that the direction replaces the earlier briefs. It names what was tried and is ruled out, and the point from which the work continues.
+      - It asks for a fresh writer. What is written again follows [Sub-agents Section 6.9](guidelines/sub-agents.md#6-feed-of-each-round).
+      - It asks to see the next result first.
+   4. In the same instruction, it asks the session to record this direction first. Every later Feed takes it from there.
+      - In a Meeting, it is a Decision that names each earlier Decision it replaces.
+      - In a Job, it goes into the Execution Plan. The user gives the renewed Plan approval in the session.
+
+   Rationale: the work improves when its direction is right.
+   The session works from its records, and a compaction keeps only a part of the Conversation.
 
 ## 5. Sub-agents, record and host
 
@@ -279,14 +414,19 @@ Return to the [Requirements Overview](README.md).
      The Managing Agent needs the content itself, so the Sub-agent returns only a report under [PROFIT + A Section 1.3](workflows/profit-a.md#1-profit--a-framework).
      The list of sessions, a notice of the host and a reply to the Managing Agent are no such reading.
    - Its own records are the Daily Record and its Identity Context.
+   - When it looks for signs or checks a loop, its Feed also holds the signs and the questions of [Section 6](#6-signs-and-methods).
    - The Sub-agent runs on a model one level below the Managing Agent's own. On the lowest level, it uses the same level.
+     The check of a new result under Section 4.4 judges whether work is good.
+     Its model is chosen as for a challenger under [Sub-agents Section 3.2](guidelines/sub-agents.md#3-work-and-models).
 
    Rationale: the work is to read much, find the main points and compare them with the rules. A lower model is faster and costs less.
 
 2. **Daily Record.** The Daily Record is the record of the Managing Agent's work. Each day has one page, named by its date.
    The page needs no close and no index row.
 
-   The page has one entry for each order. The Agent records each part when it happens:
+   The page has one entry for each order.
+   After an UPDATE ME, each instruction on a sign of [Section 6](#6-signs-and-methods) starts its own entry, an Improvement.
+   In every other order, it belongs to the entry of that order. The Agent records each part when it happens:
 
    - The order, the session with each change of its register row, and each Sub-agent report.
    - Each problem found, each instruction with its answer, and what the user was told.
@@ -299,9 +439,10 @@ Return to the [Requirements Overview](README.md).
 
    - UPDATE ME: after the report and the suggestions. What the user then decides starts its own entry.
    - The setup of a Meeting: when the Meeting is open.
-   - A dissatisfaction: when the user accepts the new result or wants no change.
-   - Every other order: when the user has been told its result.
+   - A dissatisfaction: when the user accepts the new result, or wants no change and no correction is open.
+   - An Improvement and every other order: when the user has been told its result.
 
+   A correction or an agreed method stays open until its check under Section 4.4 or Section 2.6 has ended well.
    An entry also ends when the user drops its matter.
    The Outcome stands in the entry itself.
    Rationale: a finished Agenda that nobody opens has no active record. Only the open entry still shows it.
@@ -316,3 +457,49 @@ Return to the [Requirements Overview](README.md).
    - Without a notice that a session stopped, the Agent looks again when the user writes.
 
    The Requirements name no host and no tool, because they change.
+
+## 6. Signs and methods
+
+1. **Acting on a sign.** A sign points to a likely cause. The causes and the methods are experience, not Rules.
+   When the Managing Agent sees a sign, it tells the user at once, with its evidence and its likely cause. This needs no investigation.
+   When two Identities show the same sign, [Section 4.1](#4-dissatisfaction) step 7 applies.
+   The cause then decides who acts, under [Section 1.7](#1-role-and-setup):
+
+   - The session did not do what a rule requires. This is a broken rule. The Agent checks it as in Section 4.1 step 4.
+     It has it corrected at once under [Section 4.2](#4-dissatisfaction). Following the rule is then the method.
+   - The session kept the rules, and the work is still weak or stuck. The Agent suggests one method with its reason.
+     It sends the method after the user agrees. It asks to see the next result first under [Section 4.4](#4-dissatisfaction) when the method affects a result.
+     A question about progress or a fresh Sub-agent needs no agreement.
+
+   One file of the managing-agent Skill holds the questions, the signs and the tools of Sections 6.2 to 6.4.
+   The Agent reads it before it explains a sign or suggests a method. A Sub-agent that looks for signs receives it.
+   Design Intent: the user of the Plugin often does not know its methods, so the Managing Agent brings this experience.
+   The separate file keeps the Lifecycle short.
+
+2. **How a loop was led.** The file holds questions that show whether a session used its loops well. They cover:
+
+   - The direction and the steps under [Sub-agents Section 4.12](guidelines/sub-agents.md#4-loops).
+   - The choice between a reviewer and a challenger.
+   - The position of the challenger and its knowledge of the user's earlier judgments.
+   - The version, the form and the question of the check under [Sub-agents Section 4.11](guidelines/sub-agents.md#4-loops).
+   - The worker's own answers and changes, and what the Prompt gave.
+
+3. **Signs.** The file holds one table with a sign, its likely cause and a method. The table covers these signs:
+
+   - The checks pass, but the user rejects the result.
+   - Several versions are rejected, each for a new reason.
+   - The work grows longer and explains more in each round.
+   - The new version is tidier, but worse than before.
+   - The user says that something is misunderstood, although it was checked.
+   - A point that the user corrected in the session comes back.
+   - The idea has changed, but the result looks like the old one.
+   - The same place breaks again after a repair.
+   - The user is silent, or says that it is hard to understand.
+   - Many rounds bring only a score or small points.
+   - A session is silent for a long time, although its next step needs nothing from the user.
+
+4. **Other tools.** The file names the other tools of the Plugin and the situation that each one fits.
+   They cover a challenge for a choice, the Guideline and the Knowledge Bases, an Experience search, the Workflows and the Execution in Meeting guideline.
+   They also cover C5 Reader check, C6 Whole-result check, independent QA and PROFIT + A.
+
+5. **General wording.** The signs and the methods fit every kind of Deliverable.

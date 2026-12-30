@@ -191,6 +191,7 @@ Return to the [Requirements Overview](README.md).
 
    1. A failure Experience arises when the user asks for a change or correction, or states that something is wrong or feels wrong.
       When a result has passed a challenger and the user raises a new point, that point is always an Experience.
+      Its lesson states where the two judgments differ under [Sub-agents Section 4.14](guidelines/sub-agents.md#4-loops).
       Rationale: the challenger did not find the point. The next challenger must learn it.
    2. A success Experience arises when the user states that something was good.
       Identify the pattern behind the success, such as the planning, the thinking or the method.

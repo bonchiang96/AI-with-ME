@@ -2,8 +2,8 @@
 
 ## 1. Operating Guide
 
-1. **Purpose.** The index lists the Identity's closed records.
-   Closed records are Final Minutes and closed Job Records.
+1. **Purpose.** The index holds the key of each closed record of the Identity and shows where the record is.
+   Closed records are closed Meetings and closed Job Records.
    A Meeting Agent index also lists registered Deliverables.
    Rows reference authoritative content and do not duplicate document bodies.
 
@@ -35,6 +35,8 @@
    Keys carry no Identity key.
    Deliverable Condition values are Draft, Stable, Frozen and Archived.
 
+   Each Meeting has one row. The Meeting Record cell and the Minutes cell each link their own page.
+
    A From cell names the sender Identity and its record key, linked to that record.
    In the Jobs Chapter, the From cell names the sending Meeting the same way.
    The From cell of a Meeting's own Deliverable names this Identity and the M key, linked to the Final Minutes.
@@ -44,7 +46,7 @@
 6. **Local QA criteria.** Check these points after each new row:
 
    1. The key is verified and follows its sequence.
-   2. Each record location is an exact, accessible Locator.
+   2. Each record location is an exact, accessible Locator. A Meetings row holds two: the Meeting Record and the Minutes.
    3. Each Deliverable Location identifies its agreed storage place.
    4. A Deliverable row records a package or set, not every file.
    5. A row is added only after its record is in System storage and its Deliverable is in the agreed place.
@@ -56,8 +58,8 @@
 
 ## 3. Meetings
 
-| Key | Date | Topic | Final Minutes location | Outcome |
-| --- | --- | --- | --- | --- |
+| Key | Date | Topic | Meeting Record | Minutes | Outcome |
+| --- | --- | --- | --- | --- | --- |
 
 ## 4. Jobs
 

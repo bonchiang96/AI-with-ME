@@ -199,6 +199,7 @@ A tool error is normal, and the Agent solves it itself. Record none as an Experi
 
 1. **Failure Experience.** It arises when the user asks for a change or correction, or states that something is wrong or feels wrong.
    When a result has passed a challenger and the user raises a new point, that point is always an Experience.
+   Its lesson states where the two judgments differ, under the [sub-agents](../sub-agents/SKILL.md) Skill Section 4.2 item 4.
    Rationale: the challenger did not find the point. The next challenger must learn it.
 2. **Success Experience.** It arises when the user states that something was good.
    Identify the pattern behind the success, such as the planning, the thinking or the method.
@@ -270,6 +271,7 @@ Every Deliverable has a Guideline, whatever its Workflow, including work done wi
 7. The Guideline holds the direction of each text it covers. The meeting-agent Skill Section 7 item 16 defines the direction.
 8. The Guideline holds the user's judgments on results of this kind of Deliverable that Section 11.3 routes to it.
    Each one states what the user finds wrong or good, the reason and the User's words.
+   After a rejection of work that a challenger approved, it also states the lesson that a challenger can judge by.
    Rationale: the challenger of this Deliverable and of each similar one uses them.
 
 ### 12.3 Owner and timing

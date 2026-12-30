@@ -56,7 +56,7 @@ Return to the [Requirements Overview](../README.md).
       2. **Report to the Parent.** What the Parent wants to know after the work.
          From the report, the Parent knows how to read the Result. Each case differs, so these are examples only:
          - A review or a challenge: whether it approves the work, how many points there are, which are serious or minor and where they stand, and what is good.
-         - Other work: what was made or changed, and what is uncertain.
+         - Other work: what was made or changed, what is important in it and how the Sub-agent came to it, and what is uncertain.
 
       One question decides the parts of the Template for every Sub-agent: does the Parent itself need the content of the Result?
       - **No: two parts.** The Sub-agent writes the Result in its place and returns the report.

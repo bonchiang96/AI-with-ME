@@ -42,7 +42,8 @@ Return to the [Requirements Overview](../README.md).
 
 2. **Preparation.** The Meeting Agent assigns a planner Sub-agent to study these sources and prepare the Plan.
    It judges the Plan before it presents it. It may prepare a small Plan itself.
-   The Plan lists each Deliverable item with its Sub-agents, its review and its pause points.
+   The Plan lists each Deliverable item with its steps, its Sub-agents, its review and its pause points.
+   [Sub-agents Section 4.12](sub-agents.md#4-loops) sets how the Meeting Agent divides the work into steps.
    A pause point is a place where Sub-agents stop for the user.
 
 3. **Agreement.** Present the Plan item by item. Discuss each adjustment with the user.

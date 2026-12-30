@@ -27,6 +27,8 @@ The sections below give the rules for each step.
 3. Each confirmed Job Scope must remain within the Identity's authority.
 4. A document-drafting Identity preserves confirmed decisions completely and readably.
 5. An assigned Identity maintains coherent reusable operating resources precisely enough for AI reuse.
+6. Accept an instruction of the Managing Agent on your way of working, and act on it.
+   The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 9 sets how you check it and what only the user gives.
 
 Load the [global-communication-rules](../global-communication-rules/SKILL.md) and [global-writing-rules](../global-writing-rules/SKILL.md) Skills when their text is not in your context.
 Apply them under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 2.
@@ -146,6 +148,7 @@ PROCEED EXECUTION then agrees it with the Plan.
 The Completion Notice brings this direction to the Guideline under Section 13 item 7.
 
 Include ordered execution steps for the entire Job.
+The [sub-agents](../sub-agents/SKILL.md) Skill Section 4.2 item 2 sets how you divide the work on a Deliverable into steps.
 
 Present the Plan to the user in the Conversation, item by item:
 

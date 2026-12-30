@@ -1,6 +1,6 @@
 ---
 name: sub-agents
-description: The AI with ME way of running Sub-agents. Covers context size, the 200k mark and the handoff, models, how to divide work between Sub-agents and the number at a time. Covers the reviewer loop, the challenger loop, their order and maximum, what the Parent may do and what follows user review. Also covers the user's judgments for a challenger, the Feed and the record of each round, and the detail of a Prompt. Sets how a Meeting Agent and the Managing Agent judge which work goes to a Sub-agent. Use wherever an Agent runs Sub-agents, including Execution Jobs, Meeting Jobs and Service runs, and before a Meeting Agent or the Managing Agent starts work beside the discussion.
+description: The AI with ME way of running Sub-agents. Covers context size, the 200k mark and the handoff, models, how to divide work between Sub-agents and the number at a time. Covers the reviewer loop, the challenger loop, their order and maximum, what the Parent may do and what follows user review. Sets how to lead a loop: check the work as the user meets it, settle it step by step, return to the Guideline when versions do not improve. Also covers lessons from a rejection, a new start, the user's judgments for a challenger, the Feed and the record of each round, and the detail of a Prompt. Sets how a Meeting Agent and the Managing Agent judge which work goes to a Sub-agent. Use wherever an Agent runs Sub-agents, including Execution Jobs, Meeting Jobs and Service runs, and before a Meeting Agent or the Managing Agent starts work beside the discussion.
 compatibility: Requires the access that the System's storage module states. The Plugin does not ship the connectors.
 ---
 
@@ -20,10 +20,11 @@ compatibility: Requires the access that the System's storage module states. The 
      1. Section 2 items 1 and 2: the context size and the 200k mark.
      2. Section 4 items 2, 6, 7 and 9: what the Parent may do, what a review or a challenge states, how the worker responds and what follows user review.
      3. Section 4 item 3 part 1, the reviewer loop in an Execution Job, and item 5 part 2, the user's judgments for the challenger.
-     4. Section 5 item 3: the end of a loop.
-     5. Section 6: the Feed of each round, the same direction, the round table and the record of each round.
-     6. Section 7 item 2: what the Parent leaves to the Sub-agent.
-     7. Section 7 item 7: the review of the whole result.
+     4. Section 4.2: how the Parent leads a loop. You judge how each item fits the work.
+     5. Section 5 item 3: the end of a loop.
+     6. Section 6: the Feed of each round, the same direction, the round table, the record of each round and a new start.
+     7. Section 7 item 2: what the Parent leaves to the Sub-agent.
+     8. Section 7 item 7: the review of the whole result.
    - Guideline: every other item of this Skill.
      Examples are the loops before user review in a Meeting, the order of the loops and the loop maximum.
      Other examples are the models, the number at a time and the work of a director.
@@ -38,17 +39,20 @@ compatibility: Requires the access that the System's storage module states. The 
    Rationale: context size matters to the quality of the work.
 2. **The 200k mark.** This item is a Rule. It applies to every Sub-agent.
    - A Sub-agent that passes 200k tokens during a round finishes that round.
-   - When you need it again after that round, it writes a handoff first. The handoff is its progress.
-   - A fresh Sub-agent then takes over with the original Feed and the handoff. In a loop, Section 6 sets its Feed.
+   - A fresh Sub-agent does the next work. Item 3 sets its Feed.
+   - When the earlier Sub-agent has delivered its result, its work is finished and needs no handoff. This also holds between two rounds of a loop.
+   - When it stops in the middle of unfinished work, such as a half-done conversion, it writes a handoff first.
+     The handoff is its progress. The fresh Sub-agent receives it with its Feed.
    - A Sub-agent that has not passed the mark may continue under item 3.
 
    The mark answers one question after a round: who continues.
    Rationale: a fresh context serves the next round better. The work of one round takes the context that it needs.
-3. **Fresh or reused.** Starting a fresh Sub-agent for each step or round is fine.
+3. **Fresh or reused.** You may replace any Sub-agent with a fresh one at any time, also the writer of a draft. This needs no question to the user.
+   - In a loop, Section 6 sets the Feed of the fresh Sub-agent.
+     Outside a loop, it receives the original Feed with the earlier results and settled points that it needs.
    - In most cases, a reviewer or a challenger needs no continuation. Give it a fresh context in each round.
-   - Start a fresh Sub-agent when the next step needs none of the earlier work.
-     Outside a loop, carry the earlier Sub-agent's progress into the new Sub-agent's Feed.
-     The progress is its results so far and the points it settled.
+   - When the direction of a Deliverable has changed, start fresh Sub-agents with the new direction.
+     Section 6 item 9 sets when the work makes a new start.
    - Reuse the earlier Sub-agent when its earlier thinking matters for the next step and item 2 allows it.
 
    Rationale: a Sub-agent starts with a small context. It knows only what it needs to know.
@@ -254,6 +258,45 @@ Challenge has two uses:
 Rationale: the choice follows real reasons. An AI sometimes chooses first and writes the reason after.
 Challenge reverses this order: the reasons come first, then the choice.
 
+### 4.2 Leading a loop
+
+This Section is a Rule for the Parent of every Deliverable, in a Meeting and in a Job.
+
+1. **Check the work as the user meets it.** The reviewer and the challenger meet the work in the form in which the user will meet it.
+   - A video is watched at normal speed with its sound. A text is read whole in its real layout. An app is used on its screen.
+   - The goal in the Prompt includes the question that the user will ask of the work.
+     An example is "Do I understand it at the first reading?"
+   - Use the closest form that the host allows. State in the report to the user which form was checked.
+
+   Rationale: a checker that sees only parts, notes or measurements approves work that fails in real use.
+2. **Settle the work step by step.** A step settles one thing that later work rests on. Settle each step before the next one starts.
+   - The direction under Section 6 item 6 is always the first step.
+   - Choose the other steps yourself for this Deliverable. Follow the steps that its Workflow or its Guideline sets.
+     A small Deliverable can need only one more step.
+   - A step is settled when its check has ended and the user has agreed at its pause point, if it has one.
+     Choose the check by the step: a reviewer, a challenger or the user.
+
+   Rationale: a fault in an early step returns in every later version. A better version of a later step cannot repair it.
+3. **Return to the basis when several versions have not improved the work.** Judge this from the user's remarks and the round table.
+   One sign is that the user rejects version after version, each for a new reason. Another is that new versions are different but no better.
+   A single remark in a user review follows Section 4 item 9 as usual.
+   1. Pause the loop. This return comes before the next round and before a loop that Section 4 item 9 names.
+   2. Have a fresh Sub-agent compare the work with the Deliverable Guideline and every earlier Decision about this Deliverable.
+      It reports what the work has missed or lost.
+   3. Bring each missed point into the original Feed. Continue from the step where it was lost.
+      When nothing was missed, the direction itself is in question. In a Meeting, agree it with the user again.
+      In a Job, the [execution-agent](../execution-agent/SKILL.md) Skill sets who decides it.
+      Its Section 8 item 5 covers a changed direction in the Plan, and its Section 9 item 6 covers a missing Decision.
+
+   Rationale: the missing point usually stands in an earlier Decision. More rounds on the same basis cannot find it.
+4. **Learn from a rejection.** When a challenger approved the work and the user rejects it, find where the two judgments differ.
+   - Compare the challenger's Result with the User's words: its position, its question, the form it saw and what it valued.
+   - Record the difference as a Learning Candidate. Word its lesson so that a challenger can judge by it.
+   - Give this lesson to the next challenger under Section 4 item 5.
+     The [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.3 brings it to later work.
+
+   Rationale: the user's judgment then becomes a part of every later challenge.
+
 ## 5. Loop maximum
 
 1. **Maximum.** Each loop has a maximum number of rounds.
@@ -281,7 +324,7 @@ Every item of this Section is a Rule.
 
 Item N is the result that the worker delivers in round N.
 Check N is the complete review or challenge of item N, as the Result of the reviewer or the challenger holds it.
-Earlier rounds include the rounds of earlier loops on the same work.
+Earlier rounds include the rounds of earlier loops on the same work, back to its last new start under item 9.
 A point is settled when the worker has answered it or the Parent has removed it. A new judgment of the user opens it again.
 The original Feed holds the goal, the standard or the basis, the Decisions and the other sources.
 
@@ -311,6 +354,7 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    It then challenges the whole of item N again and leaves out every settled point.
    Rationale: a challenger that does not know the defended points raises them again.
 5. **Earlier rounds and later Decisions.** A new Sub-agent receives from the earlier rounds only what items 2 to 4 name.
+   The Parent judges whether it also receives anything from the report of an earlier worker.
    The Parent adds each later Decision about the work to the original Feed. A worker that continues also receives this Decision.
 6. **Same direction.** The worker, the reviewer and the challenger of a loop receive the same direction in their original Feed.
    The direction states for whom the work is, why it is made and what its reader or user takes away.
@@ -352,6 +396,19 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    Rationale: an intermediate draft has no lasting value, and its content makes the record too long.
    The problems, the changes and the defended points of each round have lasting value.
    The Minutes can trace each step from them. Later work learns from them and does not repeat a mistake.
+9. **New start.** A new start writes work again from its direction, in new loops with fresh Sub-agents.
+   It follows when the user asks to write the work again or agrees to it.
+   Propose it when the old idea still shapes the work, such as after a change of its purpose.
+   - Agree with the user what is written again: the whole work, or one part of a large work such as a Book.
+     The other parts stay. They can be sources in the original Feed.
+   - The first worker receives only the original Feed. Items 2 to 4 then apply from its first result.
+   - The Parent brings the original Feed up to date first. It replaces the old direction.
+     It adds each Decision and each judgment of the user that still holds, and what was tried and is ruled out.
+   - Earlier drafts, briefs, handoffs and checks of the work that is written again stay out of every Feed of the new loops.
+     One exception is an earlier version, or a part of it, that satisfied the user and fits the direction.
+   - The record keeps the earlier rounds.
+
+   Rationale: a Sub-agent that sees the old work carries its idea into the new work.
 
 Rationale: a new Sub-agent needs only the current version, the last opinion and the points of the earlier rounds.
 Older versions only take context.

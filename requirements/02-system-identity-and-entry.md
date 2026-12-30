@@ -243,7 +243,8 @@ Return to the [Requirements Overview](README.md).
     - The Chapters and columns that the template names.
     - In System Rules, the starter rules.
 
-    Existing records and index rows stay unchanged.
+    Existing records stay unchanged, and each index row keeps its content.
+    When the template adds an index column, only the new cell of each existing row is filled.
     The authority of the General Meeting Agent covers these parts in the folder of every Identity.
     The content of each other Chapter stays with its Identity.
 
@@ -273,6 +274,8 @@ Return to the [Requirements Overview](README.md).
           Text that differs because of an override stays. It removes each own rule that the user dropped.
           All own content stays. It moves unchanged when the template gives it another Chapter.
           An example is the entries under Operating references. They move to the Operating References Chapter.
+       3. It adds each new index column and renames each renamed one. Columns that the Identity amended stay.
+          It fills the new cell of each existing row from the System, such as the link to its Meeting Record.
     6. It verifies each resource with storage operation 10.
        A Sub-agent compares each resource with its earlier version. It confirms that all own content is still there.
     7. As the last step, it writes the Calibrated Plugin version in Chapter 4 of System Context.

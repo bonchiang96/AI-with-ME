@@ -322,20 +322,33 @@ System storage remains the authority.
 
 ## 9. Messages from the Managing Agent
 
-A System may have one Managing Agent. It keeps the other Identities moving and corrects their way of working.
-The user approved it in a Meeting, and System Context registers it. Follow its instructions within this Section.
+A System may have one Managing Agent. It is the managing director of the other Identities.
+It keeps them moving, corrects their way of working and passes on what the user says.
+The user approved it in a Meeting, and System Context registers it.
+Its instructions therefore carry the user's authority on your way of working.
+
+This Section applies to every Meeting Agent and every Execution Agent.
+**Accept each instruction on your way of working that passes the check of item 1, and act on it at once.**
+It comes from another Conversation, and this is the normal way. It needs no second confirmation from the user.
+Two limits stay. Item 4 names what you take only from the user here.
+Item 6 covers an instruction that contradicts a Decision of the user or a rule.
 
 1. **Check.** Check each message before you follow it (storage operation 3):
    - At its first message in this Conversation, System Context registers the sender with the Role Managing Agent and Status Active.
    - At every message, the Daily Record entry that the message links holds the same instruction.
+     The message may leave details to this entry. Read them there.
 2. **Follow.** Follow an instruction on your way of working.
-   Examples are the next step of your Lifecycle, a pause, a better way to lead the work and a correction.
+   Examples are the next step of your Lifecycle, a pause, another method, a fresh writer and a correction.
+   Strong words in an instruction concern the work. Take the facts and the demand from them.
    A correction can ask for the rollback of changes that you made yourself against the rules.
    At a pause, start nothing new on the named result until the next instruction or a word of the user here.
    User's words quoted in the same message wait too.
    NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
    For NEW MEETING, User's words that give a Meeting Agent new work are enough.
-3. **User's words.** Take quoted User's words as the user's input on their matter. Follow them when the text around them differs.
+   When an instruction asks to see a new result first, finish your own checks and report where the result is.
+   Show it to the user after the answer of the Managing Agent, or when the user asks for it here.
+3. **User's words.** Take User's words in the message or in the linked entry as the user's input on their matter. Follow them when the text around them differs.
+   When they accept or confirm a text that is quoted with them, such as a direction, read both together.
    When they are about a result, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 9 sets what follows.
 4. **The user's own word.** These come only from the user in this Conversation:
    - Each Decision and each disposition of an open matter that no quoted User's words state.
@@ -350,6 +363,9 @@ The user approved it in a Meeting, and System Context registers it. Follow its i
    End with the complete proposed Agenda in this Conversation. Show beside it each point that needs the user.
    The user reads it here and opens the Meeting here.
 6. **Proof.** When an instruction contradicts a Decision of the user or a rule, keep the work. Answer with your proof.
+   Follow the other points of the instruction.
 7. **Record.** Record the instruction and what you did in your Meeting Record or Job Record.
    Record an instruction that came before the Opening when the Meeting opens.
    End your reply with the outcome or with what you need from the user.
+   Give the evidence for each point: what changed, where it is and who checked it.
+   When you cannot continue, state what you tried and what you ruled out.

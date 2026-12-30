@@ -4,6 +4,41 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.1.0 (2026-12-30)
+
+**After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.
+
+### Added
+
+**Your Managing Agent now manages, not only passes messages on.**
+
+- It judges from your records, the work and your own words. A session that says "done" or "it cannot be done" must show it.
+- At `UPDATE ME`, it tells you near the top when the records show that work is going wrong, with the likely cause. The rest of the report is short. It has a broken rule corrected right away. For everything else, it suggests a method and waits for your answer.
+- It knows the methods of the Plugin and checks whether a session used its reviewers and challengers well. When work is stuck, it suggests what to try and asks you first.
+- After each correction and each method you agreed to, it has the next version checked before it sends you there, in the form in which you will see it. The direction must be right, the problem solved and the whole better than before.
+- When the same fault returns after a correction, it rebuilds the direction from your own words. You confirm it, and how much of the work is written again. The session records the direction, so that it lasts after a compaction, and a fresh writer works from it.
+- It can use strong words when something has really gone wrong. Each one comes with evidence and concerns the work.
+- It asks you before a new method. You decide on the content in the session itself.
+
+### Changed
+
+- **Checks see the work as you will.** A reviewer or a challenger watches the video, reads the whole text or uses the app.
+- **Work is settled step by step,** starting with who it is for and why. The next step starts when the one before it is settled.
+- **When several versions do not get better,** your Agent stops. It goes back to the Guideline and your earlier decisions to find what was missed.
+- **When the old idea still shapes the work, your Agent proposes a new start.** You decide how much is written again. A fresh writer then works from the direction and does not see its old drafts.
+- **A fresh Sub-agent can take over at any time,** also as the writer, without a question to you. After the 200k mark, the earlier one writes a handoff only when it stops in the middle of unfinished work. Its report can tell your Agent what matters in the work and why, and your Agent decides what to pass on.
+- **When a challenger approves and you do not,** your Agent finds the difference and saves it as a lesson for the next challenger.
+- Your Meeting and Execution Agents accept an instruction of the Managing Agent, once they have checked where it comes from. They still take from you what only you can give, such as confirming an Agenda or saying OK.
+- The index links the Meeting Record and the Minutes of each Meeting, in two columns of one table.
+
+### Your files this version concerns
+
+| Your file | What differs |
+| --- | --- |
+| `01-Index.md` of each Meeting Agent | The Meetings table has a column for the Meeting Record and one for the Minutes. The Calibration adds the missing links to your existing rows. |
+| `01-Index.md` of each Execution Agent | Small guide fixes. |
+| Daily Record guide | Clearer page name. A new result after a correction or an agreed method has its check in the entry. Each instruction on a sign that `UPDATE ME` showed has its own entry. |
+
 ## 1.0.2 (2026-12-30)
 
 **After you update:** your System keeps working and your files stay as they are. This version needs no Calibration.

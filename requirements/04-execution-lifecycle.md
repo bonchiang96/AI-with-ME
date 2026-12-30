@@ -132,6 +132,7 @@ Return to the [Requirements Overview](README.md).
    The Completion Notice brings this direction to the Guideline under [Section 3.5](#3-completion-and-communication).
 
    Include ordered execution steps covering the entire Job.
+   [Sub-agents Section 4.12](guidelines/sub-agents.md#4-loops) sets how the work on a Deliverable is divided into steps.
    Preserve the authorship boundary in [Section 4.3](#4-execution-parent-and-sub-agents).
 
    Present the Plan in the Conversation, item by item.

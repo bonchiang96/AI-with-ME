@@ -39,7 +39,8 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
    It also rests on the Decisions of this Meeting about the Deliverable and the current target resources.
 2. Assign a planner Sub-agent to study these sources and prepare the Plan. Judge the Plan before you present it.
    You may prepare a small Plan yourself.
-3. The Plan lists each Deliverable item with its Sub-agents, its review and its pause points.
+3. The Plan lists each Deliverable item with its steps, its Sub-agents, its review and its pause points.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 4.2 item 2 sets how you divide the work into steps.
    A pause point is a place where Sub-agents stop for the user.
 4. Present the Plan item by item. Discuss each adjustment with the user.
 5. Record the agreed Plan as a Decision in the Meeting Record.

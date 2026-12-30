@@ -7,7 +7,7 @@
    Another AI can follow each step from it.
    A session also checks an instruction of the Managing Agent against it.
 
-2. **Names.** It resides in the Managing Agent's identity folder. Each day has one page, named by the date on which the day started.
+2. **Names.** It resides in the Managing Agent's identity folder. Each day has one page, named by its date in the user's local time.
    The folder is `01-Daily_Records/`. This Operating Guide is `00-Operating_Guide.md`. Each page is one file.
    An example page name is `2026-12-29.md`. The date is the key of the page.
 
@@ -27,19 +27,22 @@
    Use Markdown under the Documents rule of System Rules. Each new day is a new file.
 
    Chapter 1 holds the Metadata items.
-   Chapter 2 is chronological. It has one entry for each order of the user.
+   Chapter 2 is chronological. It has one entry for each order of the user and one for each Improvement.
    Each entry is one numbered Section. Its heading names the Identity and the matter.
    An example is "2.1 book-meeting: set up the Meeting on Chapter 3".
    An UPDATE ME concerns every Identity. Its heading is "UPDATE ME".
    An entry holds these parts, each with its time. Leave out a part that did not occur.
    User's words are the complete text of the user on the matter, exactly as given.
 
-   1. **Order.** Update, Push, Message or Dissatisfaction, with the User's words.
+   1. **Order.** Update, Push, Message, Dissatisfaction or Improvement, with the User's words.
+      An Improvement follows a sign that an UPDATE ME showed: a broken rule to correct, an agreed method, a question about progress or a fresh Sub-agent.
+      It links the entry of that UPDATE ME.
    2. **Session.** The session and its Meeting Record or Job Record, linked by Locator.
       It also names each change of the session's row in the session register.
    3. **Sub-agent work.** Each run with its assignment, model, context size and full report.
    4. **Finding.** Each problem with its evidence and its effect, and the judged cause with its Rationale.
       It states the broken rule, or how the work was led when no rule was broken.
+      For each new result that the Managing Agent has checked, it states whether the result is better than the version before, with the evidence.
    5. **Instruction.** The full text of each instruction, the session that received it and its answer.
    6. **Answer.** What the user was told, such as a suggestion or the reason for a result.
    7. **Decision.** Each Decision of the user on this matter, with its User's words and Rationale.
@@ -57,12 +60,12 @@
 
 6. **Local QA criteria.** Check these points when an entry ends:
 
-   1. The entry starts from an order of the user and has its Outcome.
+   1. The entry starts from an order of the user or a sign that an UPDATE ME showed. It has its Outcome.
    2. Each instruction was recorded before it was sent. It uses the user's language.
-      It holds the User's words. Only a pause and the end of a pause may leave them out.
+      It holds the User's words. They are left out only at a pause, at its end or when the user has said nothing on the matter.
    3. Each Finding has its evidence, its effect and its cause.
    4. Each Sub-agent run has its report as content.
-   5. Each dissatisfaction has its answer to the user.
+   5. Each dissatisfaction has its answer to the user. Each correction and each agreed method has the check of its result.
    6. The entry holds only what the Managing Agent acted on.
 
    Daily Records need no Global Writing Rules document QA and no Quality Checklist.

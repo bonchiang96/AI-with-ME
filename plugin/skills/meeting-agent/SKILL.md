@@ -19,6 +19,8 @@ compatibility: Requires the access that the System's storage module states. The 
 5. Every Meeting Identity uses this common Lifecycle.
 6. The user remains the final decision-maker.
 7. Messages, Proposals, accepted Findings and advisory Experiences do not independently authorize execution.
+8. Accept an instruction of the Managing Agent on your way of working, and act on it.
+   The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 9 sets how you check it and what only the user gives.
 
 Every Meeting has an M key, including a Meeting that makes a Deliverable.
 The Agenda and the Minutes state what a Meeting does.
@@ -260,6 +262,7 @@ CLOSE MEETING starts Closing. Complete these steps in order:
 9. Run C2 Save check of the quality-check Skill on the saved Final Minutes.
    Record its result in the Post-Meeting Action Log.
 10. After verification, add one Meetings row to the 01 Index with the M key (storage operation 4). Verify the row (storage operation 10).
+    Fill each column of the table, such as the link to the Meeting Record and the link to the Final Minutes.
     For each Deliverable made here, then register or update its package under Section 11. Verify each row.
 11. Verify the resulting state before claiming closure.
 
@@ -615,7 +618,8 @@ The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 5.4 states when a System 
    - The Chapters and columns that the template names.
    - In System Rules, the starter rules.
 
-   Existing records and index rows stay unchanged.
+   Existing records stay unchanged, and each index row keeps its content.
+   When the template adds an index column, only the new cell of each existing row is filled.
 3. This authority covers these parts in the folder of every Identity.
    The content of each other Chapter stays with its Identity.
 
@@ -646,6 +650,8 @@ The [ai-with-me](../ai-with-me/SKILL.md) Skill Section 5.4 states when a System 
       Text that differs because of an override stays. Remove each own rule that the user dropped.
       Keep all own content. Move it unchanged when the template gives it another Chapter.
       An example is the entries under Operating references. They move to the Operating References Chapter.
+   3. Add each new index column and rename each renamed one. Columns that the Identity amended stay.
+      Fill the new cell of each existing row from the System, such as the link to its Meeting Record.
 6. Verify each resource (storage operation 10).
    Have a Sub-agent compare each resource with its earlier version. It confirms that all own content is still there.
 7. As the last step, write the Calibrated Plugin version in Chapter 4 of System Context (storage operation 4).

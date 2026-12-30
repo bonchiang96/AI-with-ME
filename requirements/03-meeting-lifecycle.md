@@ -263,7 +263,7 @@ Return to the [Requirements Overview](README.md).
    A reader opens the Meeting Record only when the Final Minutes hold no answer.
 
 4. **Indexed closure.** After the Final Minutes are verified, add one Meetings row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox).
-   The row uses the M key.
+   The row uses the M key. It links the Meeting Record and the Final Minutes in two columns.
 
    For each Deliverable made in the Meeting, then register or update its package.
    Verify each row.
