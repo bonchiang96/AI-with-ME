@@ -40,10 +40,12 @@ Return to the [Requirements Overview](README.md).
    It has no index and no inbox. No Identity sends it an inbox message.
    When a Calibration of a GitHub System starts below version 1.0.0, the General Meeting Agent tells the user once that the Role is available.
 
-5. **Day.** The user starts a new Conversation with the Managing Agent each day.
-   A day lasts until the user stops working, also after midnight.
-   When the user returns on a later date after a break of several hours, the Agent asks for a new Conversation.
-   A second Conversation on the same day reads and continues the page of that day.
+5. **Day.** The user keeps one Conversation with the Managing Agent for all days.
+   The Agent never asks for a new Conversation because of a new day.
+   A day is one date in the user's local time. The first order of a new date opens a new page in the Daily Record.
+   When the page of that date exists, the Agent continues it.
+   An entry stays on the page where it started, also after the date changes.
+   The Agent may read the pages of earlier days at any time.
 
 6. **User's words.** In the work of the Managing Agent, the User's words are the complete text of the user on the matter, exactly as given.
    This holds for the Daily Record, each Prompt and each instruction.
@@ -281,8 +283,8 @@ Return to the [Requirements Overview](README.md).
 
    Rationale: the work is to read much, find the main points and compare them with the rules. A lower model is faster and costs less.
 
-2. **Daily Record.** The Daily Record is the record of the Managing Agent's work. Each day has one page, named by the date on which the day started.
-   The page is opened at the first action of the day. It needs no close and no index row.
+2. **Daily Record.** The Daily Record is the record of the Managing Agent's work. Each day has one page, named by its date.
+   The page needs no close and no index row.
 
    The page has one entry for each order. The Agent records each part when it happens:
 
@@ -301,7 +303,7 @@ Return to the [Requirements Overview](README.md).
    - Every other order: when the user has been told its result.
 
    An entry also ends when the user drops its matter.
-   The Outcome stands in the entry itself, also on the page of an earlier day.
+   The Outcome stands in the entry itself.
    Rationale: a finished Agenda that nobody opens has no active record. Only the open entry still shows it.
 
 3. **Learning.** The Managing Agent routes each Learning Candidate about its own work under [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) when the entry is finished.

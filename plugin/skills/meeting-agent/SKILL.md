@@ -487,7 +487,7 @@ In a Google Drive System, that record can stay in the workspace of its Identity 
      - 00 Identity Context from the [Identity Context template](../../templates/identity-context.md).
      - 01 Daily Records from the [Daily Records template](../../templates/daily-records.md).
    - It has no index and no inbox.
-3. After the setup, tell the user to start a new Conversation with it each day.
+3. After the setup, tell the user to start one Conversation with it and to keep using that Conversation every day.
 
 ## 14. Governance refinement
 

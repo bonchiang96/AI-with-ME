@@ -196,7 +196,7 @@ Return to the [Requirements Overview](README.md).
    A key is claimed when its entry page is on `main`.
    When the entry-page push is rejected and `origin/main` already holds a page with that key, a Meeting or a Job meets an active record.
    A Service Job takes the next key.
-   The key of a Daily Record is the date on which its day started. When its page exists, the Managing Agent continues it.
+   The key of a Daily Record is its date in the user's local time. When its page exists, the Managing Agent continues it.
    It has no closed state.
    The pages of several Identities are listed and read from `origin/main`, without adding their folders to the checkout.
    The commit history gives the time of the last change of a page.

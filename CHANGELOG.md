@@ -4,6 +4,15 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.0.2 (2026-12-30)
+
+**After you update:** your System keeps working and your files stay as they are. This version needs no Calibration.
+
+### Changed
+
+- You keep one conversation with your Managing Agent. It no longer asks you to start a new one each day.
+- The Managing Agent starts a new page in its Daily Record on each new date, by your local time. It can read the pages of earlier days at any time.
+
 ## 1.0.1 (2026-12-29)
 
 **After you update:** your System keeps working and your files stay as they are. This version needs no Calibration.

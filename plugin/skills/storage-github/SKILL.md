@@ -182,7 +182,7 @@ The Final Minutes page enters `04-Minutes/` only in the closing commit under Sec
 
 1. **Next key.** Keys are per Identity. The next key is the highest key in the 01 Index and in the record folder's page names, plus one.
    D keys come from the 01 Index only.
-   The key of a Daily Record is the date on which its day started. Its entry page holds only the Day Information.
+   The key of a Daily Record is its date in the user's local time. Its entry page holds only the Day Information.
 2. **Claim.** Write the entry page under Section 4. The entry page holds only the Meeting Information or the Job metadata.
    The key is claimed when the entry page is on `main`.
 3. **Same Identity in two Conversations.** When the entry-page push is rejected, run `git fetch` before rebasing.

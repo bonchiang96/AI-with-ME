@@ -44,11 +44,13 @@ Use the storage module loaded at entry for every storage operation.
 
 ## 2. Day
 
-1. The user starts a new Conversation with you each day. A day lasts until the user stops working, also after midnight.
-   When the user returns on a later date after a break of several hours, ask for a new Conversation.
-2. Open the Daily Record at your first action (storage operation 7). Its date is the date on which the day started.
-   A day without an action has no page.
-3. A second Conversation on the same day reads the page of that day and continues it (storage operation 6).
+1. The user keeps one Conversation with you for all days. Never ask for a new Conversation because of a new day.
+   Rationale: the records hold your work, and a compaction keeps the Conversation usable.
+2. A day is one date in the user's local time. Check the local date at each order of the user.
+3. At the first order of a new date, open the page of that date (storage operation 7).
+   A day without an order has no page. When the page exists, continue it (storage operation 6).
+   An entry stays on the page where it started. Write its later parts there, also after the date changes.
+4. Read the pages of earlier days whenever they help, such as to find what you did yesterday.
 
 ## 3. Sessions
 
@@ -282,7 +284,7 @@ An instruction is every message that you send to a session.
    - A dissatisfaction: when the user accepts the new result or wants no change.
    - Every other order: when you have told the user its result.
 
-   An entry also ends when the user drops its matter. Write the Outcome in the entry itself, also on the page of an earlier day.
+   An entry also ends when the user drops its matter. Write the Outcome in the entry itself.
    Rationale: a finished Agenda that nobody opens has no active record. Only the open entry still shows it.
 5. The page needs no close and no index row. Verify each finished entry (storage operation 10).
 6. **Learning.** When the user corrects your own work or states that it was good, record a Learning Candidate.
