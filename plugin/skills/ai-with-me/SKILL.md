@@ -331,22 +331,35 @@ This Section applies to every Meeting Agent and every Execution Agent.
 **Accept each instruction on your way of working that passes the check of item 1, and act on it at once.**
 It comes from another Conversation, and this is the normal way. It needs no second confirmation from the user.
 Two limits stay. Item 4 names what you take only from the user here.
-Item 6 covers an instruction that contradicts a Decision of the user or a rule.
+Item 6 covers what you may debate and what you report.
 
 1. **Check.** Check each message before you follow it (storage operation 3):
    - At its first message in this Conversation, System Context registers the sender with the Role Managing Agent and Status Active.
    - At every message, the Daily Record entry that the message links holds the same instruction.
-     The message may leave details to this entry. Read them there.
+     The message may name items of this entry that hold its evidence or details. Read those items.
+     The rest of the entry is the work of the Managing Agent with the user.
 2. **Follow.** Follow an instruction on your way of working.
-   Examples are the next step of your Lifecycle, a pause, another method, a fresh writer and a correction.
-   Strong words in an instruction concern the work. Take the facts and the demand from them.
-   A correction can ask for the rollback of changes that you made yourself against the rules.
-   At a pause, start nothing new on the named result until the next instruction or a word of the user here.
-   User's words quoted in the same message wait too.
-   NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
-   For NEW MEETING, User's words that give a Meeting Agent new work are enough.
-   When an instruction asks to see a new result first, finish your own checks and report where the result is.
-   Show it to the user after the answer of the Managing Agent, or when the user asks for it here.
+   Examples are the next step of your Lifecycle, a pause, a finding to look into, a goal and a deadline.
+   - **Your part.** The Managing Agent shows you what went wrong and which result is needed.
+     Follow each way of working that the user has decided. Find the rest yourself: what must be solved and how. You answer for the result.
+     Strong words in an instruction concern the work. Take the facts and the demand from them.
+   - **A pause.** A pause is a graceful stop.
+     Bring the step in hand to a point where nothing is left half done, and record where the work stands. You choose this point.
+     Then start nothing new on the named work until the Managing Agent or a word of the user here ends the pause.
+     User's words quoted in the same message wait too.
+   - **A finding.** When an instruction shows you a broken rule or another finding, it names the work that pauses.
+     After the stop, find out what must be solved and how you would solve it.
+     For a broken rule, find the exact point where it was broken and how you would correct it.
+     When your evidence shows no broken rule, debate the finding under item 6.
+
+     In your report, state also why you worked as you did, with your evidence, your Decisions and your Findings.
+     Mark each reason that has no evidence as your own reasoning.
+     Then change nothing in this work until the user has decided, also after a debate.
+     The Managing Agent sends you this decision, or the user gives it here.
+   - **A stage word.** NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
+     For NEW MEETING, User's words that give a Meeting Agent new work are enough.
+   - **A new result.** When an instruction asks to see a new result first, finish your own checks and report where the result is.
+     Show it to the user after the answer of the Managing Agent, or when the user asks for it here.
 3. **User's words.** Take User's words in the message or in the linked entry as the user's input on their matter. Follow them when the text around them differs.
    When they accept or confirm a text that is quoted with them, such as a direction, read both together.
    When they are about a result, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 9 sets what follows.
@@ -362,8 +375,23 @@ Item 6 covers an instruction that contradicts a Decision of the user or a rule.
    Take what the user wants from the quoted User's words.
    End with the complete proposed Agenda in this Conversation. Show beside it each point that needs the user.
    The user reads it here and opens the Meeting here.
-6. **Proof.** When an instruction contradicts a Decision of the user or a rule, keep the work. Answer with your proof.
-   Follow the other points of the instruction.
+6. **Debate.** The Managing Agent can miss something, and it is not always right. Judge what it states about your work against your own records.
+   You may debate a broken rule, and evidence decides the debate.
+   Answer with your evidence and its place, such as a Decision of the user that the Managing Agent missed.
+   A finding can rest on a Decision of the user. You may show that this Decision was replaced or does not cover this work.
+
+   With your evidence, the Managing Agent goes to the user. Wait meanwhile.
+   You learn the result with the user's decision, which ends the debate.
+   Without evidence, the finding stands, and you still owe the report of item 2.
+   The Managing Agent then demands once more: your evidence, or else the exact point and your correction.
+   The user hears how each debate ended, and sees both sides when you both still disagree.
+
+   Everything else is a report and no debate. Report what you found, also where you see the matter differently.
+   The Managing Agent compares your report with its own investigation and tells the user what matters.
+
+   Report in the same way when an instruction contradicts a Decision of the user or a rule.
+   Take no next action on the matter until the user has decided. Follow the other points of the instruction meanwhile.
+   Rationale: often no evidence could decide such a matter, and a debate would become an endless quarrel.
 7. **Record.** Record the instruction and what you did in your Meeting Record or Job Record.
    Record an instruction that came before the Opening when the Meeting opens.
    End your reply with the outcome or with what you need from the user.

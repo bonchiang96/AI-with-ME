@@ -199,7 +199,7 @@ The Requirements consist of this Overview and the files below. Each file links b
 7. [Environments and Acceptance](07-environments-and-acceptance.md) — Execution environments, hybrid local working, Deliverable storage, result return, governed changes and baseline acceptance.
 8. [Service Lifecycle](08-service-lifecycle.md) — Service Agent setup, the run from intake to recording, the run log and the Job Record.
 9. [System Storage](09-system-storage.md) — The storage choice, discovery, the storage operations and modules, Google Drive storage and GitHub storage.
-10. [Managing Lifecycle](10-managing-lifecycle.md) — The Managing Agent: sessions and authority, progress, push and message, closing, the investigation of a dissatisfaction, the check of the next result, a stuck session, the signs and methods and the Daily Record.
+10. [Managing Lifecycle](10-managing-lifecycle.md) — The Managing Agent: how it leads, sessions and authority, progress, push and message, closing, the investigation of a dissatisfaction, the check of the next result, a fault that returns, the signs and the Daily Record.
 11. [Book Development Workflow](workflows/book-development.md) — The standard Workflow for one Book from foundation to Language Editions.
 12. [Business Document Development Workflow](workflows/business-document-development.md) — The standard Workflow for business documents from brief to Stable version.
 13. [PROFIT + A Framework](workflows/profit-a.md) — The reusable Framework for defining AI tasks and Prompts.

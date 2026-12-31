@@ -4,6 +4,30 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.2.0 (2027-01-01)
+
+**After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.
+
+### Changed
+
+- **Your Managing Agent leads as a managing director.** It shows a session the evidence. It says what went wrong and sets a goal and a deadline. The session finds what to solve and how, and answers for the result.
+- **One question decides whom it goes to first:** did the session break a rule, with no evidence that you wanted it this way? If yes, it takes the evidence straight to the session and tells you. If no, it shows you the evidence and discusses it with you first. When you say to wait, everything waits, a broken rule too.
+- **The work that a finding concerns pauses, with or without a broken rule.** The session stops gracefully, with nothing left half done, and changes nothing in it yet. It finds out what must be solved and how, and reports this with its reasoning and evidence. You then decide how the work continues. When the session has already corrected a broken rule itself, that rule needs no pause, and you hear it in one line.
+- **You hear what two independent views show.** When no rule was broken, the Managing Agent compares the session's report with its own investigation. It tells you what matters for your problem: what both found alike and where they differ.
+- **The rules have four layers:** the Deliverable Guideline, the Knowledge Bases, System Rules and the Plugin. A Decision of yours can count too, also when it stands only in a Meeting Record or in Minutes. The Knowledge Bases are new here.
+- **A session may debate a broken rule, with evidence.** The Managing Agent can miss something. When the session is right, the Managing Agent goes straight to you and says that it was wrong. The session learns this with your decision. When the session shows no evidence, the Managing Agent demands once more: the evidence, or else the exact point of the fault and how to correct it. When both have evidence and still disagree, you see both sides. You hear how each debate ended, and the work waits until you decide.
+- **It no longer suggests a method,** to you or to the session. With you, it discusses the evidence and the result that you want. A way of working that you set still goes to the session.
+- **It tells you and the session only what the evidence shows.** It says what is still unknown and makes no guess. What the session reads in the Daily Record follows the same rule.
+- **It takes the same fault to a session at most twice.** The second time, it shows the session the evidence of both times and demands more. When no rule was broken, it still asks you first. If the fault is there once more, it brings you the evidence, and you decide how the work continues.
+- **It no longer judges whether a new version is better.** It checks what evidence can show. Examples are whether a broken rule is corrected and whether what you asked for is there. You judge matters of taste and whether the version is good.
+- Its examples of signs are now only a reference for its own judgment.
+
+### Your files this version concerns
+
+| Your file | What differs |
+| --- | --- |
+| Daily Record guide | A Finding holds its complete evidence, so the session can read it alone. It names a cause only with proof, or states that the cause is open. It states whether it goes straight to the session or to you first, or that the session has already corrected it. A checked result states what the evidence shows, and you judge whether it is good. After a debate, the Answer states whether the finding stands, has fallen or is left to you, and why. An Answer on any other finding states what matters from the investigation and the session's report. After each report of a session on a finding, you decide how the work continues, also after a debate. An instruction leaves out your words only at the start of a pause or when you have said nothing on the matter. Each demand on a session has the check of its result, or its finding has fallen. |
+
 ## 1.1.1 (2026-12-30)
 
 **After you update:** your System keeps working and your files stay as they are. After 1.1.0, this version needs no Calibration. From an earlier version, follow the note of 1.1.0.
