@@ -36,7 +36,7 @@ These questions show whether a session used its loops well. Answer each one with
 ## 3. Examples of unused tools
 
 These examples show work whose session had not used a tool of the Plugin that it had. They help you to see this in the records.
-State it as a fact. The session chooses what it uses next.
+Sections 1.1 and 1.2 of the managing-agent Skill set where such a finding goes. The session chooses what it uses next.
 
 | What the records of the example showed | The tool that was not used |
 | --- | --- |

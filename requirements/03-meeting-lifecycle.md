@@ -217,10 +217,11 @@ Return to the [Requirements Overview](README.md).
    - Out-of-scope matters.
 
    Carry-forward is the default proposal. Discard a matter only through the user's explicit decision.
+
    General words need a list first, such as "Drop everything unfinished".
    The Meeting Agent names each matter that they would drop, and asks once.
    The list includes each matter chosen for Future Topics and the inbox message behind a matter.
-   A list that the user has already answered through the Managing Agent is enough.
+   The Meeting Agent does this also when the Managing Agent sends CLOSE MEETING. It finds these matters in its own record.
 
 2. **Final Minutes.** Compile self-contained Final Minutes under [Section 5](#5-meeting-artifacts) after completing the approved actions in [Section 4](#4-post-meeting-actions).
    Preserve essential constraints and supported outcomes.

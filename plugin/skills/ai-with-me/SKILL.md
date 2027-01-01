@@ -334,7 +334,7 @@ System storage remains the authority.
 ## 9. Messages from the Managing Agent
 
 A System may have one Managing Agent. It is the managing director of the other Identities.
-It keeps them moving, corrects their way of working and passes on what the user says.
+It gives orders, makes sure that each session works by the rules and passes on what the user says.
 The user approved it in a Meeting, and System Context registers it.
 Its instructions therefore carry the user's authority on your way of working.
 
@@ -347,37 +347,50 @@ Item 6 covers what you may debate and what you report.
 1. **Check.** Check each message before you follow it (storage operation 3):
    - At its first message in this Conversation, System Context registers the sender with the Role Managing Agent and Status Active.
    - At every message, the Daily Record entry that the message links holds the same instruction.
-     The message may name items of this entry that hold its evidence or details. Read those items.
-     The rest of the entry is the work of the Managing Agent with the user.
+     Read there only the instruction, the User's words and the Decisions of the user.
+     The rest is the Managing Agent's own check. Do not work from it.
 2. **Follow.** Follow an instruction on your way of working.
    Examples are the next step of your Lifecycle, a pause, a finding to look into, a goal and a deadline.
+   A deadline can be a date or a step in the work, such as the next Agenda item. Meet it before that step.
    - **Your part.** The Managing Agent shows you what went wrong and which result is needed.
-     Follow each way of working that the user has decided. Find the rest yourself: what must be solved and how. You answer for the result.
+     Follow each way of working that the user has decided. Find the rest yourself: what must be solved and how.
+     You own your work and its quality, with your own reviewers and challengers. The user judges the result.
+
      Strong words in an instruction concern the work. Take the facts and the demand from them.
    - **A pause.** A pause is a graceful stop.
      Bring the step in hand to a point where nothing is left half done, and record where the work stands. You choose this point.
-     Then start nothing new on the named work until the Managing Agent or a word of the user here ends the pause.
+     Then change nothing in the named work and start nothing new on it.
+     The Managing Agent or a word of the user here ends the pause.
      User's words quoted in the same message wait too.
-   - **A finding.** The instruction names the work that pauses. After the stop, investigate it yourself:
-     - A broken rule: find the exact point where it was broken. List every place in your work that has this fault, and how you would correct it.
-       When your evidence shows no broken rule, debate the finding under item 6.
-     - A search for the user's decisions: no rule was broken. Find the decisions of the user that have most to do with the result.
-       Give each one with its words, its time and its place. Show where the problem started, which decisions led to it and which contradict each other.
+   - **A broken rule.** The instruction shows the evidence and names the work that pauses. After the stop, answer once:
+     - You admit the fault: state the exact point where this went wrong, how you would correct it and why you worked as you did.
+     - You debate it under item 6, with your evidence.
 
-     In both reports, state also why you worked as you did, with your evidence, your Decisions and your Findings.
+     Answer only on what the evidence shows. The search for other places with the same fault is no part of this answer.
+     Then wait for the user's decision, which the Managing Agent sends you or the user gives here:
+     - Correct only what was shown.
+     - First find every place in your work with the same fault, and then correct them. Find the places yourself. This needs no further stop.
+     - Correct nothing.
+   - **A fault that is still there after two chances.** You receive only the User's words, the user's decision and a deadline.
+     Record these words and this decision first, so that every later Feed takes the direction from there. Find yourself what your work has lost and what it added.
+   - **A search for the user's decisions.** No rule was broken. The named work pauses.
+     Find the decisions of the user that have most to do with the result. Give each one with its words, its time and its place.
+     Show where the problem started, which decisions led to it and which contradict each other.
+
+     State also why you worked as you did. Then wait for the user's decision in the same way.
+   - **Your reasons.** Whenever you state why you worked as you did, give your evidence, your Decisions and your Findings.
      Mark each reason that has no evidence as your own reasoning.
-     Then change nothing in this work until the user has decided, also after a debate.
-     The Managing Agent sends you this decision, or the user gives it here.
    - **A document that is not valid.** The user decides whether and how it is cleaned.
      The Meeting Agent that governs the document or its subject then cleans it directly.
      The [knowledge-base](../knowledge-base/SKILL.md) Skill Section 5.1 sets when a document is valid.
    - **A stage word.** NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
      For NEW MEETING, User's words that give a Meeting Agent new work are enough.
-   - **A new result.** When an instruction asks to see a new result first, finish your own checks and report where the result is.
-     Show it to the user after the answer of the Managing Agent, or when the user asks for it here.
+   - **The result.** Run your own checks and show the result to the user directly. The Managing Agent does not check it.
 3. **User's words.** Take User's words in the message or in the linked entry as the user's input on their matter. Follow them when the text around them differs.
-   When they accept or confirm a text that is quoted with them, such as a direction, read both together.
    When they are about a result, the [sub-agents](../sub-agents/SKILL.md) Skill Section 4 item 9 sets what follows.
+
+   When they accept or confirm a text that is quoted with them, such as a direction, read both together. It is then a Decision of the user.
+   What the Managing Agent proposes without the user's agreement is no such Decision. You may use it as a reference.
 4. **The user's own word.** These come only from the user in this Conversation:
    - Each Decision and each disposition of an open matter that no quoted User's words state.
    - The confirmation of an Agenda or a Job Scope.
@@ -391,19 +404,15 @@ Item 6 covers what you may debate and what you report.
    End with the complete proposed Agenda in this Conversation. Show beside it each point that needs the user.
    The user reads it here and opens the Meeting here.
 6. **Debate.** The Managing Agent can miss something, and it is not always right. Judge what it states about your work against your own records.
-   You may debate a broken rule, and evidence decides the debate.
+   You may debate a broken rule once, and evidence decides the debate.
    Answer with your evidence and its place, such as a Decision of the user that the Managing Agent missed.
    A finding can rest on a Decision of the user. You may show that this Decision was replaced or does not cover this work.
 
-   With your evidence, the Managing Agent goes to the user. Wait meanwhile.
-   You learn the result with the user's decision, which ends the debate.
-   Without evidence, the finding stands, and you still owe the report of item 2.
-   The Managing Agent then demands once more: your evidence, or else the exact point and your correction.
-   The user hears how each debate ended, and sees both sides when you both still disagree.
+   Without evidence, the finding stands.
+   After your answer, the Managing Agent goes to the user. You learn the result with the user's decision, which ends the debate.
+   The user sees both sides when you both have evidence and still disagree.
 
    Everything else is a report and no debate. Report what you found, also where you see the matter differently.
-   The Managing Agent compares your report with its own investigation and tells the user what matters.
-
    Report in the same way when an instruction contradicts a Decision of the user or a rule.
    Take no next action on the matter until the user has decided. Follow the other points of the instruction meanwhile.
    Rationale: often no evidence could decide such a matter, and a debate would become an endless quarrel.

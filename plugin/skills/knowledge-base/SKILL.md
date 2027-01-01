@@ -132,7 +132,7 @@ Rationale: Agents judge right and wrong by these documents. A rule that the user
      The [execution-agent](../execution-agent/SKILL.md) Skill Section 11.3 defines it.
    - **Meeting Agent, after the close or between Meetings.** Enter it in Future Topics, with its User's words or their source.
    - **Execution Agent, on a matter of no Job.** Tell the user which Meeting Agent it concerns and that a Meeting there decides it.
-   - **Managing Agent.** Tell the user which Meeting Agent it concerns. On the user's order, bring it to that session.
+   - **Managing Agent.** Tell the user which Meeting Agent it concerns. On the user's order, bring to that session what the user said or agreed to.
 
    The user may ask you to write it at once. Then say that it enters through a Meeting, and handle it in this way.
 

@@ -243,7 +243,8 @@ CLOSE MEETING starts Closing. Complete these steps in order:
    Propose carry-forward by default. Discard a matter only by the user's explicit decision.
    General words need a list first, such as "Drop everything unfinished". Name each matter that they would drop, and ask once.
    Include each matter chosen for Future Topics and the inbox message behind a matter.
-   A list that the user has already answered through the Managing Agent is enough.
+
+   Do this also when the Managing Agent sends CLOSE MEETING. Find these matters in your own record.
 2. Identify authorized Handoff recipients and authoritative sources.
    Distinguish sources for reading from authorized writing destinations.
 3. Search Experiences near completion under the [knowledge-base](../knowledge-base/SKILL.md) Skill.

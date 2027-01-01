@@ -53,9 +53,12 @@ Return to the [Requirements Overview](../README.md).
       The Parent sets this for each Sub-agent Prompt, to fit the work at hand:
       1. **Result.** What the Result contains, where the Sub-agent writes it and which format it has.
          The Parent chooses the format, such as a table, code or a document with given headings and Sections.
-      2. **Report to the Parent.** What the Parent and a later reader need to know about the work.
-         The record of the work holds the report and leaves the Result out.
-         The report therefore covers everything in the Result that they need, in few words.
+      2. **Report to the Parent.** Only what the Parent wants to see, which is what the record must hold.
+         The record leaves the Result out.
+         The report therefore covers everything in the Result that the Parent and a later reader need, in few words.
+         It holds no advice that the Parent did not ask for, such as ideas for the work of another session.
+         Rationale: a Sub-agent otherwise thinks for other sessions.
+
          From the report, the Parent also knows how to read the Result. Each case differs, so these are examples only:
          - A review or a challenge: whether it approves the work, and every point by its number in one or two sentences.
            A point states what is good, or the problem with its place, its reason and whether it is serious or minor.

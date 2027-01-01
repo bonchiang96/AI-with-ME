@@ -501,7 +501,7 @@ Return to the [Requirements Overview](README.md).
    - **Job, also after it has closed.** What the user said enters the Section "Decision Changes" of the Job Record under [Execution Lifecycle Section 5.9](04-execution-lifecycle.md#5-job-record).
    - **Meeting Agent, after the close or between Meetings.** It enters Future Topics, with its User's words or their source.
    - **Execution Agent, on a matter of no Job.** The Agent tells the user which Meeting Agent it concerns and that a Meeting there decides it.
-   - **Managing Agent.** The Agent tells the user which Meeting Agent it concerns. On the user's order, it brings it to that session.
+   - **Managing Agent.** The Agent tells the user which Meeting Agent it concerns. On the user's order, it brings to that session what the user said or agreed to.
 
    When the user asks for it at once, the Agent says that it enters through a Meeting. It handles the content in this way.
 

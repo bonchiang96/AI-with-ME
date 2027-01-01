@@ -413,7 +413,8 @@ Older versions only take context.
    In one consolidation, the Parent limited the worker to the later sections. A format that a Decision changed stayed out of date.
 2. **The Sub-agent thinks out the change.** This item is a Rule for every Parent.
    It covers the first assignment, every retry and every change after user review.
-   The Parent gives the whole goal and the direction. The Sub-agent finds what to change and decides how to change it.
+   The Parent is a commander. It gives the whole goal and the direction, states what the report must hold and judges the work.
+   The Sub-agent finds what to change and decides how to change it.
    - **First assignment.** The Prompt names the materials, the goal, the hard limits and the Template.
      It points to each source, such as the Closed Minutes. It does not list the points of a source or the changes to make.
      The Sub-agent finds every relevant point in the sources itself.

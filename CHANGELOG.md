@@ -4,6 +4,33 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.4.0 (2027-01-01)
+
+**After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.
+
+### Changed
+
+- **Your Managing Agent is a commander, not a coach.** It gives orders and makes sure that each session works by the rules. It does not think, work, review or challenge for a session. Each session owns its work, and you judge the result.
+- **It no longer checks the new result.** Until now, a session showed a corrected result to the Managing Agent first. Now the session runs its own checks and shows the result to you directly. The Managing Agent only looks in the records whether the session worked by the rules. You say whether the problem is gone.
+- **A broken rule now takes four steps, with one stop.**
+  1. The Managing Agent shows the session all the evidence it has, at once. It does not first search for every place with the same fault.
+  2. The session answers once. It admits the fault, or it debates it with evidence. Until now, it also had to list every place with the same fault here, and the Managing Agent could ask a second time.
+  3. The work waits, and you decide. The session corrects only this, first finds every place with the same fault, or corrects nothing.
+  4. The work continues as you decided.
+- **The message about a broken rule no longer says what the session did well.** You still hear what speaks for the session.
+- **A session no longer reads the Managing Agent's findings.** The message itself holds the evidence of a broken rule. What else the Managing Agent finds about the work stays with it and you, so the session does its own thinking. It still tells a session when a proposed Agenda leaves out something you said.
+- **When the same fault is still there after two chances, the session gets only your own words, your decision and a deadline.** It finds out itself what its work has lost or added.
+- **A deadline is not always a date.** When you name no date, the matter is due before the next step in the work. This step can be the next Agenda item, Meeting, Job or chapter. The Managing Agent judges which one fits.
+- **When you close a Meeting through the Managing Agent, the session shows you what is unfinished.** Until now, the Managing Agent made this list and asked you first. Now it passes on your words, and you find the list in the session. Nothing is dropped unless you say so.
+- **A proposal of the Managing Agent that you agree to is your decision.** It stands in the Daily Record, and the sessions follow it. What you have not agreed to stays its own idea, and a session may use it only as a reference.
+- **A Sub-agent reports only what your Agent wants to see and record.** It adds no advice that nobody asked for. This holds for every Agent.
+
+### Your files this version concerns
+
+| Your file | What differs |
+| --- | --- |
+| Daily Record guide | No session works from a Finding. The instruction itself holds all evidence of a broken rule. The entry states whether the session then worked by the rules, and no longer holds a check of the new result. |
+
 ## 1.3.0 (2027-01-01)
 
 **After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one. Your older Guidelines and Knowledge Bases also stay as they are. When one of them causes a problem, you decide how it is cleaned. A Meeting or a Job that is already open keeps its record as it is, and the next one follows the new version.

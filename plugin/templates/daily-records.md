@@ -42,20 +42,22 @@
       It also names each change of the session's row in the session register.
    3. **Sub-agent work.** Each run with its assignment, model, context size and report.
    4. **Finding.** Each problem with its complete evidence and its effect, and which session answers for it.
-      The session reads this item without the Sub-agent report.
+      No session works from it.
       It states where the problem lies: a broken rule, a document that is not valid or the user's decisions.
-      While a broken rule stands, any other problem has only its facts here.
+      While a broken rule stands, any other problem has only its facts from the records here. Its reason stays open.
+
       When none of them explains the problem, it states what was looked at and what is still open.
       It names a cause only with the evidence that proves it. Otherwise it states that the cause is open.
       For a broken rule, it states whether it goes to the session or that the session has already corrected it.
 
-      For each new result that the Managing Agent has checked, it states what the evidence shows.
-      This covers whether the fault is gone and whether what the user asked for is there, as far as evidence can show it.
-      The user judges the rest, also whether the result is good.
+      After the user's decision, it states whether the session then worked by the rules, as its records show.
+      The user judges the result.
    5. **Instruction.** The full text of each instruction, the session that received it and its answer.
+      For a broken rule, the instruction itself holds all evidence of it.
    6. **Answer.** What the user was told, such as a suggestion or the reason for a result.
-      After a session has reported on a finding, it states what came out. Part 7 then holds what the user decided to do next.
+      After a session has answered a finding, it states what came out. Part 7 then holds what the user decided to do next.
       After a debate, it states whether the finding stands, has fallen or is left to the user, and why.
+
       For the user's decisions, it states which ones have most to do with the result, where the problem started and which contradict each other.
       This covers what the investigation and the session's report found alike and where they differ. A reason of the session is marked as its own.
    7. **Decision.** Each Decision of the user on this matter, with its User's words and Rationale.
@@ -86,7 +88,7 @@
    5. Each dissatisfaction has its answer to the user.
       When a finding paused work, the user decided how this work continues or dropped the matter.
       Each Decision of the user has an explicit approval or the user's own statement.
-      Each demand on a session has the check of its result, or its finding has fallen.
+      For each demand on a session, the entry states whether the session kept to it, or that its finding has fallen.
    6. The entry holds only what the Managing Agent acted on.
 
    Daily Records need no Global Writing Rules document QA and no Quality Checklist.
