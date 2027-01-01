@@ -154,18 +154,25 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
    A user's example, imagined situation or thinking aloud is not a Decision.
    When the Agent cannot tell whether a statement is a Decision, ask the user.
 
-   A Sub-agent report needs no user acceptance. In every Meeting, record its Findings when the report arrives.
-   An example is the report of a research Sub-agent. For Deliverable work, Section 16.2 also applies.
-4. Keep what you look up yourself, your exploratory analysis and unapproved proposals in the Conversation.
-   Record a Finding from them when the user accepts it.
+   What comes from an Agent alone may enter the record too, without user acceptance:
+   - Every Sub-agent report enters with what you decided from it, under the [sub-agents](../sub-agents/SKILL.md) Skill Section 6 items 7 and 8.
+   - Judge yourself whether anything else is worth recording, such as a fact that you looked up or a proposal.
+     Record it with its source. Leave the rest in the Conversation.
+
+   Rationale: the record otherwise becomes too long.
+4. Mark each Finding, each Decision and each Learning Candidate under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2 item 10.
+   When later work should rest on a fact that an Agent found, tell the user what it is and its source.
+   Ask whether it is right, under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 5.1.
+   A lesson that you concluded yourself follows Section 11.3 of that Skill.
 5. An accepted Finding does not approve an option.
 6. Each Finding keeps its confirmed observation, evidence, Scope and limitations.
 7. Each material Decision keeps its User's words under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
    It also keeps its supported Rationale, Design Intent, Assumptions, Conditions, Qualifications and material trade-offs.
 8. A Rationale may hold the Agent's own reasoning.
+   Mark each part under item 7 that you add after the user agreed as "Agent's own".
    When the Agent is unsure whether a Rationale or a point matches the user's meaning, ask the user.
 9. Record each Finding and each Decision in the Meeting Record as soon as it arises (storage operation 4).
-   This includes those from a Sub-agent report and from side talk.
+   This includes those from side talk.
    At the end of each Agenda item, verify that every accepted outcome is in the Meeting Record (storage operation 10).
    Rationale: after a compaction, content without a record is lost.
 10. Record each user correction or stated success as a Learning Candidate in the Meeting Record when it happens.
@@ -178,6 +185,7 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
     A Deliverable in System storage lives in the 05 Deliverables of this Identity's folder, under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.4.
 12. When the Meeting decides a Deliverable, discuss its Deliverable Guideline content in this Meeting.
     The Meeting Record then holds everything the Guideline needs.
+    The knowledge-base Skill Section 5.1 sets what may enter the Guideline.
     Propose the Guideline arrangement under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 12.4. The user confirms it.
 13. Agree with the user who executes each Deliverable: an Execution Identity or this Meeting Agent.
 14. When this Meeting Agent executes, the Guideline content may set the Execution arrangement:
@@ -195,7 +203,7 @@ At NEW MEETING, you may propose to collect information about the Scope with the 
     - When the Guideline exists, this Meeting makes or changes the Deliverable.
       Record each change that affects the Guideline as a Decision of this Meeting.
       The Deliverable follows the latest Decisions.
-      After close, Section 10 step 1 edits these Decisions into the Guideline or a Knowledge Base.
+      After close, Section 10 step 1 edits those that the user made or approved into the Guideline or a Knowledge Base.
     - When no Guideline exists, this Meeting discusses the Guideline content under item 12.
       Section 10 step 1 creates the Guideline after close. A later Meeting makes the Deliverable.
 16. Before the writing of each text Deliverable starts, agree its direction with the user. The direction has three parts:
@@ -239,21 +247,31 @@ CLOSE MEETING starts Closing. Complete these steps in order:
 2. Identify authorized Handoff recipients and authoritative sources.
    Distinguish sources for reading from authorized writing destinations.
 3. Search Experiences near completion under the [knowledge-base](../knowledge-base/SKILL.md) Skill.
+   Then show the user in one list each Experience that helps every Identity.
+   Ask the question of Section 11.3 item 3 of that Skill.
+   Show no other lesson, because you consolidate your own Identity Context yourself.
+   The close does not wait for an answer. An answer after the Final Minutes waits for the next Meeting.
 4. Perform every approved Post-Meeting Action that this Identity owns.
    Record each actual outcome in the Meeting Record Post-Meeting Action Log.
 5. Compile self-contained Final Minutes as a new page of 04 Minutes.
    Draft them where storage operation 4 writes the Final Minutes draft.
    Use the [Minutes template](../../templates/minutes.md). Write in Strict Mode under the Global Writing Rules.
+   The Final Minutes hold only what has the user's agreement and what was done.
+   What was done is a fact of the work, such as which Deliverable was finished, where it is and whether it was checked.
+   Leave out what comes from an Agent alone, also a part of a Decision or a lesson that is marked "Agent's own".
+   Its place is the Meeting Record, which the Minutes link.
+   Rationale: consolidation reads the Minutes, so nothing of an Agent's own can pass into a Knowledge Base or a Guideline.
+
    Include these items:
    - The Handoff Plan.
    - Each agreed Deliverable storage place.
    - The full Guideline content for each Deliverable this Meeting decided.
    - For each Deliverable this Meeting decided: the executor and any Execution arrangement.
    - For Deliverable work in this Meeting: the agreed Plan, each accepted Deliverable, each review Decision and the Stable Decision.
-   - For each loop, from its round table: the main problems, what changed for them, and each defended point with its reason.
+   - The checks that ran on each Deliverable, with their results.
+   - The user's judgments on a Deliverable under the knowledge-base Skill Section 12.2 item 8, and each lesson that the user has agreed to.
 
    When a later Meeting makes a Deliverable decided here, the Handoff Plan names its Future Topic as the Handoff.
-   Identify material gaps without speculation.
 6. Record the actual Closing Time in the Minutes and the Meeting Record.
    Use the user's local date, time and time-zone abbreviation in the System Rules date and time format.
 7. Run C1 Writing checking of the [quality-check](../quality-check/SKILL.md) Skill on the Final Minutes in their final version.
@@ -287,9 +305,15 @@ Complete these steps in order:
    Write it from the Closed Minutes in its agreed place under the knowledge-base Skill Section 12.4 (storage operation 4).
 
    Consolidate each other affected Deliverable Guideline in the same step.
-   Each Decision of this Meeting that affects a Guideline reaches it in this step.
+   This covers each Decision and each Finding in the Closed Minutes that affects a Guideline.
+   It also covers the user's judgments on a Deliverable under the knowledge-base Skill Section 12.2 item 8.
+
+   In the same step, write each Experience that the Closed Minutes hold for every Identity into the general Knowledge Base.
+
+   What the user says after closure is not in the Closed Minutes. Record it in the Post-Meeting Action Log.
+   When it could change a Knowledge Base or a Guideline, enter it in Future Topics. The next Meeting decides it.
 2. Capture Experience once for the full Lifecycle under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
-   Consolidate the contributions to the general Knowledge Base and to each Deliverable Guideline in this step.
+   It writes only into your own Identity Context, in step 3.
 3. Update Identity Context in one step covering every Chapter that has content (storage operation 4):
    1. Future Topics: confirmed carry-forward topics, each with a Topic Name, a short Description and a precise source reference.
       Include each matter recorded for Future Topics at Section 6 item 7.
@@ -298,7 +322,7 @@ Complete these steps in order:
       This Future Topic hands the Deliverable work to a later Meeting.
       After the Future Topics are saved, delete each inbox row whose matter they now hold (storage operation 5).
    2. Working Group: peer Identities, Handoff pairings and collaboration patterns from this Meeting.
-   3. Important Learning: Identity-level Experiences routed in step 2.
+   3. Important Learning: the Experiences that step 2 routed there, consolidated with what it already holds.
    4. Important Things or High-Priority Items: what the Closed Minutes confirm as important within the Scope.
    5. Operating References: each reference that this Meeting added, changed or ended.
 4. Clean the Meeting's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
@@ -355,18 +379,22 @@ In Book and Business Document Workflows, apply this rule after user review:
 
 Assessment alone does not authorize an edit.
 
-### 12.1 Execution user review
+### 12.1 Decision Changes and lessons from a Job
 
-1. When a Completion Notice links a Job Record, read its edit records, their remarks and its Learning Candidates.
-2. A remark marks a change that differs from a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
-3. Propose an Agenda item to confirm with the user where each change belongs.
-   Examples are a Knowledge Base and the Deliverable Guideline.
-4. In the same Agenda item, include each Learning Candidate that helps one kind of Deliverable only.
-   It belongs in the Guideline of that Deliverable.
-5. When the notice names a text with a new direction, read the direction in the Execution Plan of the Job Record.
-   The user agreed it at PROCEED EXECUTION. Record it as a Decision in the same Agenda item.
-   It belongs in the Guideline of that Deliverable.
-6. Consolidate each change, each of these Learning Candidates and each new direction after verified closure under Section 10.
+1. A Completion Notice can ask you to handle the Section "Decision Changes" of its Job Record.
+   The [execution-agent](../execution-agent/SKILL.md) Skill Section 11.3 defines it. Propose one Agenda item on its entries.
+   When a Job Record of an older version has no such Section, take these points from its edit records and Learning Candidates.
+2. Investigate each entry on work of this Identity, and each entry that the notice points to, before you discuss it.
+   Read the earlier decision where it stands, what the user said in the Job Record and the impacted parts of the Deliverable.
+   Find what else the change affects. Work out how to handle it.
+3. Show the user all entries in one list, each with what the user already said and your proposal.
+   The user decides each entry, and one answer can cover the whole list. Ask only what the user's words leave open.
+   An example is whether a change replaces the earlier decision or holds only for this version.
+4. Record each answer as a Decision. What holds only for this version stays out of the Guideline, also the lesson about it.
+   The Final Minutes carry these Decisions to Section 10. Route them yourself under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 7.
+5. A Completion Notice can also point to a lesson in the Job Record that helps every Identity.
+   Read it there. Propose an Agenda item for it, together with any Decision Changes of the same Job.
+   Show the user the problem and the lesson. Ask the question of the knowledge-base Skill Section 11.3 item 3.
 
 ## 13. Identity definition and setup
 
@@ -525,7 +553,7 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
 3. The Parent is this Meeting Agent. The Parent assigns Sub-agents inside the Agenda item.
    The [sub-agents](../sub-agents/SKILL.md) Skill governs these Sub-agents.
    It covers context size, models, the loops, who edits a draft and the loop maximum.
-   It also covers the Feed and the record of each round and the instruction detail.
+   It also covers the Feed of each round, what the record holds of each Sub-agent and the instruction detail.
 
    The Parent gives each Sub-agent the goal and the direction.
    The Sub-agent thinks out the change under Section 7 item 2 of that Skill.
@@ -538,19 +566,12 @@ When an arrangement is undecided, keep it visible to the user as undecided. Do n
 ### 16.2 Record
 
 1. Deliverable work in a Meeting has no Job Record. The Meeting Record of this Meeting is its record.
-2. The Parent records every Sub-agent report in the Meeting Record when it arrives.
-   The Deliverable or the working folder holds the content of each worker's Result.
-   Record each as a Finding, a Decision or an Action, inside its Agenda item.
-   Record them without user acceptance. Section 7 item 3 covers the user's own Findings and Decisions.
-3. Record the report content itself: the full report or the parts you choose.
-   An example is a table of the reviewed items.
-   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
-   A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
-4. Record the agreed Plan as a Decision.
-5. Record the user's input at each pause point as a Decision.
-6. Sub-agents do not modify the Meeting Record.
-7. Record Learning Candidates in the Meeting Record.
-8. The Sub-agents' working files stay in this Meeting's working folder.
+2. Each Sub-agent report and what you decided from it stand inside their Agenda item, under Section 7 items 3 and 4.
+3. Record the agreed Plan as a Decision.
+4. Record the user's input at each pause point as a Decision.
+5. Sub-agents do not modify the Meeting Record.
+6. Record Learning Candidates in the Meeting Record.
+7. The Sub-agents' working files stay in this Meeting's working folder.
 
 ### 16.3 Making the Deliverable
 
@@ -581,13 +602,12 @@ AI review and human review may be separate Agenda items.
 2. A Decision that a review makes is decision making inside this Meeting.
    Record it and each Finding in the Meeting Record under Section 7.
 3. A review Decision authorizes its edit. The sub-agents Skill Section 4 item 9 sets who makes the edit and which review or loop follows.
-4. Until Section 10 consolidates them, the review Decisions of this Meeting stand in for the consolidated Guideline.
+4. Until Section 10 consolidates them, the review Decisions of this Meeting that the user made or approved stand in for the consolidated Guideline.
 5. In a Workflow with numbered drafts, each edit round produces the next numbered draft.
 6. Save each edited Deliverable that is accepted. Run C2 Save check of the quality-check Skill on it.
    Show each edited draft to the user with storage operation 13.
 7. Record each edit round in the Meeting Record.
-   A round holds the time, the Decision reference, the instruction and the Sub-agent report content.
-   When a review or a challenge runs, it also holds every part that the sub-agents Skill Section 6 item 8 names.
+   A round holds the time, the Decision reference, the instruction and each Sub-agent report with what you decided from it.
    For a small change that the Parent makes, it holds the exact change in place of the report.
 8. The review ends when the user says the Deliverable is OK.
 9. Ask the user whether this version is the Stable version. Record the answer as a Decision.
@@ -595,7 +615,7 @@ AI review and human review may be separate Agenda items.
 10. After the user's OK, run no further C1 Writing checking unless the user asks.
 11. Save and verify the review outcomes in the Meeting Record.
 
-Rationale: review Decisions reach the Guideline through the Closed Minutes at Section 10 step 1.
+Rationale: the review Decisions that the user made or approved reach the Guideline through the Closed Minutes at Section 10 step 1.
 
 ## 18. Calibration
 

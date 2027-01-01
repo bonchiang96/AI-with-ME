@@ -4,6 +4,46 @@ To update, reinstall the whole plugin folder from a chosen commit ([INSTALL.md](
 
 Some version numbers were never used, such as 0.40.0.
 
+## 1.3.0 (2027-01-01)
+
+**After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one. Your older Guidelines and Knowledge Bases also stay as they are. When one of them causes a problem, you decide how it is cleaned. A Meeting or a Job that is already open keeps its record as it is, and the next one follows the new version.
+
+### Changed
+
+- **A Meeting is the only way into a Knowledge Base or a Guideline.** You decide in the Meeting, its Final Minutes hold your decision, and the Meeting Agent then writes it in. Until now, an Agent could write into a Knowledge Base without a Meeting, such as in a Job. Now what comes up outside a Meeting, or after it has closed, waits for the next Meeting. When you ask an Agent to write something in at once, it tells you this and keeps the point for you.
+- **A Job Record shows your changes in one Section, "Decision Changes".** An Execution Agent writes into no Knowledge Base and no Guideline, so its record brings your changes to a Meeting. Each entry shows the earlier decision, what you asked to change it from and to, and which parts of the work this touched. Something new that you said gets an entry too when later work should rest on it. The Meeting Agent looks into each entry, works out how to handle it and settles it with you in a Meeting. What holds only for this version stays out of the Guideline.
+- **Only what you say, or agree is right, enters a Knowledge Base or a Guideline.** Until now, an Agent could add facts that it had found and checked itself. Now it tells you in a Meeting what it found and asks whether it is right. You judge this, because a source can be wrong. The Agent does not ask you where something goes. It files it itself.
+- **The records show what you judged.** In a Meeting Record, a Job Record and a Daily Record, each Finding and each Decision is marked "User agreed" or "Agent's own". The lesson that an Agent draws from your correction is marked too. Before, a proposal that you approved looked the same as a decision that an Agent made alone. Apart from the reports of Sub-agents, what you have not agreed to enters a Meeting Record only when the Agent finds it worth keeping.
+- **Records become shorter.** A record holds the report of each Sub-agent and, under it, what your Agent decided from it. The full result of a Sub-agent stays out, also the full list of a reviewer or a challenger. The report now names everything in the result that a later reader needs, such as each point of a review in one or two sentences. This replaces the table of all points. It holds for Meetings, Jobs, Service Agents and the Daily Record.
+- **Final Minutes hold only what you said or agreed to, and what was done.** What comes from an Agent alone has its place in the Meeting Record, which the Minutes link. This includes the points that Sub-agents raised about a draft. Until now, the Minutes held the main ones.
+- **A reason that you saw stays with your decision.** When you agree to a decision, the reasons that you saw go with it into the Minutes and the Guideline. Later Agents then understand why. A reason or another detail that an Agent adds afterwards is marked as the Agent's own and stays in the record.
+- **The risk is yours to take.** An Agent may tell you a risk, and what it cannot confirm, such as whether something is legal. It does not use a risk to tell you what you may not do or whom you must ask first. You decide, and the work continues.
+- **What an Agent learns stays in its own Identity Context.** It keeps this in order itself and shows you no list. What you said about a Deliverable still reaches its Guideline, and the Final Minutes now keep it.
+- **Of the lessons that an Agent draws itself, you are asked only about those that help every Identity.** Such a lesson can also be a tool. The Agent tells you which problem it met and what it learned. It asks whether this is right and whether the work should follow it from now on. You get these questions in one list before a Meeting closes, and the close does not wait for your answer. A later answer waits for the next Meeting.
+- **A lesson from a Job that helps every Identity is written in full in the Job Record.** The Completion Notice only points to it. The Meeting Agent then asks you about it in a Meeting.
+- **A Guideline or a Knowledge Base that holds many decisions of an Agent is not valid as a whole.** An Agent asks this only when every rule was kept and the result still does not satisfy you. It then shows you the facts, and you decide how the document is cleaned. No Agent drops or cleans it on its own.
+- **Right and wrong are judged only by the rules of your System:** the Plugin, System Rules, System Context, the Knowledge Bases and the Deliverable Guideline. A decision of yours in a Meeting Record or in Minutes can count too.
+- **Your Managing Agent looks for a problem in three places, in this order.** It goes to the next one only when the one before it is settled.
+  1. Did the session break a rule? It takes the evidence straight to the session. The session now also lists every place with the same fault. It corrects them when you agree. When the corrected result satisfies you, the search ends there.
+  2. Is a document not valid? It asks this only when a result keeps every rule and still does not satisfy you. The Managing Agent brings you the facts and asks the session for no change. When you agree, the Meeting Agent responsible for the document cleans it directly.
+  3. Do your own decisions lead to the problem? The session and the Managing Agent each look for the decisions that have most to do with the result. You see where the problem started and which decisions contradict each other.
+- **The investigation has an end.** When none of the three explains the problem, the Managing Agent stops. It tells you the facts and what is still open.
+- **When every rule was kept and the documents are valid, the search in your decisions starts at once.** Until now, the Managing Agent asked you before it went to the session. Now it tells you in one sentence. The session changes nothing before you decide.
+- **Only an explicit approval counts.** The Managing Agent does not take a question, a complaint, a strong opinion or silence as your approval.
+- **An Agent may build a tool for a short-term problem.** It discusses a tool for long-term use with you first. When a session adds its own rules, checks or tools, the Managing Agent judges how to handle this.
+- **When you do not understand an Agent, it says it in another way or asks you which way would help.** It may use another language for that explanation. This holds for every Agent.
+
+### Your files this version concerns
+
+| Your file | What differs |
+| --- | --- |
+| Identity Context guide | Important Learning may also hold what the Agent decided, concluded or found out itself, marked as the Agent's own. It guides only this Agent. |
+| Knowledge Base folder guide | A new rule and a new check: everything that a change adds comes from the Final Minutes of a Meeting, with your agreement. Only a Meeting Agent adds a Knowledge Base. An Experience enters the general Knowledge Base only when you have agreed that the work follows it. |
+| Meeting Record guide | Each Finding, each Decision and each lesson has its mark. So has anything that an Agent added to a decision later. It holds each Sub-agent report with what the Meeting Agent decided from it, and no full result. Anything else from an Agent alone enters only when the Meeting Agent finds it worth keeping. |
+| Job Record guide | Chapter 5 has a new Section, "Decision Changes". It replaces the remark on an edit record and also takes new entries after the Job closes. Chapter 4 holds in full each lesson of the Agent that helps every Identity. It holds each Sub-agent report with what the Agent decided from it, and no full result. Each Finding, each Decision and each lesson has its mark, and so has anything that an Agent added to a decision later. The record of a Service Agent needs no marks. |
+| Minutes guide | The Final Minutes hold only what you said or agreed to, and what was done. They hold your judgments on a Deliverable, each lesson that you agreed to and the checks that ran. Anything that an Agent added to a decision later stays out. |
+| Daily Record guide | Each Finding, each Decision and each lesson has its mark, and so has anything that an Agent added to a decision later. A Finding states where the problem lies: a broken rule, a document that is not valid or your decisions. While a broken rule stands, any other problem has only its facts there. When none explains the problem, it states what is still open. When a Finding paused work, you decide how this work continues. Each decision of yours has your explicit approval or your own statement. |
+
 ## 1.2.0 (2027-01-01)
 
 **After you update:** your System keeps working and your files stay as they are. Open a Meeting with your General Meeting Agent for a **Calibration**. It is a small one.

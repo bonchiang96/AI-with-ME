@@ -39,9 +39,9 @@ This is what AI with ME means by a **documentation hub**, operated by a portable
 
 A piece of work moves through three steps.
 
-1. **Meeting.** You discuss an area of work with a Meeting Agent. It records only what you confirm: Final Minutes, Knowledge Bases and a Deliverable Guideline for the work.
+1. **Meeting.** You discuss an area of work with a Meeting Agent. Its Final Minutes hold what you said or agreed to, and what was done. From them, it updates the Knowledge Bases and the Deliverable Guideline for the work.
 2. **Work Request.** The Meeting Agent hands the agreed work to an Execution Agent, naming the Deliverable Guideline and the latest Final Minutes.
-3. **Job.** The Execution Agent plans the Job and waits for your approval. Sub-agents write and review the work. You review the items you chose, and a Completion Notice goes back to the Meeting Agent.
+3. **Job.** The Execution Agent plans the Job and waits for your approval. Sub-agents write and review the work. You review the items you chose, and a Completion Notice goes back to the Meeting Agent. What the Job brings up for a Knowledge Base or the Guideline waits for your decision in the next Meeting.
 
 You steer each stage with four words: `NEW MEETING`, `CLOSE MEETING`, `NEW JOB` and `PROCEED EXECUTION`.
 
@@ -137,9 +137,9 @@ Missing Google or GitHub access never blocks installation.
 ## Core ideas
 
 - **Documentation hub.** System Context, each Identity's context, the records, the indexes and the inboxes live in your System storage: Google Drive or a private GitHub repository. Their structure is in English. Their content keeps the language you used, and your own words stay untranslated.
-- **Knowledge Transfer.** Knowledge Bases hold your written knowledge by subject, for people and AI to read, keep and use.
+- **Knowledge Transfer.** Knowledge Bases hold your written knowledge by subject, for people and AI to read, keep and use. Only what you decide in a Meeting enters them, through its Final Minutes. The Meeting Agents file it themselves.
 - **Identity.** Each AI Agent works as an Identity: a named assignment with its own Scope. Identities work side by side and hand work to each other.
-- **Experience.** The System learns from your corrections and from what works. Each lesson goes where it helps: one kind of Deliverable, one Identity or every Identity. The next similar work starts from it.
+- **Experience.** The System learns from your corrections and from what works. Each lesson goes where it helps: one kind of Deliverable, one Identity or every Identity. What an Agent concludes itself stays in its own Identity Context. A lesson reaches every Identity only when you agree in a Meeting. The next similar work starts from it.
 - **Writing Rules.** Every Agent writes under shared Global Writing Rules. Final Minutes, Knowledge Bases and text Deliverables are checked against them before they are saved.
 
 ## The Agent Roles in detail
@@ -150,7 +150,7 @@ Every Identity has a Role. A Meeting Agent helps you think and decide. An Execut
 
 ### Meeting Agent
 
-A Meeting Agent organises discussion, research, planning and decisions for its Scope. It records what you confirm and what its Sub-agents find, keeps your own words, and hands the agreed work to an Execution Agent. It works like the director of a company: it talks with you, judges and gives instructions, and its Sub-agents do the hands-on work.
+A Meeting Agent organises discussion, research, planning and decisions for its Scope. It records what you confirm and what is worth keeping from the Agents, marks which is which, keeps your own words, and hands the agreed work to an Execution Agent. It works like the director of a company: it talks with you, judges and gives instructions, and its Sub-agents do the hands-on work.
 
 ```mermaid
 flowchart TD
@@ -180,7 +180,9 @@ flowchart TD
     G --> I["Completion Notice back to the Meeting Agent"]
 ```
 
-When your review changes something that a Meeting decided, the Job Record marks it. The Meeting Agent reads the Job Record and asks you where the change belongs, so the chain runs both ways.
+An Execution Agent never changes a Knowledge Base or a Guideline. Its Job Record has a Section called "Decision Changes". It shows which earlier decision you changed, from what to what, and which parts of the work this touched. It also keeps anything new you said that later work should rest on.
+
+The same record also holds in full each lesson that could help every Identity. The Meeting Agent looks into all of this and settles it with you in a Meeting, so the chain runs both ways.
 
 ### Managing Agent (optional, for a GitHub System)
 
@@ -189,18 +191,20 @@ When you run several Identities at once, a Managing Agent acts as their managing
 - **See where things are.** Say `UPDATE ME`. You first see how many Meetings are active, which ones, and which Agenda item each has reached. When the records show that work is going wrong, it tells you right after that. It takes a broken rule to that session at once. For everything else, you decide whether it takes the matter up. The important results so far and what is still to do come next, then the active Jobs. Then it suggests what could move and names its own unfinished matters.
 - **Set up a Meeting or move work on.** Say which Identity must do what. It finds where that session stopped and reminds you what was done before. For a new Meeting, it works out the Agenda with the session. You then read the Agenda in that session and open the Meeting there.
 - **Say what you want.** When you do not know how to tell a session something, tell the Managing Agent. It arranges your points and sends them in your language, with your own words beside them. It also passes on a remark on one point of a result, and offers to find out why it happened.
-- **Find out why.** Say what does not satisfy you. It looks for the evidence and tells you what went wrong. What happens next depends on one question: did the session break a rule?
-  - **A rule was broken.** It takes the evidence straight to that session. When the session has already corrected the rule itself, you only hear it in one line.
-  - **No rule was broken.** It shows you the evidence and discusses it with you first. The matter goes to the session when you agree.
-  - **The session finds out and reports.** The work that the matter concerns stops gracefully, with nothing left half done. The session finds out what must be solved and how, and changes nothing yet. When no rule was broken, the Managing Agent compares this report with its own investigation. It tells you what matters for your problem: what both found alike and where they differ.
+- **Find out why.** Say what does not satisfy you. It looks for the evidence and tells you what went wrong. It looks at three places, in this order. It goes to the next one only when the one before it is settled:
+  - **A rule was broken.** It takes the evidence straight to that session. When the session has already corrected the rule itself, you only hear it in one line. The next two places wait for a result that keeps every rule. When that result satisfies you, the search ends.
+  - **A document is not valid.** Every rule was kept, and the result still does not satisfy you. Then the Guideline or a Knowledge Base may hold many decisions that are not yours. This is no fault of the session. The Managing Agent brings you the facts, and you decide whether and how the document is cleaned. The Meeting Agent responsible for it does this.
+  - **Your own decisions.** The rules were kept and the documents are valid. The session and the Managing Agent then each look for your decisions that have most to do with the result. You see where the problem started and which decisions contradict each other.
+  - **Then it stops.** When none of the three explains the problem, it tells you the facts and what is still open. It does not guess.
+  - **Nothing changes before you decide.** The work that the matter concerns stops gracefully, with nothing left half done. After a broken rule, the session looks for the exact point itself. It lists every place with the same fault and says how it would correct it.
   - **The session may debate a broken rule, with evidence.** The Managing Agent can miss something. When the session is right, the Managing Agent goes straight to you and says that it was wrong and what is still unknown. The session learns this with your decision. When the session shows no evidence, the Managing Agent demands once more: the evidence, or else the exact point of the fault and how to correct it. When both have evidence and still disagree, you see both sides. The work waits until you decide.
   - **You decide how the work continues.** The session then gets your decision, a goal from your own words and a deadline. It answers for the result. When you say to wait, everything waits.
   - **The next version.** Before it sends you there, the Managing Agent checks what evidence can show. Examples are whether a broken rule is corrected and whether what you asked for is there. You judge matters of taste and whether the version is good.
-  - **The same fault again.** It takes the same fault to a session at most twice. The second time, it demands more. When no rule was broken, it asks you first. If the fault is there once more, it brings you the evidence and the direction from your own words. You decide how the work continues, and how much is written again.
+  - **The same fault again.** It takes the same fault to a session at most twice. The second time, a broken rule brings a harder demand. For any other fault, you see the evidence of both times. If the fault is there once more, it brings you the evidence and the direction from your own words. You decide how the work continues, and how much is written again.
 
 It leads each session as a managing director leads another director: with evidence, a goal and a deadline. It tells you and the session only what the evidence shows. It judges from the records and the work, not from what a session says about itself. When something has really gone wrong, it tells the session so in strong words, with the evidence.
 
-You go to a session only to read and discuss content. The Managing Agent never changes a rule and never edits an Identity's work. You confirm an Agenda, say `PROCEED EXECUTION` and review results in the session. A Meeting closes only on your order, which you can give to the Managing Agent. A Daily Record keeps what it does, with one page for each day.
+You go to a session only to read and discuss content. The Managing Agent never changes or adds a rule and never edits an Identity's work. It counts something as agreed only when you say so explicitly. You confirm an Agenda, say `PROCEED EXECUTION` and review results in the session. A Meeting closes only on your order, which you can give to the Managing Agent. A Daily Record keeps what it does, with one page for each day.
 
 It works fully where a session can read and message other sessions, such as in Claude Code. Elsewhere it reads your records and writes the instruction for you to paste. To get one, ask your General Meeting Agent.
 

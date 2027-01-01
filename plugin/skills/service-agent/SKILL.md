@@ -26,6 +26,7 @@ The sections below give the rules for each step.
    - No person approves the Execution Plan. The governing Meeting Agent defined the rules in a Meeting.
    - It sends no Completion Notice.
    - It has no inbox and reads no inbox.
+   - Its Job Record has no Section "Decision Changes", because no user takes part in a run.
    - A reviewer loop or a challenger loop runs when the Service Guideline assigns one.
 3. The governing Meeting Agent defines the Scope and every rule of the work in the Service Guideline.
    The Service Guideline is a Chapter of the Service Agent's 00 Identity Context.
@@ -90,8 +91,8 @@ Use the storage module loaded at entry for every storage operation.
 3. The Service Guideline states how to assign Sub-agents, such as one Sub-agent for each item.
 4. Write each Sub-agent Prompt with the [PROFIT + A Framework](../profit-a/SKILL.md).
    Run the Sub-agents under the [sub-agents](../sub-agents/SKILL.md) Skill.
-5. Sub-agents return their results to the Parent. They do not write the run log or the Job Record.
-   Record each returned report under Section 8.2 item 7.
+5. Sub-agents return their reports to the Parent. They do not write the run log or the Job Record.
+   Record each report under Section 8.2 item 7.
 6. Give each item its own status, such as success, failed or fallback. The Service Guideline may set the values.
 7. Any problem during execution follows the fallback plan under Section 7.
 
@@ -142,12 +143,11 @@ Write each time in the System Rules date and time format.
    3. Execution Plan.
    4. Items & Execution Log.
    5. Completion.
-5. Chapter 4 holds each item with its own status and result.
+5. Chapter 4 holds each item with its own status and outcome.
 6. Chapter 5 holds what the Service Guideline requires at the end of a Job, each fallback and its Handoff.
-7. Record every report and every valuable result in the Job Record when it returns.
-   In a loop, the [sub-agents](../sub-agents/SKILL.md) Skill Section 6 item 8 sets what each round records.
-   Follow the Job Record content rules in the [execution-agent](../execution-agent/SKILL.md) Skill Section 11.2.
-8. The Parent consolidates every result into the complete Job Record after execution.
+7. Record every Sub-agent report and what you decided from it under the [sub-agents](../sub-agents/SKILL.md) Skill Section 6 items 7 and 8.
+   For other content, follow the Job Record content rules in the [execution-agent](../execution-agent/SKILL.md) Skill Section 11.2.
+8. The Parent completes the Job Record after execution, with the outcome of every item.
 9. Close the record (storage operation 8). Verify it (storage operation 10).
 10. Then clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
 
@@ -160,3 +160,5 @@ Write each time in the System Rules date and time format.
    Workspace cleanup under Section 8.2 item 10 removes working files only.
 4. The 01 Index holds the run log only. A Service Job needs no other index row.
 5. Report unavailable access or an incomplete update accurately in the records. Do not claim that an incomplete action succeeded.
+6. Write nothing into a Knowledge Base or a Deliverable Guideline.
+   What you find in a run stays in the Job Record.

@@ -19,7 +19,7 @@ Return to the [Requirements Overview](../README.md).
      3. Section 4.3 part 1, the reviewer loop in an Execution Job, and Section 4.5 part 2, the user's judgments for the challenger.
      4. Sections 4.11 to 4.14: how the Parent leads a loop. The Parent judges how each one fits the work.
      5. Section 5.3: the end of a loop.
-     6. Section 6: the Feed of each round, the same direction, the round table, the record of each round and a new start.
+     6. Section 6: the Feed of each round, the same direction, the report in the record, the decisions of the Parent and a new start.
      7. Section 7.2: what the Parent leaves to the Sub-agent.
      8. Section 7.7: the review of the whole result.
    - Guideline: every other requirement of this module.
@@ -49,11 +49,11 @@ Return to the [Requirements Overview](../README.md).
    Rationale: a fresh context serves the next round better. The work of one round takes the context that it needs.
 
 3. **Fresh or reused.** The Agent may replace any Sub-agent with a fresh one at any time, also the writer of a draft. This needs no question to the user.
-   - In a loop, [Section 6](#6-feed-of-each-round) sets the Feed of the fresh Sub-agent.
+   - In a loop, [Section 6](#6-feed-and-record) sets the Feed of the fresh Sub-agent.
      Outside a loop, it receives the original Feed with the earlier results and settled points that it needs.
    - In most cases, a reviewer or a challenger needs no continuation. It gets a fresh context in each round.
    - When the direction of a Deliverable has changed, the Agent starts fresh Sub-agents with the new direction.
-     [Section 6.9](#6-feed-of-each-round) sets when the work makes a new start.
+     [Section 6.9](#6-feed-and-record) sets when the work makes a new start.
    - The Agent reuses the earlier Sub-agent when its earlier thinking matters for the next step and Section 2.2 allows it.
 
    Design Intent: a Sub-agent starts with a small context. It knows only what it needs to know.
@@ -134,13 +134,13 @@ Return to the [Requirements Overview](../README.md).
    The Parent is the first to decide whether it agrees with a point, and it decides on every point.
    It has the same freedom with a reviewer and a challenger. It works in this order:
 
-   1. It reads the worker's report and the report of the reviewer or the challenger.
+   1. It reads the worker's report and the report of the reviewer or the challenger. It records both under [Section 6.7](#6-feed-and-record).
       The second report shows how to read the Result.
-   2. It copies the whole Result into the record under [Section 6.8](#6-feed-of-each-round).
-   3. It reads every point. On its own judgment, it removes each point it disagrees with from the Result itself.
+   2. It reads every point in the Result. On its own judgment, it removes each point it disagrees with from the Result itself.
       Examples are a point that does not fit the work and a point that contradicts a later Decision.
-      If a reviewer missed a problem, the Parent adds it as a numbered point to the Result and the record.
+      If a reviewer missed a problem, the Parent adds it as a numbered point to the Result.
       This point states the problem, its place and its reason.
+   3. It writes its judgment on every point under the report, as [Section 6.8](#6-feed-and-record) states.
    4. It gives the worker this Result by its path or its Locator. The worker works from every point in it.
 
    From the reports and the points, the Parent judges the worker's work.
@@ -291,7 +291,7 @@ Return to the [Requirements Overview](../README.md).
 
 12. **Step by step.** A step settles one thing that later work rests on. The Parent settles each step before the next one starts.
 
-    - The direction under [Section 6.6](#6-feed-of-each-round) is always the first step.
+    - The direction under [Section 6.6](#6-feed-and-record) is always the first step.
     - The Parent chooses the other steps for each Deliverable. It follows the steps that the Workflow or the Guideline sets.
       A small Deliverable can need only one more step.
     - A step is settled when its check has ended and the user has agreed at its pause point, if it has one.
@@ -300,7 +300,7 @@ Return to the [Requirements Overview](../README.md).
     Rationale: a fault in an early step returns in every later version. A better version of a later step cannot repair it.
 
 13. **Return to the basis.** The Parent returns to the basis when several versions have not improved the work.
-    It judges this from the user's remarks and the round table.
+    It judges this from the user's remarks and the record of the rounds.
     One sign is that the user rejects version after version, each for a new reason. Another is that new versions are different but no better.
     A single remark in a user review follows Section 4.10 as usual.
 
@@ -347,13 +347,14 @@ Return to the [Requirements Overview](../README.md).
 
 Rationale for the maximum: each user has a different quota. The default in System Rules is the user's convention.
 
-## 6. Feed of each round
+## 6. Feed and record
 
 Every requirement of this Section is a Rule.
 
 Item N is the result that the worker delivers in round N.
 Check N is the complete review or challenge of item N, as the Result of the reviewer or the challenger holds it.
 Earlier rounds include the rounds of earlier loops on the same work, back to its last new start under item 9.
+When the file of an earlier Result no longer exists, its report in the record and the judgments under it take its place.
 A point is settled when the worker has answered it or the Parent has removed it. A new judgment of the user opens it again.
 The original Feed holds the goal, the standard or the basis, the Decisions and the other sources.
 
@@ -383,7 +384,9 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
    It then challenges the whole of item N again and leaves out every settled point.
    Rationale: a challenger that does not know the defended points raises them again.
 5. **Earlier rounds and later Decisions.** A new Sub-agent receives from the earlier rounds only what items 2 to 4 name.
-   The Parent judges whether it also receives anything from the report of an earlier worker.
+   The Parent gives each earlier Result by its path or its Locator.
+   It takes the judgments, the answers and the settled list from the record.
+   The Parent judges whether it also receives anything else from the report of an earlier worker.
    The Parent adds each later Decision about the work to the original Feed. A worker that continues also receives this Decision.
 6. **Same direction.** The worker, the reviewer and the challenger of a loop receive the same direction in their original Feed.
    The direction states for whom the work is, why it is made and what its reader or user takes away.
@@ -392,39 +395,26 @@ The original Feed holds the goal, the standard or the basis, the Decisions and t
      In a Job, the direction stands in the Execution Plan under [Execution Lifecycle Section 2.2](../04-execution-lifecycle.md#2-proposal-and-execution).
    - **Other work.** Examples are a Knowledge Base consolidation and a plan.
      The Parent takes the direction from the Decisions and the sources of the work before the loop starts.
-7. **Round table.** The Parent combines the points of all rounds in one table.
-   The table stands directly in the record of item 8, for review rounds and challenge rounds alike.
-   Each problem of a review and each point of a challenge, good points included, has one row with four columns:
-   - **Round.** The loop and the number of the round.
-   - **Point.** Its number in the Result and a few words that state the point.
-   - **Judgment.** One of these entries:
-     - Sent to the worker.
-     - Added by the Parent and sent to the worker.
-     - Removed, with the reason.
-     - Not sent, with the reason. For a point that an approval still lists, the reason can be "The loop has ended".
-   - **Answer.** What the worker changed, kept or defends, and why.
-     The worker's report gives the number, the few words and this answer for each point it received.
+7. **Report in the record.** The Parent records the report of every Sub-agent in full when it arrives.
+   This covers every kind of work, inside and outside a loop, such as a draft, a review, research and a reading.
+   Keep a report that arrives before its record is open. It enters when the record opens.
+   - The report stands in the Meeting Record, the Job Record or the Daily Record, with the context size under [Section 2.1](#2-context-size).
+     After a Meeting closes, it goes into the Post-Meeting Action Log of its Meeting Record.
+     After a Job closes, it goes at the end of Chapter 4 of its Job Record.
+   - The Result stays out of the record, also the Result of a reviewer or a challenger. The Deliverable or the working folder holds it.
+     The report therefore covers everything in the Result that a later reader needs to know, under [PROFIT + A Section 1.3](../workflows/profit-a.md#1-profit--a-framework).
 
-   The Parent adds a row for each point that it removes or does not send. It adds the other rows from the worker's report when that arrives.
-   For the next Feed, it gives the Results that items 3 and 4 need by their paths or Locators.
-   It takes the removed points, the judgments, the answers and the settled list from this table.
-   It writes no separate document.
-8. **Record of each round.** The Parent records each round in the Meeting Record. In a Job, it records the round in the Job Record.
-   The Managing Agent records it in the Daily Record.
-   After a Meeting closes, the round goes into the Post-Meeting Action Log of its Meeting Record.
-   After a Job closes, the round goes at the end of Chapter 4 of its Job Record.
-   It records each part in full when it arrives:
-   - The worker's report, with its answers to the reviewer or the challenger.
-   - The Result of the reviewer or the challenger, with every point. A point that the Parent removes later stays in the record.
-     The Parent copies the Result from its file, with a command where the host and the storage allow.
-   - The report of the reviewer or the challenger.
-   - The round table.
-   - The context size under [Section 2.1](#2-context-size).
-
-   The content of the worker's Result stays out of the record. The Deliverable or the working folder holds it.
-   Rationale: an intermediate draft has no lasting value, and its content makes the record too long.
-   The problems, the changes and the defended points of each round have lasting value.
-   The Minutes can trace each step from them. Later work learns from them and does not repeat a mistake.
+   Rationale: a later reader needs what each Sub-agent reported and what the Parent decided from it.
+   A whole Result makes the record too long.
+8. **Decisions of the Parent.** Under each report, the Parent writes what it judged, decided and did on the basis of the report and the Result.
+   It chooses the form, such as a sentence, a list or a table.
+   - After a review or a challenge, this covers every point by its number: sent to the worker, or removed or not sent, with the reason.
+     Points with the same judgment can share one sentence.
+     An example is "Points 1 to 4 sent. Point 5 removed, because Decision 7 replaced its basis."
+   - A point that the Parent added stands there with its problem, its place and its reason.
+   - The worker's answers stand in its own next report.
+     For each point it received, that report states what the worker changed, kept or defends, and why.
+   - In the Daily Record, the later parts of the entry hold what the Managing Agent decided.
 9. **New start.** A new start writes work again from its direction, in new loops with fresh Sub-agents.
    It follows when the user asks to write the work again or agrees to it.
    The Parent proposes it when the old idea still shapes the work, such as after a change of its purpose.
@@ -502,7 +492,7 @@ Older versions only take context.
    - The reviewer's Prompt names the sources and the goal. It lists no points that the Parent chose for the check.
      Outside a loop, C1 Writing checking under [Quality Section 1.4](../06-quality.md#1-quality-checks) names its own smaller Feed.
    - The reviewer finds what the work meets, what is wrong and what is missing.
-   - [Section 6.3](#6-feed-of-each-round) sets how it then checks the problems of the earlier reviews again.
+   - [Section 6.3](#6-feed-and-record) sets how it then checks the problems of the earlier reviews again.
 
    A challenger also challenges the whole result in every round.
    Rationale: when the worker and the reviewer both follow the Parent's list, neither finds what the Parent missed.

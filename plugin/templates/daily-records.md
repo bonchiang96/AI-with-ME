@@ -40,12 +40,14 @@
       It links the entry of that UPDATE ME.
    2. **Session.** The session and its Meeting Record or Job Record, linked by Locator.
       It also names each change of the session's row in the session register.
-   3. **Sub-agent work.** Each run with its assignment, model, context size and full report.
+   3. **Sub-agent work.** Each run with its assignment, model, context size and report.
    4. **Finding.** Each problem with its complete evidence and its effect, and which session answers for it.
       The session reads this item without the Sub-agent report.
-      It states the broken rule, or how the work was led when no rule was broken.
+      It states where the problem lies: a broken rule, a document that is not valid or the user's decisions.
+      While a broken rule stands, any other problem has only its facts here.
+      When none of them explains the problem, it states what was looked at and what is still open.
       It names a cause only with the evidence that proves it. Otherwise it states that the cause is open.
-      It states whether it goes straight to the session or to the user first, or that the session has already corrected it.
+      For a broken rule, it states whether it goes to the session or that the session has already corrected it.
 
       For each new result that the Managing Agent has checked, it states what the evidence shows.
       This covers whether the fault is gone and whether what the user asked for is there, as far as evidence can show it.
@@ -54,8 +56,8 @@
    6. **Answer.** What the user was told, such as a suggestion or the reason for a result.
       After a session has reported on a finding, it states what came out. Part 7 then holds what the user decided to do next.
       After a debate, it states whether the finding stands, has fallen or is left to the user, and why.
-      For a finding without a broken rule, it states what matters from both the investigation and the session's report.
-      This covers what both found alike and where they differ. A reason of the session is marked as its own.
+      For the user's decisions, it states which ones have most to do with the result, where the problem started and which contradict each other.
+      This covers what the investigation and the session's report found alike and where they differ. A reason of the session is marked as its own.
    7. **Decision.** Each Decision of the user on this matter, with its User's words and Rationale.
    8. **Learning Candidate.** What happened, the User's words and the lesson.
    9. **Outcome.** What moved, changed or was reported, with the Locator of the result. It is written last and ends the entry.
@@ -63,6 +65,10 @@
 
    The setup of a Meeting repeats parts 3 and 5 until its Agenda is ready.
    Write each Finding, each Decision and each Learning Candidate as one numbered item.
+   Mark each Finding and each Decision "User agreed" or "Agent's own", as the first bullet below it.
+   Mark the lesson of each Learning Candidate in its own bullet.
+   Do the same for each part of a Decision that the user has not agreed to.
+   Global Communication Rules Section 2 item 10 defines the marks.
    Write its details, User's words and Rationale below it as indented bullets.
    Align each bullet with the start of the item text.
 
@@ -74,11 +80,12 @@
    1. The entry starts from an order of the user or a sign that an UPDATE ME showed. It has its Outcome.
    2. Each instruction was recorded before it was sent. It uses the user's language.
       It holds the User's words. They are left out only at the start of a pause or when the user has said nothing on the matter.
-   3. Each Finding has its evidence and its effect. It has a proven cause, or states that the cause is open.
+   3. Each Finding, each Decision and each lesson has its mark. So has each part of a Decision that the user has not agreed to.
+      Each Finding has its evidence and its effect. It has a proven cause, or states that the cause is open.
    4. Each Sub-agent run has its report as content.
    5. Each dissatisfaction has its answer to the user.
-      A finding without a broken rule went to a session only after the user agreed.
-      After each report of a session on a finding, the user decided how the work continues, also after a debate.
+      When a finding paused work, the user decided how this work continues or dropped the matter.
+      Each Decision of the user has an explicit approval or the user's own statement.
       Each demand on a session has the check of its result, or its finding has fallen.
    6. The entry holds only what the Managing Agent acted on.
 

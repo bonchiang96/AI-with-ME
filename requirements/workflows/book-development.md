@@ -17,8 +17,8 @@ Return to the [Requirements Overview](../README.md).
 3. **Stages and owners.** Guide one active Book through these stages:
 
    1. The Book Meeting Agent develops Book Foundation and Outline with the user.
-   2. It saves confirmed outcomes to the Book Knowledge Base.
-      It creates the Book Knowledge Base at the first Book Meeting that confirms Foundation outcomes.
+   2. After each Book Meeting closes, it saves the confirmed outcomes to the Book Knowledge Base.
+      It creates the Book Knowledge Base after the first Book Meeting that confirms Foundation outcomes.
    3. The executing Agent drafts the manuscript with complete QA under [Quality Section 1](../06-quality.md#1-quality-checks), checks C1, C3 and C4.
       C2 Save check runs at save time where the Lifecycle names it.
       [Meeting Lifecycle Section 2.6](../03-meeting-lifecycle.md#2-discussion-and-outcomes) decides who executes.
@@ -286,8 +286,8 @@ Return to the [Requirements Overview](../README.md).
    The executing Agent receives the Guideline for the full Book or for the Chapter it drafts.
    For Chapter-by-Chapter drafting, the Book Meeting Agent may propose one Guideline document holding every Guideline.
    The manuscript is then a separate file.
-   Each review outcome from Author Review, Content Edit and Copy Edit consolidates into the Guideline.
-   In a Meeting Job review, that Meeting's review Decisions stand in for the consolidated Guideline until the Meeting closes.
+   Each outcome of Author Review, Content Edit and Copy Edit that the user decided or approved consolidates into the Guideline.
+   In a Meeting Job review, the review Decisions that the user made or approved stand in for the consolidated Guideline until the Meeting closes.
 
 3. **Base Edition.** One Book cycle produces one finished manuscript in the Base Edition language.
    Complete and publish the Base Edition before beginning an additional-language cycle.

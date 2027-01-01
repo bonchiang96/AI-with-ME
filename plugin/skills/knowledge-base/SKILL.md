@@ -26,7 +26,7 @@ Use the storage module loaded at entry for every storage operation.
 2. The folder holds one [00 Operating Guide](../../templates/knowledge-base-operating-guide.md) for the whole folder. It has two Chapters:
    1. Operating Guide: the format, the writing and the Local QA criteria of every Knowledge Base.
    2. Index: one line per Knowledge Base, with the three columns Name, Location and Description.
-3. It holds the [general Knowledge Base](../../templates/general-knowledge-base.md) to which every Identity contributes Experience.
+3. It holds the [general Knowledge Base](../../templates/general-knowledge-base.md). Every Identity can propose Experience for it under Section 11.3.
 4. It holds every scoped Knowledge Base.
 5. When the folder holds a 00 Index and no 00 Operating Guide, rename the 00 Index to 00 Operating Guide.
    Make the rename with storage operation 4.
@@ -67,7 +67,7 @@ Execution uses the specific Closed Minutes for work instructions.
 
 A scoped Knowledge Base includes only currently valid content within its Scope:
 
-- Confirmed external subject knowledge.
+- External subject knowledge that Section 5.1 allows.
 - User-created Workflows.
 
 The general Knowledge Base includes only currently valid Experience under Section 11.
@@ -91,13 +91,50 @@ These never belong in a Knowledge Base:
 
 Routing check: when content tells the reader what to do for a Deliverable, it goes to the Deliverable Guideline.
 
-## 6. Maintenance triggers
+### 5.1 What may enter
 
-1. **Discretionary.** An Agent may maintain independently discovered, sufficiently verified subject knowledge whenever useful.
-2. **Mandatory.** After a Meeting closes, consolidate qualifying user-confirmed Topic or Scope knowledge from the verified Closed Minutes.
-3. **Missing scoped Knowledge Base.** When qualifying knowledge has no applicable scoped Knowledge Base, create one under Section 9.
+Section 6 sets the one way in. This Section sets what may take it.
 
-Execution completion alone does not trigger scoped Knowledge Base maintenance.
+1. **The user's agreement.** Only content that the user states, or agrees is right, enters a Knowledge Base or a Deliverable Guideline.
+   This covers each fact, each rule, each requirement and each way of working. It covers the general Knowledge Base too.
+   These have the agreement:
+   - A Decision that the user made or approved, with each part that the user stated or saw when agreeing, such as its Rationale.
+   - A Finding that the user stated or accepted.
+   - A judgment that the user states on a Deliverable.
+2. **The question.** In the Meeting, ask the user whether the content is right. Never ask where it goes, because you route it yourself.
+   Ask only about content that later work should rest on.
+3. **Without agreement.** What an Agent decided, concluded or found out itself stays out, also when the Agent has verified it.
+   It may stand in the record, where every Agent can find it.
+   It may also stand in the Identity Context of this Agent, where it guides only this Agent.
+   When it differs from what the user says, what the user says counts.
+   Rationale: a source can be wrong. The user judges what is a fact, under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 3.
+4. **A document that is not valid.** A document that is not written under the rules of the System is not valid. Its content is then not valid either.
+   A Knowledge Base or a Deliverable Guideline is not valid when many of its decisions are not the user's.
+   Judge the document as a whole, not line by line.
+5. **Existing documents.** Follow each document as it stands. Older content stays until new content replaces it.
+   A change or a consolidation applies items 1 to 3 only to what it adds.
+   - Ask whether a document is valid only when every rule was kept and the result is still not what the user wants.
+   - When it is not valid, show the user the facts. Never drop or clean it on your own.
+     The user decides how to clean it. The Meeting Agent that governs the document or its subject then cleans it directly.
+     Cleaning only removes content. Anything new follows Section 6.
+
+Rationale: Agents judge right and wrong by these documents. A rule that the user never gave can spoil a good Deliverable.
+
+## 6. The one way in
+
+1. **A Meeting.** Content enters a Knowledge Base or a Deliverable Guideline only when it gets the user's agreement in a Meeting.
+   The Closed Minutes of that Meeting hold this agreement, and the content comes from them.
+   This covers every Role and the general Knowledge Base. It holds also when the user has stated or agreed to the content elsewhere.
+2. **Who writes.** Only a Meeting Agent writes the content, after its Meeting has closed. This consolidation is mandatory.
+   When qualifying knowledge has no applicable scoped Knowledge Base, create one under Section 9.
+3. **Outside a Meeting.** Content for a Knowledge Base or a Guideline can arise outside a Meeting. Keep it for a Meeting:
+   - **Job, also after it has closed.** Enter what the user said in the Section "Decision Changes" of the Job Record.
+     The [execution-agent](../execution-agent/SKILL.md) Skill Section 11.3 defines it.
+   - **Meeting Agent, after the close or between Meetings.** Enter it in Future Topics, with its User's words or their source.
+   - **Execution Agent, on a matter of no Job.** Tell the user which Meeting Agent it concerns and that a Meeting there decides it.
+   - **Managing Agent.** Tell the user which Meeting Agent it concerns. On the user's order, bring it to that session.
+
+   The user may ask you to write it at once. Then say that it enters through a Meeting, and handle it in this way.
 
 ## 7. Post-closure consolidation
 
@@ -105,12 +142,15 @@ Flow: verified Closed Minutes → classify each outcome → route each part → 
 
 1. Review the entire Closed Minutes.
 2. Classify each confirmed outcome by its actual meaning. One Decision may hold several parts.
+   The Closed Minutes hold what has the user's agreement and what was done.
+   What was done stays in the Minutes. It enters no Knowledge Base and no Guideline.
 3. Route each part to its owner:
    1. External subject knowledge goes to an applicable scoped Knowledge Base.
    2. Guidance for a Deliverable goes to its Deliverable Guideline under Section 12.
    3. Future Topics and High-Priority Items go to Identity Context.
    4. Governance goes to its authoritative resources.
    5. Job-specific instructions remain in the Closed Minutes and Job authority.
+   6. The user's judgments on a Deliverable, and Experience for every Identity, follow Section 11.3.
 4. Mentioning a working Scope does not make an instruction subject knowledge.
 5. Save and verify the result independently.
 6. Do not reopen or modify the Minutes.
@@ -122,13 +162,13 @@ Experience is handled separately under Section 11.
 
 1. Read the complete current Knowledge Base (storage operation 3).
    Several Identities write Knowledge Bases. Read the current version right before you write it.
-2. For Closed-Minutes-based work, also read the new verified Closed Minutes.
+2. Read the complete new verified Closed Minutes.
 3. Consolidate throughout the complete resource. Do not append. Keep every heading numbered.
 
    A Sub-agent that consolidates receives these sources:
    - The whole resource and the complete Closed Minutes.
    - The Knowledge Base folder 00 Operating Guide.
-   - This Skill, for the format in Section 3 and the content limits in Section 5. For a Guideline, also Section 12.
+   - This Skill, for the format in Section 3 and the content limits in Sections 5 and 5.1. For a Guideline, also Section 12.
 
    It classifies the outcomes for that resource and finds the parts to consolidate itself.
    Follow the [sub-agents](../sub-agents/SKILL.md) Skill Section 7 items 2 and 3.
@@ -137,7 +177,7 @@ Experience is handled separately under Section 11.
    Move each valid point that only this Chapter holds to the Chapter that owns its meaning.
    Then remove the Operating Guide Chapter. The folder 00 Operating Guide governs the Knowledge Base.
 4. Retain all valid knowledge.
-5. Integrate newly confirmed subject matter.
+5. Integrate the new content that has the user's agreement.
 6. Replace only genuinely superseded content. Replace its Rationale and Design Intent with those of the new truth.
 7. Write in Standard Mode under the [global-writing-rules](../global-writing-rules/SKILL.md) Skill.
    Save the result with storage operation 4.
@@ -153,10 +193,10 @@ Ordinary updates do not require the full Historical Minutes collection.
 
 ## 9. Index and Identity Context lines
 
-1. When an Identity creates a Knowledge Base, it adds the Knowledge Base's Index line.
+1. When a Meeting Agent creates a Knowledge Base, it adds the Knowledge Base's Index line.
    The Index is Chapter 2 of the folder 00 Operating Guide. The line holds Name, Location and Description.
 2. The Description tells an Agent or a person what the Knowledge Base covers.
-   When the Knowledge Base's Topic changes, any Identity may update the Description.
+   When the Knowledge Base's Topic changes, any Meeting Agent may update the Description.
    The Description changes only then.
 3. Update the Identity Context Knowledge Bases Chapter at these points:
    - Identity setup.
@@ -182,6 +222,8 @@ Ordinary updates do not require the full Historical Minutes collection.
      Read it also in the Identity Context of each Identity that governs or makes this Deliverable or a similar one.
      System Context gives the Location of each identity folder.
    - The general Knowledge Base.
+
+   From another Identity, take only the user's judgments. What its Agent concluded itself guides only that Agent.
 
    Rationale: a judgment under Section 11.3 item 1 stays in the Job Record until a later Meeting brings it to the Guideline.
 
@@ -212,21 +254,39 @@ A tool error is normal, and the Agent solves it itself. Record none as an Experi
    The Managing Agent records it in the Daily Record.
 3. Each Learning Candidate states what happened, the User's words and the lesson or pattern.
    User's words follow the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2.8.
-4. A Learning Candidate is a working note. It is routed only at capture.
+   Mark the lesson under Section 2 item 10 of that Skill.
+4. A Learning Candidate is a working note. Section 11.3 routes it at the end of the Meeting or the Job.
 
 ### 11.3 Routing test
 
-Route each Experience by whom it helps:
+Experience capture writes only into your own Identity Context. Section 6 sets how content reaches a Guideline or a Knowledge Base.
+
+A Learning Candidate often holds two parts. Separate them first:
+
+- **The user's part.** What the user said or approved, also when you put it in other words. It follows items 1 to 3.
+- **Your own part.** A lesson, a cause or a pattern that you concluded and that the user did not state.
+  It goes to the Important Learning Chapter of your Identity Context, marked as your own.
+  Ask the user about it only under item 3. When the user approves it, it becomes the user's part.
+
+Route each part by whom it helps:
 
 1. **Helps one kind of Deliverable only.** It goes to the Deliverable Guideline.
-   The Meeting Agent that governs the Deliverable writes it there.
-   An Execution Agent leaves it as a Learning Candidate in its Job Record.
-   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 12.1 brings it to the Guideline.
 2. **Helps this Identity across its Deliverables.** It goes to the Important Learning Chapter of this Identity's Identity Context.
-3. **Helps every Identity.** It goes to the general Knowledge Base.
-4. **External subject knowledge** found during the work goes to a scoped Knowledge Base under Section 7.
+3. **Helps every Identity.** It goes to the general Knowledge Base when the user agrees in a Meeting. An example is a tool that every Identity can use in the long term.
+   Tell the user which problem you met and what you learned from it.
+   Ask whether this is right and whether the work should follow it from now on.
+   Ask at step 3 of CLOSE MEETING at the latest. The close does not wait for the answer.
 
-One Experience goes to one target: the widest one that it helps.
+   In a Job, a lesson that the user stated enters "Decision Changes" under Section 6 item 3.
+   For a lesson of its own, an Execution Agent does not ask.
+   It writes the complete lesson into Chapter 4 of its Job Record, and a Completion Notice points to it.
+   The Meeting Agent that receives this notice asks in its Meeting.
+   The [execution-agent](../execution-agent/SKILL.md) Skill Section 12 step 5 and Section 13 item 6 hold these rules.
+
+   When the user agrees before the Final Minutes are written, record this Decision. Write the Experience with the other consolidation.
+   Until then, the Experience stays in Important Learning. A later answer follows Section 6 item 3.
+
+Each part stands in one target: the widest one that it helps and that items 1 to 3 allow.
 
 A general Knowledge Base Experience states a project-neutral lesson.
 Keep the project name in its Source reference.
@@ -241,12 +301,13 @@ Merge Experiences that share one lesson.
 4. Compare each Experience with governing sources and existing Knowledge Base content.
 5. Verify evidence, novelty and limitations.
 6. Apply the routing test in Section 11.3.
-7. Consolidate each contribution to the general Knowledge Base or to a Deliverable Guideline under Section 8.
-8. Pass each Identity-level Experience to the Identity Context update.
-9. Preserve circumstances, user intent, the actual result, evidence, limitations and future applicability.
-10. Apply each Experience directly to its target. No record stores the routing.
+7. Consolidate each Experience for Important Learning into that Chapter yourself, at the Identity Context update.
+   Show the user no list of it.
+8. Preserve circumstances, user intent, the actual result, evidence, limitations and future applicability.
+9. No record stores the routing.
 
-Closed Job Records and Minutes need no Experience entry.
+The Final Minutes hold the user's judgments and the lessons that the user has agreed to under the [meeting-agent](../meeting-agent/SKILL.md) Skill Section 9 step 5.
+The Job Record holds its Learning Candidates and Decision Changes. Neither needs another Experience entry.
 
 ## 12. Deliverable Guideline
 
@@ -270,8 +331,7 @@ Every Deliverable has a Guideline, whatever its Workflow, including work done wi
    The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 7 item 14 lists its content.
 7. The Guideline holds the direction of each text it covers. The meeting-agent Skill Section 7 item 16 defines the direction.
 8. The Guideline holds the user's judgments on results of this kind of Deliverable that Section 11.3 routes to it.
-   Each one states what the user finds wrong or good, the reason and the User's words.
-   After a rejection of work that a challenger approved, it also states the lesson that a challenger can judge by.
+   Each one states what the user finds wrong or good, the user's reason and the User's words.
    Rationale: the challenger of this Deliverable and of each similar one uses them.
 
 ### 12.3 Owner and timing
@@ -279,7 +339,7 @@ Every Deliverable has a Guideline, whatever its Workflow, including work done wi
 1. The Meeting Agent that governs the Deliverable creates and maintains the Guideline.
 2. Discuss its content at the Meeting that decides the Deliverable. The Minutes then hold everything the Guideline needs.
    Create it after that Meeting closes, from the verified Closed Minutes, under the [meeting-agent](../meeting-agent/SKILL.md) Skill Section 10 step 1.
-3. Consolidate it after every review Meeting, from the verified Closed Minutes.
+3. Consolidate it after every review Meeting, from the verified Closed Minutes. Include the user's judgments under Section 12.2 item 8.
 4. Guideline consolidation runs beside scoped Knowledge Base consolidation under Section 7.
 
 ### 12.4 Arrangement and location

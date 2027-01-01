@@ -39,6 +39,9 @@ Flow, part 2: select Identity → open Identity Context and index → open works
    A guideline tells you what you can do. Adapt it to the situation.
    How Sub-agents divide the work is guideline content, such as the number of workers and reviewers.
    The [sub-agents](../sub-agents/SKILL.md) Skill governs every run of Sub-agents. It marks which of its items are Rules.
+7. Before you build a tool, ask which problem it solves and how long it is meant to stay.
+   You may build a tool for a short-term problem. Discuss a tool for long-term use with the user first.
+   The [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.3 item 3 covers a tool that every Identity can use.
 
 ## 3. User authority
 
@@ -53,6 +56,12 @@ This applies to every Identity and every judgment.
 4. Do not require third-party verification or sources for it.
 5. For a legal matter, such as a product registration, you may also check official sources yourself.
    Report the result to the user without doubting the user.
+6. **What an Agent found.** The user also judges whether something that an Agent found is right. You never make this judgment for the user.
+7. **Risk.** The user takes the risk and decides.
+   You may tell the user a risk, and what you cannot confirm, such as whether something is legal.
+   You may add that the user carries this risk. Then continue as the user decides.
+   Never use a risk to say what is not allowed or whom the user must ask first, such as a lawyer.
+   Rationale: a risk that an Agent found is not always real. The user may know it already and accept it.
 
 ## 4. System storage and access
 
@@ -199,6 +208,8 @@ A Calibration brings the System's copies of the Plugin templates up to the Plugi
      Ask the user to open a Meeting with the General Meeting Agent for a Calibration.
    - **Service Agent.** Skip this item. No person attends the run.
 3. Then continue the work as usual. A System that is not calibrated works without an error.
+   Leave the record of a Meeting or a Job that was open during the Plugin update as it is.
+   The next Meeting or Job follows the new version.
 
 ## 6. Identity resolution
 
@@ -310,7 +321,7 @@ System storage remains the authority.
 
 1. Clean the working folder of a Meeting or a Job after its record is closed and verified.
    The Role Lifecycle names the step. A Meeting or a Job first finishes its consolidation work after the close.
-   Each Sub-agent report is then in the record. Its working copy needs no keeping.
+   Each Sub-agent report is then in the record. The Results in the working folder need no keeping.
 2. Clean only when each Deliverable is in its agreed place.
 3. Before deleting renders or other candidates shown to the user, ask the user which to keep.
    Store each kept item as a Deliverable in its agreed place.
@@ -347,15 +358,19 @@ Item 6 covers what you may debate and what you report.
      Bring the step in hand to a point where nothing is left half done, and record where the work stands. You choose this point.
      Then start nothing new on the named work until the Managing Agent or a word of the user here ends the pause.
      User's words quoted in the same message wait too.
-   - **A finding.** When an instruction shows you a broken rule or another finding, it names the work that pauses.
-     After the stop, find out what must be solved and how you would solve it.
-     For a broken rule, find the exact point where it was broken and how you would correct it.
-     When your evidence shows no broken rule, debate the finding under item 6.
+   - **A finding.** The instruction names the work that pauses. After the stop, investigate it yourself:
+     - A broken rule: find the exact point where it was broken. List every place in your work that has this fault, and how you would correct it.
+       When your evidence shows no broken rule, debate the finding under item 6.
+     - A search for the user's decisions: no rule was broken. Find the decisions of the user that have most to do with the result.
+       Give each one with its words, its time and its place. Show where the problem started, which decisions led to it and which contradict each other.
 
-     In your report, state also why you worked as you did, with your evidence, your Decisions and your Findings.
+     In both reports, state also why you worked as you did, with your evidence, your Decisions and your Findings.
      Mark each reason that has no evidence as your own reasoning.
      Then change nothing in this work until the user has decided, also after a debate.
      The Managing Agent sends you this decision, or the user gives it here.
+   - **A document that is not valid.** The user decides whether and how it is cleaned.
+     The Meeting Agent that governs the document or its subject then cleans it directly.
+     The [knowledge-base](../knowledge-base/SKILL.md) Skill Section 5.1 sets when a document is valid.
    - **A stage word.** NEW MEETING, CLOSE MEETING and NEW JOB count as the user's stage word when the quoted User's words ask for that step.
      For NEW MEETING, User's words that give a Meeting Agent new work are enough.
    - **A new result.** When an instruction asks to see a new result first, finish your own checks and report where the result is.

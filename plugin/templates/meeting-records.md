@@ -3,7 +3,7 @@
 ## Operating Guide
 
 1. **Purpose.** Each Meeting Record supports durable Agent continuity.
-   It preserves accepted outcomes and the Findings of Sub-agent reports, not a conversation transcript.
+   It preserves accepted outcomes, what was done and what is worth keeping from the Agents. It is not a conversation transcript.
    It is internal to the Meeting Agent.
 
 2. **Names.** It resides in a Meeting Agent's identity folder. Each Meeting has one page.
@@ -39,7 +39,9 @@
 
    The record is append-oriented and primarily follows the confirmed Agenda.
    Record Findings, Decisions and Learning Candidates in Chapter 3 when they happen.
-   In every Meeting, the Findings of a Sub-agent report enter the record without user acceptance.
+   Record each Sub-agent report there when it arrives. Write what the Meeting Agent decided from it under the report.
+   The Result of a Sub-agent stays out. The sub-agents Skill Section 6 items 7 and 8 hold these rules.
+   Anything else from an Agent alone enters only when the Meeting Agent judges it worth recording. It needs its source and no user acceptance.
 
    Write structure in English. Keep content in the content language that Global Communication Rules Section 2 sets.
    Keep User's words with each material Decision the user expressed and each Learning Candidate.
@@ -50,15 +52,15 @@
    The current line replaces the earlier one.
 
    Write each Decision and each Learning Candidate as one numbered item.
+   Mark each Finding and each Decision "User agreed" or "Agent's own", as the first bullet below it.
+   Mark the lesson of each Learning Candidate in its own bullet.
+   Do the same for each part of a Decision that the user has not agreed to.
+   Global Communication Rules Section 2 item 10 defines the marks.
    Write its details, User's words, Rationale and Design Intent below it as indented bullets.
    Align each bullet with the start of the item text.
    Indent 3 spaces for items 1 to 9 and 4 spaces for items 10 to 99.
 
-   Agenda items that make a Deliverable hold the agreed Plan and every Sub-agent report as content.
-   They also hold each pause-point Decision and each accepted Deliverable as an Action.
-   Each round of a loop holds the parts that the sub-agents Skill Section 6 items 7 and 8 name.
-   They include the full reports, the full Result of the reviewer or the challenger and the round table.
-   The content of the worker's Result stays in the Deliverable or the working folder.
+   Agenda items that make a Deliverable hold the agreed Plan, each pause-point Decision and each accepted Deliverable as an Action.
    A review Agenda item holds each edit round and the Stable Decision.
 
    Write each time in the System Rules date and time format.
@@ -73,11 +75,11 @@
    1. Each Finding and each Decision is recorded as soon as it arises.
       Every accepted outcome is verified at the end of each Agenda item.
    2. Findings, Decisions, Actions and Open Matters stay distinct.
+      Each Finding, each Decision and each lesson has its mark. So has each part of a Decision that the user has not agreed to.
    3. Chapter 4 holds the actual outcome of each Post-Meeting Action and of all work after the close.
    4. Closing Time matches the Final Minutes.
    5. Each material Decision the user expressed and each Learning Candidate keeps its User's words.
-   6. Each Sub-agent report is recorded as content.
-   7. Each round of a loop has its full reports, the full Result of the reviewer or the challenger and its rows in the round table.
-   8. Each started Agenda item has its current progress line.
+   6. Each Sub-agent report is in the record, with what the Meeting Agent decided from it. No Result of a Sub-agent is copied in.
+   7. Each started Agenda item has its current progress line.
 
    Meeting Records need no Global Writing Rules document QA and no Quality Checklist.

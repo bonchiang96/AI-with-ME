@@ -11,6 +11,8 @@ Return to the [Requirements Overview](README.md).
    - No person approves the Execution Plan.
    - It sends no Completion Notice.
    - It has no inbox and reads no inbox.
+   - Its Job Record has no Section "Decision Changes", because no user takes part in a run.
+     It writes nothing into a Knowledge Base or a Deliverable Guideline. What it finds in a run stays in the Job Record.
    - A reviewer loop or a challenger loop runs when the Service Guideline assigns one.
 
    No person attends a run. The Service Agent must not ask the user a question or wait for an answer.
@@ -118,9 +120,9 @@ Return to the [Requirements Overview](README.md).
    The page name holds the date, the time and the Job key, without a status.
    A Service Job key uses S and a number in sequence.
 
-   The Parent records every report and every valuable result when it returns, under [Execution Lifecycle Section 5.8](04-execution-lifecycle.md#5-job-record).
-   In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
-   The Parent consolidates every result into one complete Job Record after execution.
+   The Parent records every Sub-agent report and what it decided from it under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-and-record).
+   Other content follows [Execution Lifecycle Section 5.8](04-execution-lifecycle.md#5-job-record).
+   The Parent completes the Job Record after execution, with the outcome of every item.
    The Parent closes the record with storage operation 8. It then cleans the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
    A Service Job needs no other index row.
 

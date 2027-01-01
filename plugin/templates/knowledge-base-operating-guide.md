@@ -8,7 +8,10 @@
    The Index is the second Knowledge Base discovery level.
 
    A scoped Knowledge Base stores external subject knowledge for a defined Scope.
-   The general Knowledge Base stores cross-Identity Experiences that improve the System. Every Identity contributes to it.
+   The general Knowledge Base stores cross-Identity Experiences that improve the System. Every Identity can propose one.
+   An Experience enters it only when the user has agreed that the work follows it from then on.
+   Only content that the user states, or agrees is right, enters a Knowledge Base.
+   It enters only from the Closed Minutes of a Meeting that hold this agreement.
    A Deliverable Guideline follows the same format as a Knowledge Base.
 
 2. **Names.**
@@ -43,7 +46,7 @@
    3. Description: what the Knowledge Base covers.
 
    Bootstrap adds the line for the general Knowledge Base.
-   Any Identity adds a line when it creates a Knowledge Base.
+   A Meeting Agent adds a line when it creates a Knowledge Base.
    Change a Description only when the Knowledge Base's Topic changes.
 
 6. **Local QA criteria.** Check these points after each change to a Knowledge Base:
@@ -52,6 +55,7 @@
    2. The Contents Chapter names every Chapter.
    3. The Knowledge Base holds only currently valid content within its Scope.
    4. Its Index line still matches the Knowledge Base.
+   5. The Closed Minutes of a Meeting hold everything that the change added, with the user's agreement.
 
    Check these points after each change to the Index:
 

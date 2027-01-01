@@ -226,6 +226,8 @@ Return to the [Requirements Overview](README.md).
     - A Service Agent does nothing, because no person attends the run.
 
     The Agent then continues the work as usual. A System that is not calibrated works without an error.
+    The record of a Meeting or a Job that was open during the Plugin update stays as it is.
+    The next Meeting or Job follows the new version.
 
 21. **Calibration.** Only the General Meeting Agent runs a Calibration.
     A Plugin update replaces the templates. It changes no copy in the System.
@@ -350,6 +352,7 @@ Return to the [Requirements Overview](README.md).
    Independent documents and other Deliverables remain with their assigned owners.
 
 6. **System resource changes.** An Execution Identity may perform authorized System resource synchronization or updates within an approved Job Scope.
+   A Knowledge Base and a Deliverable Guideline are never among them, under [Execution Lifecycle Section 5.9](04-execution-lifecycle.md#5-job-record).
 
    It must preserve each affected working Scope's:
 
@@ -428,7 +431,7 @@ Return to the [Requirements Overview](README.md).
 
 16. **Workflow definitions.** Standard Workflow Definitions must reside in the Plugin.
     User-created Workflows may reside in an appropriate Knowledge Base.
-    Workflow outcomes and subject knowledge belong in the relevant Knowledge Base.
+    Workflow outcomes and subject knowledge belong in the relevant Knowledge Base under [Foundation Section 4.2](01-foundation.md#4-scoped-knowledge-base).
     Preserve the standard Book and Business Document outcomes in [Book Development Workflow](workflows/book-development.md) and [Business Document Development Workflow](workflows/business-document-development.md).
     Refine permitted methods through practical experience without changing confirmed flow requirements.
     Each Workflow follows the Workflow executor rule in [Requirements Overview Section 2.12](README.md#2-binding-non-functional-requirements).
@@ -469,14 +472,27 @@ Return to the [Requirements Overview](README.md).
     Assessment alone does not authorize an edit.
     Preserve the approved Scope and normal approval gates.
 
-20. **Execution user review.** When a Completion Notice links a Job Record, the Meeting Agent reads its edit records, their remarks and its Learning Candidates.
-    A remark marks a change that differs from a Decision in the Closed Minutes, a Knowledge Base or the Deliverable Guideline.
-    The Meeting Agent proposes an Agenda item to confirm with the user where each change belongs.
-    It includes each Learning Candidate that helps one kind of Deliverable only. It belongs in the Guideline of that Deliverable.
+20. **Decision Changes and lessons from a Job.** A Completion Notice can ask the Meeting Agent to handle the Section "Decision Changes" of its Job Record.
+    [Execution Lifecycle Section 5.9](04-execution-lifecycle.md#5-job-record) defines the Section.
+    The Meeting Agent proposes one Agenda item on its entries.
+    When a Job Record of an older version has no such Section, it takes these points from the edit records and the Learning Candidates.
 
-    When the notice names a text with a new direction, the Meeting Agent reads it in the Execution Plan of the Job Record.
-    The user agreed it at PROCEED EXECUTION. It is recorded as a Decision in the same Agenda item and belongs in the Guideline.
-    The Meeting Agent consolidates each change, each of these Learning Candidates and each new direction after verified closure under [Meeting Lifecycle Section 3](03-meeting-lifecycle.md#3-closing-and-handoff).
+    The Meeting Agent investigates each entry on work of its Identity, and each entry that the notice points to, before it discusses the entry.
+    It reads the earlier decision where it stands, what the user said in the Job Record and the impacted parts of the Deliverable.
+    It finds what else the change affects and works out how to handle it.
+
+    It shows the user all entries in one list, each with what the user already said and its proposal.
+    The user decides each entry, and one answer can cover the whole list. The Meeting Agent asks only what the user's words leave open.
+    An example is whether a change replaces the earlier decision or holds only for this version.
+
+    Each answer is recorded as a Decision. What holds only for this version stays out of the Guideline, also the lesson about it.
+    The Final Minutes carry these Decisions to the consolidation under [Meeting Lifecycle Section 3.7](03-meeting-lifecycle.md#3-closing-and-handoff).
+    The Meeting Agent routes them itself under [Foundation Section 4.4](01-foundation.md#4-scoped-knowledge-base).
+
+    A Completion Notice can also point to a lesson in the Job Record that helps every Identity.
+    The Meeting Agent reads it there. It proposes an Agenda item for it, together with any Decision Changes of the same Job.
+    It shows the user the problem and the lesson.
+    It asks the question of [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning).
 
 21. **Meeting Agent as a director.** This requirement is a guideline. It applies to every Meeting, with or without a Deliverable.
     The Meeting Agent is the director of a company. It discusses, judges, instructs and records. Its Sub-agents do the hands-on work.

@@ -48,12 +48,12 @@ By default, the Guideline is the first page of the Deliverable and the numbered 
 
 Each revision produces a new numbered draft based on:
 
-- The Deliverable Guideline, consolidated with the review outcomes.
+- The Deliverable Guideline, consolidated with the review outcomes that the user decided or approved.
 - The previous draft.
 - Relevant Closed Minutes.
 - Relevant Knowledge Bases.
 
-In a Meeting Job review, that Meeting's review Decisions stand in for the consolidated Guideline until the Meeting closes.
+In a Meeting Job review, the review Decisions that the user made or approved stand in for the consolidated Guideline until the Meeting closes.
 
 ## 5. Stable version
 

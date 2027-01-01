@@ -84,10 +84,7 @@ These rules apply to every check.
    Name who performed each check: the Agent itself or the Sub-agent by its role.
    Without a genuine Sub-agent, the author runs a separate complete pass of the check itself. Record that.
 8. **Sub-agent reports.** A Sub-agent report is part of the Meeting Record or the Job Record as evidence.
-   Paste the full report, or record the parts you choose, such as a table of the reviewed items.
-   Record every point of a reviewer or a challenger in full, from its Result or its report.
-   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
-   Record the report when it arrives, before any cleanup of the working folder.
+   The [sub-agents](../sub-agents/SKILL.md) Skill Section 6 items 7 and 8 set what the record holds of each report and its Result.
 9. **Language.** Apply the language rules of the [global-communication-rules](../global-communication-rules/SKILL.md) Skill.
 10. **Checks in a loop.** When a Sub-agent makes a draft in a loop, C4 runs inside the loop. For text under C1, C1 also runs there.
     - The worker runs these checks as its own QA on each version it delivers, including its last change at the loop maximum.
@@ -233,7 +230,7 @@ C5 checks that a reader-facing text reads well. A check that each requirement is
    5. Send the author one numbered retry list built from these blockers. Mark the user's own numbers as fixed.
       Each item holds the place and the problem that the reader found. The author decides the change.
       One retry is usually enough.
-4. **Result.** Record the reader's findings and the retry list.
+4. **Result.** Record the reader's report, and the retry list under it.
 
 ### 4.6 C6 Whole-result check
 

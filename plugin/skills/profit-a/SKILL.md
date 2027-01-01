@@ -35,9 +35,13 @@ Define these six elements:
 6. **T — Template.** What the Result and the report hold. The Parent sets this for each Sub-agent Prompt, to fit the work at hand:
    1. **Result.** What the Result contains, where the Sub-agent writes it and which format it has.
       The Parent chooses the format, such as a table, code or a document with given headings and Sections.
-   2. **Report to the Parent.** What the Parent wants to know after the work.
-      From the report, the Parent knows how to read the Result. Each case differs, so these are examples only:
-      - A review or a challenge: whether it approves the work, how many points there are, which are serious or minor and where they stand, and what is good.
+   2. **Report to the Parent.** What the Parent and a later reader need to know about the work.
+      The record of the work holds the report and leaves the Result out.
+      The report therefore covers everything in the Result that they need, in few words.
+      From the report, the Parent also knows how to read the Result. Each case differs, so these are examples only:
+      - A review or a challenge: whether it approves the work, and every point by its number in one or two sentences.
+        A point states what is good, or the problem with its place, its reason and whether it is serious or minor.
+      - Research: what was found, with the sources, what it means for the question and what is uncertain.
       - Other work: what was made or changed, what is important in it and how the Sub-agent came to it, and what is uncertain.
 
    One question decides the parts of the Template for every Sub-agent: does the Parent itself need the content of the Result?
@@ -45,7 +49,7 @@ Define these six elements:
      A reviewer loop and a challenger loop always have two parts.
      The Result of a reviewer or a challenger is its complete check or challenge, with every point.
    - **Yes: the report only.** Examples are the reading of a script and of records.
-     The Sub-agent returns the whole content in the report and writes no file.
+     The Sub-agent returns this content in the report and writes no file.
 
    A Prompt for any other AI task has only the first part, the Result.
 

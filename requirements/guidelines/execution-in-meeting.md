@@ -73,7 +73,7 @@ Return to the [Requirements Overview](../README.md).
 
    The Parent monitors the reviewer and the challenger under [Sub-agents Section 4.2](sub-agents.md#4-loops). It does not redo the review or the challenge.
    Rationale: the Parent's context holds the whole Meeting. A reviewer or a challenger Sub-agent has a clean context.
-   The Parent combines and records each round under [Sub-agents Sections 6.7 and 6.8](sub-agents.md#6-feed-of-each-round).
+   The Parent records each round under [Sub-agents Sections 6.7 and 6.8](sub-agents.md#6-feed-and-record).
 
 4. **Pause points.** At each pause point, show the worker's work to the user before any acceptance review.
    Pass the user's input to the worker in the User's words. [Sub-agents Section 2](sub-agents.md#2-context-size) sets whether the same worker continues.
@@ -91,7 +91,7 @@ Return to the [Requirements Overview](../README.md).
    The Feed of the reviewer or the challenger holds the saved Deliverable and the original Feed of Section 4.2.
 
 2. **Human review.** Present the saved Deliverable to the user.
-   Present the reports of the reviewer and the challenger with the points and judgments of the round table.
+   Present the reports of the reviewer and the challenger with the Parent's judgment on each point.
    Give the user Agenda space for the user's own review. Consolidate these points and the user's review.
 
 3. **Revision.** [Sub-agents Section 4.10](sub-agents.md#4-loops) sets what follows each remark of the user.

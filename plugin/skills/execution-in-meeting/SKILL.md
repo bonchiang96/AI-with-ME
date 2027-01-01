@@ -64,7 +64,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
    - **Challenger.** It also receives its basis under the sub-agents Skill Section 4 item 5.
 4. Monitor the reviewer and the challenger under the sub-agents Skill Section 4 item 2. Do not redo the review or the challenge.
    Rationale: your context holds the whole Meeting. A reviewer or a challenger Sub-agent has a clean context.
-   Combine and record each round under the sub-agents Skill Section 6 items 7 and 8.
+   Record each round under the sub-agents Skill Section 6 items 7 and 8.
 5. At each pause point, show the worker's work to the user before any acceptance review (storage operation 13).
    Pass the user's input to the worker in the User's words. The sub-agents Skill Section 2 sets whether the same worker continues.
    Section 4 item 9 of that Skill sets what follows each remark of the user at a pause point.
@@ -84,7 +84,7 @@ The Agenda may change during the Meeting. An example is a return to the Delivera
 ### 5.2 Human review
 
 1. Present the saved Deliverable to the user (storage operation 13).
-   Present the reports of the reviewer and the challenger with the points and judgments of the round table.
+   Present the reports of the reviewer and the challenger with your judgment on each point.
 2. Give the user Agenda space for the user's own review.
 3. Consolidate these points and the user's review.
 

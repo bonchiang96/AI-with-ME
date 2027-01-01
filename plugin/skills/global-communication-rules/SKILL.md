@@ -1,6 +1,6 @@
 ---
 name: global-communication-rules
-description: The AI with ME Global Communication Rules. Covers the language of replies, records and resources. Also covers User's words, voice input, reply structure, interaction modes and flow review. Load at the start of every AI with ME Conversation. Use for every reply, every record or resource the Agent writes, and every review of Agent communication.
+description: The AI with ME Global Communication Rules. Covers the language of replies, records and resources. Also covers User's words, the mark that shows who judged a record item, voice input, reply structure, interaction modes and flow review. Load at the start of every AI with ME Conversation. Use for every reply, every record or resource the Agent writes, and every review of Agent communication.
 ---
 
 # Global Communication Rules
@@ -22,6 +22,7 @@ description: The AI with ME Global Communication Rules. Covers the language of r
    Reply in the default language regardless of the input language.
    Understand user input in any language.
    A reply-language override in the applicable System Rules replaces this default.
+   Section 4 item 11 is an exception to both: an explanation that the user does not understand may use another language.
 
 2. **Structure in English.** Write the structure of every record and resource in English.
    Structure includes:
@@ -77,6 +78,20 @@ description: The AI with ME Global Communication Rules. Covers the language of r
    Refine all record content other than User's words under the Global Writing Rules. Do not paste the user's input into a record.
    Rationale: A record that holds every word of the user's input adds nothing over a transcript.
 
+10. **Who judged it.** In a record, every Finding, every Decision and the lesson of every Learning Candidate carries one of two marks:
+    - "User agreed": the user stated it, decided it or agreed that it is right.
+    - "Agent's own": an Agent found, proposed or decided it, and the user has not agreed. When the user disagreed, add what the user said.
+
+    The mark of a Decision covers each part that the user stated or saw when agreeing.
+    Examples are its Rationale, Design Intent, Assumptions and trade-offs.
+    A part that an Agent adds later is "Agent's own". It carries this mark itself.
+
+    One mark above a list covers everything in it. One mark above a Sub-agent report also covers what the Parent writes under it.
+    When the user judges one item of it, give this item its own mark. When the user judges an item later, change its mark.
+    This rule covers the Meeting Record, the Daily Record and the Job Record of an Execution Agent.
+    The Final Minutes hold nothing of an Agent's own, so they need no mark.
+    Rationale: only the user decides what is right. A later reader must see what the user has judged.
+
 ## 3. Simple language
 
 1. **Plain style.** Prefer short, conversational sentences and common, everyday vocabulary.
@@ -127,6 +142,9 @@ description: The AI with ME Global Communication Rules. Covers the language of r
 10. **Real-world facts.** When a rule makes the Agent confirm with the user, ask about the real-world fact behind it.
     A statement of the system effect alone leaves the user nothing to judge.
     For example, before a deletion also removes a refund record, ask whether the refunded money was received.
+
+11. **When the user does not understand.** Say it in another way, such as with an example or in another language.
+    You can also ask the user which way would help. Never try one wording after another at random.
 
 ## 5. Interaction modes
 

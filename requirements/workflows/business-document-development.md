@@ -28,12 +28,12 @@ Return to the [Requirements Overview](../README.md).
 
 3. **Numbered revisions.** Each revision produces a new numbered draft based on:
 
-   - The Deliverable Guideline, consolidated with the review outcomes.
+   - The Deliverable Guideline, consolidated with the review outcomes that the user decided or approved.
    - The previous draft.
    - Relevant Closed Minutes.
    - Relevant Knowledge Bases.
 
-   In a Meeting Job review, that Meeting's review Decisions stand in for the consolidated Guideline until the Meeting closes.
+   In a Meeting Job review, the review Decisions that the user made or approved stand in for the consolidated Guideline until the Meeting closes.
 
 4. **Stable version.** When the user approves a draft, the Meeting Agent records it as the Stable version in the Minutes.
    The Stable version is the baseline for later drafts.

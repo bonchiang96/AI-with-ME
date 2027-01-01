@@ -4,6 +4,9 @@
 
 1. **Purpose.** Final Minutes give a consolidated, independently readable account of one Meeting.
    Later Execution reads them for applicable instructions without the Meeting Record.
+   They hold only what has the user's agreement and what was done.
+   What was done is a fact of the work, such as which Deliverable was finished, where it is and whether it was checked.
+   What comes from an Agent alone has its place in the Meeting Record. The Meeting Record Locator leads there.
    Closed Final Minutes are immutable.
 
 2. **Names.** It resides in a Meeting Agent's identity folder. Each Meeting has one page.
@@ -65,6 +68,7 @@
    6. Each Deliverable this Meeting decided has its full Guideline content.
    7. Each Deliverable this Meeting decided has its executor and any Execution arrangement.
    8. Deliverable work in this Meeting has its agreed Plan, accepted Deliverables, review Decisions and Stable Decision.
-      Each loop has its main problems, their changes and its defended points with their reasons.
-   9. Material gaps are identified without speculation.
-   10. The file holds only current truth.
+      Each Deliverable has the checks that ran on it, with their results.
+   9. The user's judgments on a Deliverable and each lesson that the user has agreed to are present.
+   10. Nothing in the file is marked "Agent's own" in the Meeting Record. This covers each part of a Decision and each lesson too.
+   11. The file holds only current truth.

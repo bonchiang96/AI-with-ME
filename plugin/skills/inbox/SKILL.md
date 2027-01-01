@@ -35,8 +35,10 @@ A further Type is a customization added through System Rules.
    Give the exact source locator of that version in the Handoff.
 2. The recipient applies its own Scope selection and execution approvals.
 3. A Completion Notice reports verified completed work, the outcome, the authoritative record, Deliverable references and recipient relevance.
+   It also says when the Job Record has Decision Changes or a lesson for the recipient to handle.
+   The [execution-agent](../execution-agent/SKILL.md) Skill Section 13 item 6 holds this rule.
 4. Send a Completion Notice only after the full assigned Protocol completes.
-5. A Completion Notice does not instruct the recipient or create execution authority.
+5. A Completion Notice gives the recipient no other instruction. It creates no execution authority.
 6. Information only informs the recipient. Use it for any matter the recipient should know.
    Examples: you used the recipient's work, or something the recipient owns may need a change.
 7. Information does not request work or report a completed Job. It creates no execution authority.
@@ -52,7 +54,8 @@ A further Type is a customization added through System Rules.
 3. Ref is the key of a closed record in the sender's 01 Index.
    For Information without a related record, leave Ref empty and give the source link in the Message.
 4. Write the Message in Strict Mode under the [Global Writing Rules](../global-writing-rules/SKILL.md).
-   Reference the record. Never copy a document body into the Message.
+   Keep the Message a short pointer to the record, which holds the complete content.
+   Never copy a document body into the Message.
    Send only after the record is in System storage and its Deliverable is in the agreed place.
 5. Verify the saved row (storage operation 10).
 6. A saved row does not prove that the recipient has read it.
@@ -69,6 +72,7 @@ Read the inbox at the start order step of the [meeting-agent](../meeting-agent/S
       The meeting-agent Skill Sections 6 and 10 set when.
    3. Do the matter's work inside its Agenda item.
       From a Completion Notice, only the originating Meeting Agent registers the Deliverables in the 01 Index.
+      For Decision Changes and a lesson from a Job, follow the meeting-agent Skill Section 12.1.
       For Information, update your own context when relevant.
       For a Service Agent fallback, read the Job Record.
 3. An Execution Agent routes the outcome to every relevant place:

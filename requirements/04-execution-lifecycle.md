@@ -129,7 +129,7 @@ Return to the [Requirements Overview](README.md).
    The direction comes from the Deliverable Guideline.
    When the Guideline holds none, the Execution Agent proposes it from the Guideline's content and the Closed Minutes.
    It shows the direction to the user with the item. PROCEED EXECUTION then agrees it with the Plan.
-   The Completion Notice brings this direction to the Guideline under [Section 3.5](#3-completion-and-communication).
+   [Section 5.9](#5-job-record) brings this direction to a Meeting.
 
    Include ordered execution steps covering the entire Job.
    [Sub-agents Section 4.12](guidelines/sub-agents.md#4-loops) sets how the work on a Deliverable is divided into steps.
@@ -195,11 +195,11 @@ Return to the [Requirements Overview](README.md).
 
    A round is one user instruction and the resulting change.
    Each round is an edit record in the Job Record. An edit record holds the item, the time, the User's words and the change.
-   A remark is added to the edit record when its change differs from an earlier decision.
+   When the change differs from an earlier decision, it also gets an entry under [Section 5.9](#5-job-record).
 
    After the user's OK, no further C1 Writing checking runs unless the user asks.
    An edit record holds the change and is not a Learning Candidate. The point that the user raises is a Learning Candidate under Section 2.10.
-   Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
+   Rationale: a change can suit one Deliverable only. The user decides in a Meeting whether it replaces the earlier decision.
 
 10. **Learning Candidates.** Record each user correction or stated success as a Learning Candidate in the Job Record when it happens.
     Learning Candidates follow [Records, Messaging and Experiences Sections 3.6 and 3.7](05-records-messaging-and-experiences.md#3-experience-learning).
@@ -212,22 +212,25 @@ Return to the [Requirements Overview](README.md).
    1. For a Deliverable made in several steps, run C6 under [Quality Section 1.9](06-quality.md#1-quality-checks) after the last step, before C2.
       Run C2 Save check under [Quality Section 1.5](06-quality.md#1-quality-checks) on each saved Deliverable. Verify their Job Record entries.
    2. Verify that every item is complete. Verify the complete final Job Record.
+      Review the whole Job for entries that [Section 5.9](#5-job-record) still lacks.
    3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time. Close the record with storage operation 8.
    4. Add one Jobs row to the index under [Foundation Section 5.3](01-foundation.md#5-identity-folder-index-and-inbox). Verify the row.
       Indexing follows [Environments and Acceptance Section 2.8](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   5. Optionally maintain relevant verified Knowledge Base content within approved authority.
-   6. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
-   7. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
-   8. Clean the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
-   9. Send relevant Completion Notices last as inbox rows.
+   5. Perform full-lifecycle Experience Capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
+      It writes only into the Agent's own Identity Context, in step 6.
+      When a lesson that the Agent concluded helps every Identity, the Agent also writes it complete into Chapter 4 of the Job Record.
+      It states which problem it met and what it learned from it.
+   6. Update Identity Context in one step under [Foundation Section 3.14](01-foundation.md#3-identity-context).
+   7. Clean the Job's working folder under [Environments and Acceptance Section 2.16](07-environments-and-acceptance.md#2-hybrid-local-working-and-deliverable-storage).
+   8. Send relevant Completion Notices last as inbox rows.
 
    After the Completion time, the Job Record stays open for new entries at the end of its Chapter 4.
    Everything done for the Job is recorded there when it happens, each entry with its time.
-   Examples are each round of a loop, each check result, the outcome of steps 4 to 9 and work after the Completion Notices.
+   Examples are each round of a loop, each check result, the outcome of steps 4 to 8 and work after the Completion Notices.
    Rationale: later work on the Job needs a record, as in the Meeting Record after a Meeting closes.
+   The Section under [Section 5.9](#5-job-record) also takes new entries then.
 
    Apply System Rules to actual persistence and indexing.
-   Knowledge Base maintenance remains discretionary for independently discovered knowledge under [Foundation Section 4.7](01-foundation.md#4-scoped-knowledge-base).
 
 2. **Proof of Job.** A completed Working Document must preserve:
 
@@ -256,12 +259,18 @@ Return to the [Requirements Overview](README.md).
    Review every incorporated Work Request and its authoritative sources.
    Notify other directly related registered Identities when their current Responsibilities intersect the completed outcome.
 
-   Each Completion Notice links the Job Record. The Meeting Agent reads its edit records, their remarks and its Learning Candidates.
-   It confirms with the user where each change belongs.
-   Each Learning Candidate that helps one kind of Deliverable only belongs in the Guideline of that Deliverable.
+   Each Completion Notice links the Job Record.
+   When the Section "Decision Changes" has entries on work of the recipient, the notice asks the recipient to handle this Section.
+   The notice to one originating Meeting Agent also asks it to handle these points, and points to each one:
 
-   When the Plan agreed a direction that the Deliverable Guideline does not hold, the notice names the text.
-   The Meeting Agent brings the direction to the Guideline under [System, Identity and Entry Section 2.20](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
+   - An entry that concerns every Identity.
+   - A lesson under Section 3.1 step 5.
+
+   A Job that was open during the Plugin update may have no such Section.
+   The notice then asks the recipient to take the user's changes from the edit records and the Learning Candidates.
+
+   The notice repeats no entry and no lesson. One added after the notice needs a new notice.
+   The Meeting Agent handles them under [System, Identity and Entry Section 2.20](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
 
    Resolve exact Identities and relevance.
    Avoid unrelated or duplicate notices.
@@ -271,7 +280,7 @@ Return to the [Requirements Overview](README.md).
 
 The [Sub-agents](guidelines/sub-agents.md) module governs every Sub-agent of the Execution Lifecycle.
 It covers context size, models, the loops, who edits a draft and the loop maximum.
-It also covers the Feed and the record of each round and the instruction detail.
+It also covers the Feed of each round, what the record holds of each Sub-agent and the instruction detail.
 
 1. **Substantive authorship.** When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
    Check actual creation and supervision capabilities.
@@ -332,7 +341,7 @@ It also covers the Feed and the record of each round and the instruction detail.
    - Supporting sources.
 
    The approved Plan holds the direction of each text under Section 2.2.
-   Each Sub-agent of a loop receives the direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-of-each-round).
+   Each Sub-agent of a loop receives the direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-and-record).
 
    The Child independently determines:
 
@@ -355,7 +364,7 @@ It also covers the Feed and the record of each round and the instruction detail.
    Each Deliverable has a reviewer loop under [Sub-agents Section 4.3](guidelines/sub-agents.md#4-loops).
    The Parent chooses a challenger loop and the order under Sections 4.4 and 4.9 of that module.
    It monitors the reviewer and the challenger under Section 4.2 of that module.
-   It combines and records each round under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-of-each-round).
+   It records each round under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-and-record).
 
    In each round of a challenger loop, a challenger Sub-agent challenges the entire candidate.
    Its basis follows [Sub-agents Section 4.5](guidelines/sub-agents.md#4-loops).
@@ -455,15 +464,35 @@ It also covers the Feed and the record of each round and the instruction detail.
    5. Final Job Completion.
 
 8. **Job Record content.** The Job Record must carry all content of lasting value. It sets no limit on the kind of content.
-   The Parent judges which content has value and records it in the Job Record:
+   The Parent records this content:
 
-   - Every report that a Sub-agent returns, such as research, review, QA and test reports.
+   - Every report that a Sub-agent returns and what the Parent decided from it, under [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-and-record).
    - The Parent's own research and reports that later work can use.
    - Valuable information from discussion with the user.
 
-   The Job Record holds the content itself: the full report or the parts the Parent chooses, under [Quality Section 1.3](06-quality.md#1-quality-checks). A local path alone does not preserve it.
-   In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
+   The Parent judges which of its own research and which discussion has lasting value.
+   The Job Record holds this content itself. A local path alone does not preserve it.
 
    The Parent records each report when it arrives. It records discussion with the user as it happens, as far as practical.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
    The Meeting Agent learns from the Job Record what the Job did and what happened.
+
+9. **Decision Changes.** An Execution Agent writes nothing into a Knowledge Base or a Deliverable Guideline.
+   This holds also when the user agrees in the Job. [Foundation Section 4.7](01-foundation.md#4-scoped-knowledge-base) requires a Meeting for it.
+   The Section "Decision Changes" in Chapter 5 of the Job Record brings what the user said in the Job to that Meeting.
+
+   The Agent adds an entry when the user asks for something that differs from an earlier decision. It holds:
+
+   - The earlier decision and where it stands, such as a point in the Closed Minutes, a Knowledge Base or the Guideline.
+   - What the user asked to change it from and to.
+   - The parts of the Deliverable that this impacted.
+
+   The Agent also adds an entry when the user said or agreed to something new that later work should rest on.
+   Examples are a fact, a judgment on a result and a direction that the Plan agreed.
+   The entry states that no earlier decision covers it, what the user said and the impacted parts. When the Agent is unsure, it adds the entry.
+
+   One entry covers one point, with every edit record and Learning Candidate about it.
+   An entry says nothing on how to handle it, and the Agent does not ask the user about it.
+   The Meeting Agent investigates it and settles it with the user.
+   What an Agent found or concluded alone is no entry. It stays in the record as the Agent's own.
+   Section 3.1 step 5 brings one kind of it to a Meeting: a lesson that helps every Identity.

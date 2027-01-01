@@ -66,10 +66,7 @@ Return to the [Requirements Overview](README.md).
       The record names who performed each check: the Agent itself or the Sub-agent by its role.
       Without a genuine Sub-agent, the author runs a separate complete pass of the check, and the record states that.
    8. A Sub-agent report is part of the Meeting Record or the Job Record as evidence.
-      The Parent pastes the full report or records the parts it chooses, such as a table of the reviewed items.
-      It records every point of a reviewer or a challenger in full, from its Result or its report.
-      In a loop, [Sub-agents Section 6.8](guidelines/sub-agents.md#6-feed-of-each-round) sets what each round records.
-      The report reaches the record when it arrives, before any cleanup of the working folder.
+      [Sub-agents Sections 6.7 and 6.8](guidelines/sub-agents.md#6-feed-and-record) set what the record holds of each report and its Result.
    9. **Checks in a loop.** When a Sub-agent makes a draft in a loop, C4 runs inside the loop. For text under C1, C1 also runs there.
       - The worker runs these checks as its own QA on each version it delivers, including its last change at the loop maximum.
       - The reviewer runs these checks on each version it receives.

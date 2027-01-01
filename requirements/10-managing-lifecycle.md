@@ -32,7 +32,7 @@ Return to the [Requirements Overview](README.md).
 
 3. **Boundaries.** The Managing Agent must keep these boundaries:
 
-   - It manages by the rules and never changes a rule.
+   - It manages by the rules and never changes a rule or adds one.
      The General Meeting Agent governs the rules of the System.
    - It never edits what belongs to an Identity. It instructs the Identity.
    - It brings no content from a session to the user. When content needs the user, it names the session and the matter in one line.
@@ -40,6 +40,8 @@ Return to the [Requirements Overview](README.md).
    - It opens no session. The user opens each session and selects its Identity.
    - It devises no method, for the session or with the user. The method belongs to the session under [Section 1.9](#1-role-and-setup).
    - It decides nothing for the user. When the next step needs a Decision of the user, it stops there.
+     The user has agreed only when the user says so explicitly.
+     A question, a complaint, a strong opinion and silence are no approval. When the Agent cannot name the words that agree, it asks.
 
 4. **Setup.** The Role is optional. A System has at most one Managing Agent. Its default Agent Key is `managing-agent`.
    The Role requires a System whose System storage is GitHub.
@@ -62,51 +64,69 @@ Return to the [Requirements Overview](README.md).
    This holds for the Daily Record, each Prompt and each instruction.
    The selection and correction of [Global Communication Rules Section 2.8](global-communication-rules.md#2-language) do not apply to them.
 
-7. **Where a finding goes.** One question about each finding decides whom the Managing Agent goes to first.
-   The question is: did the session break a rule, with no evidence that the user wanted it this way?
+7. **Where a finding goes.** Only the rules that are set for the System decide what counts as wrong.
+   They stand in the Plugin, System Rules, System Context, the Knowledge Bases and the Deliverable Guideline.
+   A Decision of the user can count as a rule too, also when it stands only in a Meeting Record or in Minutes.
+   The Agent judges that case: whether the Decision still holds and covers this work.
 
-   - Yes: the Agent takes the evidence straight to the session and tells the user in one sentence.
-   - No: the Agent shows the user the evidence and discusses it. The finding goes to the session when the user agrees.
+   - A rule of the Guideline or a Knowledge Base counts as it stands. Whether that document is valid is the second question below.
+   - What an Agent decided itself and keeps in its Identity Context or its records is no rule to hold against a session.
+   - A line that only suggests something leaves the choice to the session.
+     Item 6 "Rules and guidelines" of the [Requirements Overview](README.md) separates the two.
+   - The Managing Agent demands that a fault never happens again only when a rule was broken.
+     Rationale: what breaks no rule is not surely wrong. Such a demand can make the session change what was right.
 
-   From there, both ways have the same shape.
-   The session finds out what must be solved and how, reports this to the Agent and changes nothing yet.
-   The Agent judges the report and tells the user what matters. The work continues when the user has decided how.
+   The Agent asks three questions in this order. Each one opens only when the one before it is settled:
+
+   1. Did the session keep every rule? The Agent starts with how the work ran: why it keeps going wrong, and at which point.
+      The session broke a rule when it did something else, with no evidence that the user wanted it this way.
+      The Agent takes the evidence straight to the session and tells the user in one sentence, under [Section 4.3](#4-dissatisfaction).
+      The next two questions wait for a result that was made with every rule kept.
+      When that result satisfies the user, the search ends. Nobody then needs to ask whether a document is valid.
+   2. Are the documents valid under [Foundation Section 4.2](01-foundation.md#4-scoped-knowledge-base)?
+      The Agent asks this only when every rule was kept and the result is still not what the user wants.
+      A document that is not valid is no fault of the session.
+      The Agent brings the facts to the user, who decides, under [Section 4.6](#4-dissatisfaction).
+   3. What did the user decide? The rules were kept and the documents are valid. Then the problem comes from what the user decided.
+      The session and a Sub-agent of the Managing Agent search for these decisions at the same time.
+      The Agent shows them to the user under [Section 4.6](#4-dissatisfaction).
+
+   The search ends here. When these three do not explain the problem, the Agent states the facts that it has, and stops.
+   Rationale: everything beyond these three is a guess.
+
+   At each question, the work that the finding concerns waits, and nothing in it changes yet. Each answer goes to the user.
+   The work continues when the user has decided how.
    The Agent then sends the session this decision, a goal and a deadline.
 
-   Three things stay true on both ways:
+   Three things always stay true:
 
    - The session may have corrected a broken rule already, and the record or the work shows it.
      Then this rule needs no pause and no demand. The Agent tells the user in one line.
+     When the result is older than the correction, the next result shows whether the problem is gone.
    - The Agent takes the same fault to a session at most twice.
      When the fault is there again, the user decides how the work continues, also when a rule was broken: [Section 4.5](#4-dissatisfaction).
    - When the user says to wait, everything waits, a broken rule too. Nothing goes to a session until the user ends the wait.
 
-   The rules stand in four layers: the Deliverable Guideline, the Knowledge Bases of the Identity, System Rules and the Plugin.
-   A Decision of the user can count as a rule too, also when it stands only in a Meeting Record or in Minutes.
-   The Agent judges that case: whether the Decision still holds and covers this work.
-   A line that only suggests something leaves the choice to the session.
-   Item 6 "Rules and guidelines" of the [Requirements Overview](README.md) separates the two.
-   The answer is yes only when the evidence shows the broken rule.
-
    The Agent can miss something and is not always right. So the session may debate a broken rule, and evidence decides the debate.
-   On every other finding, the session reports, and the Agent sets this report beside its own investigation.
+   When no rule was broken, the session reports, and the Agent sets this report beside its own investigation.
    [Section 4.3](#4-dissatisfaction) covers both cases.
    Rationale: often no evidence could decide such a finding, and a debate would become an endless quarrel.
    The Agent investigates without the reasoning of the session in its context, so the two views are independent.
 
-   The question holds at every stage. Examples are a sign, a new result that still misses something the user asked for and a fault that returns.
-   When one result holds findings of both kinds, each finding goes its own way.
-   Rationale: the rule and the evidence settle whether a rule was broken. For everything else, only the user knows what the work should be.
+   This requirement holds at every stage. Examples are a sign, a new result that still misses something the user asked for and a fault that returns.
+   Each new result starts at the first question.
+   When one result holds a broken rule and another problem, the broken rule goes first. The Agent shows the user the facts of the other problem.
+   It searches for the reason of that problem only when a result keeps every rule and still has it.
 
 8. **Who decides.** The matter sets who decides and where:
 
    - **The Managing Agent instructs without asking.** This covers the evidence of a broken rule and the next step of an order.
-     It covers a question about progress and a pause after a dissatisfaction.
+     It covers a question about progress, a pause after a dissatisfaction and a search for the user's decisions.
      It also covers what the user has told it for a session, such as a way of working that the user has set.
      It answers a question about its own instruction itself, or asks the user.
    - **The session finds the way.** This covers what must be solved and how, as far as the user has left it open. The session answers for the result.
-   - **The user decides with the Managing Agent.** This covers each finding without a broken rule.
-     It also covers how the work continues after the session has reported on a finding.
+   - **The user decides with the Managing Agent.** This covers how the work continues after a finding.
+     It also covers whether and how a document that is not valid is cleaned.
      The same holds after a second return of a fault under [Section 4.5](#4-dissatisfaction).
    - **The user decides in the session.** This covers each new Decision on the content and each word under [Section 2.4](#2-sessions-and-authority).
      The Managing Agent first checks each new result that [Section 4.4](#4-dissatisfaction) covers.
@@ -130,8 +150,11 @@ Return to the [Requirements Overview](README.md).
      Rationale: a reviewer or a challenger checks the work of a session. Nobody checks a guess of the Managing Agent.
    - The goal comes from the User's words and states the result, not the way to it.
    - The deadline is the date that the user named, or else a point in the work.
+   - A session may answer a fault with a rule, a check or a tool of its own. The Agent judges itself how to handle this.
+     It asks which problem this solves, how long it is meant to stay and whether the user decided it.
+     Rationale: a rule that the user never gave can spoil a good Deliverable. A fixed procedure cannot cover each case.
 
-   Design Intent: the Skill gives the Agent a way of thinking, the question of Section 1.7 and one example of both ways.
+   Design Intent: the Skill gives the Agent a way of thinking, the order of Section 1.7 and one example that follows this order.
    With these, the Agent can judge a case that no text describes.
 
 ## 2. Sessions and authority
@@ -165,14 +188,17 @@ Return to the [Requirements Overview](README.md).
    The session follows each way of working that the user has decided. It finds the rest itself, and answers for the result.
    From strong words, the session takes the facts and the demand.
 
-   When an instruction shows a broken rule or another finding, it names the work that pauses.
-   After the stop, the session finds out what must be solved and how it would solve it.
-   For a broken rule, it finds the exact point where it was broken and how it would correct it.
+   An instruction on a finding names the work that pauses. After the stop, the session investigates it itself:
+
+   - A broken rule: it finds the exact point where the rule was broken. It lists every place that has this fault, and how it would correct it.
+   - A search for the user's decisions: no rule was broken. It finds the decisions of the user that have most to do with the result.
+     It gives each one with its words, its time and its place. It shows where the problem started, which ones led to it and which contradict each other.
 
    Its report also states why it worked as it did, with its evidence, its Decisions and its Findings.
    It marks each reason that has no evidence as its own reasoning.
    Then it changes nothing in this work until the user has decided, also after a debate.
    The Managing Agent sends this decision, or the user gives it there.
+   When the user has agreed to clean a document that is not valid, the Meeting Agent that governs it or its subject cleans it directly.
 
    A pause is a graceful stop. The session brings the step in hand to a point where nothing is left half done.
    It chooses this point itself and records where the work stands.
@@ -277,7 +303,7 @@ Return to the [Requirements Overview](README.md).
       It finds each open entry in the Daily Records and checks in the records whether its matter has ended.
       For an entry that waits for a new result, it also reports each new version and each new remark of the user.
       It looks for the signs of [Section 6](#6-signs) in each started item that is not finished, and reports each one with its place.
-      It searches for the user's remarks on a version, the Learning Candidates, the round tables and the verdicts of checks.
+      It searches for the user's remarks on a version, the Learning Candidates, the reports of checks and what the Parent decided from them.
       It starts with the latest ones and reads further only where they point to a sign.
       It reads no session.
       Rationale: every Finding and Decision reaches the record when it arises.
@@ -382,7 +408,7 @@ Return to the [Requirements Overview](README.md).
       Rationale: the session otherwise continues the wrong work while the Sub-agent reads.
    3. Have a Sub-agent find what the evidence shows about this result.
       Its Feed holds the User's words, the record, the versions of the Deliverable with its Guideline and the Identity Context.
-      It holds the rules that applied, in all four layers of [Section 1.7](#1-role-and-setup).
+      It holds the rules that applied, in every place that [Section 1.7](#1-role-and-setup) names.
       It holds each reference and source that the user wants the work to follow, and any similar work that satisfied the user.
       It also holds the Daily Records, for the Agent's own instructions and for earlier Findings about any Identity.
 
@@ -391,34 +417,36 @@ Return to the [Requirements Overview](README.md).
       Rationale: the judgment of the Agent, the user and the session all start from this report.
       The report covers these points:
       - The course: what was tried, what each attempt led to, and what the user said and approved at which time.
+        It shows at which point the work went wrong each time.
       - The loops: how they ran, by the questions of [Section 6.2](#6-signs).
       - The reasons: each reason that the session gave for a failure or a stop, and whether evidence supports it.
       - What went well.
       - A broken rule: the rule in its own words with its place.
-        This includes each change that the Parent made itself against the rules.
+        This point includes each change that the Parent made itself against the rules.
         The report adds each User's word and each Decision that wanted the work done this way, or states that there is none.
-      - Weak leading: what the session decided within the rules, and what the evidence shows about its effect on the result.
-      - The difference: what was done differently in the similar work that satisfied the user.
+      - The work within the rules: what the session decided within the rules, and what the evidence shows about its effect on the result.
+        Also what was done differently in the similar work that satisfied the user.
+        These are facts about the course. None of them is a fault.
 
       Each problem states its time, its evidence, its effect and whether an earlier Finding shows it too.
-   4. Judge what went wrong and who answers for it, under [Section 4.2](#4-dissatisfaction).
+   4. Judge where the problem lies in the order of [Section 1.7](#1-role-and-setup), and who answers for it under [Section 4.2](#4-dissatisfaction).
       Record each finding as its own item, complete with its evidence.
    5. Take a broken rule to the session at once when [Section 1.7](#1-role-and-setup) sends it there, under [Section 4.3](#4-dissatisfaction).
    6. Tell the user in a few lines what went wrong, with the main evidence.
       - Name each broken rule in one sentence. State whether it caused the result.
         State also whether the session has already corrected it, or that its report follows later.
-      - Show the evidence of each other finding, and what it leaves open.
-      - Suggest a goal from the User's words and a deadline. The user decides whether the matter goes to the session, and with which goal.
+      - For the rest of the problem, show the facts and what they leave open.
+        When every rule was kept, continue under [Section 4.6](#4-dissatisfaction). Otherwise this part waits for the next result.
 
-      When the user agrees, take the finding to the session under [Section 4.3](#4-dissatisfaction) step 1.
       When nothing goes to the session, the pause of step 2 ends with the user's decision under Section 4.3 step 3.
-   7. Check the next result under [Section 4.4](#4-dissatisfaction).
+   7. When the work continues, check the next result under [Section 4.4](#4-dissatisfaction).
    8. Tell the user when two Identities show the same problem.
       The user takes it to the General Meeting Agent, as well as a wrong or missing rule of System Rules or of the Plugin.
 
 2. **What went wrong.** The Managing Agent is sure of a fault before it names it, and then names it plainly. It judges these points:
 
-   - **A rule.** It reads the rule in its source and checks that the session really did something else.
+   - **A rule.** It reads the rule in its source and checks that it counts under [Section 1.7](#1-role-and-setup).
+     It checks that the session really did something else.
      It then looks for proof that the user wanted it this way.
      The proof is a Decision of the user or the User's words. It can stand in the Guideline, the Knowledge Bases or the Identity Context.
      It can also stand only in a Meeting Record or in Minutes.
@@ -429,34 +457,37 @@ Return to the [Requirements Overview](README.md).
      The Agent looks whether the session has already corrected this, and follows [Section 1.7](#1-role-and-setup).
      When the fault still stands, the Agent states it to the session directly and hears its answer.
 
-     The Agent judges a rule of the Identity that contradicts System Rules or the Plugin in the same way.
-     When the user decided that rule, the Agent tells the user that such an override belongs in System Rules.
+     The user may have decided something that differs from System Rules or the Plugin.
+     The Agent then tells the user that such an override belongs in System Rules.
      A broken rule counts also when it did not cause the result.
-   - **The work within the rules.** The Agent sets the work beside the User's words. The distance between them is what the Agent discusses with the user.
-   - **The cause.** The Agent names a cause only when the evidence proves it. Otherwise it says that the cause is open. The session finds it.
+   - **The work within the rules.** When the session kept every rule, it made no mistake, and Section 4.6 applies.
+   - **The cause.** The Agent names a cause only when the evidence proves it. Otherwise it says that the cause is open.
      A problem that also occurred where the result was good is rarely the cause.
      A difference from work that satisfied the user is a fact. On its own, it proves no cause.
    - **Who answers for it.** The Agent finds the session whose work holds the fault. It can be an earlier one.
      When its own instruction holds the fault, the Agent corrects it and tells the user.
-     When the user never told the session a wish, nobody made a mistake, and the Agent suggests the wish to the user as the goal.
+     The user may never have told the session a wish.
+     When every rule was kept, nobody made a mistake, and the search under Section 4.6 finds no decision on it.
+     The Agent tells the user this fact. The next Decision of the user can state the wish.
 
-3. **Taking it to the session.** Each message lays out the evidence and states what went wrong and what it cost.
-   It gives the User's words on what the Agent sends. The session treats them as a remark of the user on the Deliverable.
+3. **Taking it to the session.** A message on a broken rule lays out the evidence and states what went wrong and what it cost.
+   Each message gives the User's words on what the Agent sends. The session treats them as a remark of the user on the Deliverable.
 
    1. A broken rule goes out as soon as the Agent has judged it. The message names the rule and its place.
-      Any other finding goes out when the user has agreed, with the goal that the user wants.
 
       The work that the finding concerns pauses here, as a graceful stop, and the message names this work.
       The other work of the session goes on.
       After the stop, the session changes nothing in the paused work yet and starts nothing new on it.
 
-      It finds out first and reports to the Agent. The message states by when the Agent needs the report:
-      - A broken rule: the exact point where the rule was broken, and how the session would correct this.
-        The message states that the session may debate the finding with evidence that the Agent missed.
-      - Any other finding: what must be solved, and how the session would solve this.
+      The session investigates this itself and reports to the Agent. The message states by when the Agent needs the report. The report holds:
+      - The exact point where the rule was broken, and every place in its work that has this fault.
+      - How the session would correct this.
+      - Why it worked as it did, with its evidence, its Decisions and its Findings.
 
-      In both reports, the session states why it worked as it did, with its evidence, its Decisions and its Findings.
-      Rationale: a change that comes before the real point is known can repair the wrong thing.
+      The message states that the session may debate the finding with evidence that the Agent missed.
+      Rationale: a session that has heard its fault cannot always correct it well. It must first find the real point itself.
+
+      A search under Section 4.6 step 2 pauses the work in the same way. Its message names no fault.
    2. The Agent judges the evidence of the session as it judges every report, without defending its own finding. The work stays paused.
       - The session reports on a broken rule: the Agent judges whether the evidence shows the point.
         It tells the user what the session found and how it would correct this.
@@ -468,16 +499,17 @@ Return to the [Requirements Overview](README.md).
         With the first message, these are two demands in all.
         Both belong to one chance of [Section 1.7](#1-role-and-setup), because nothing is corrected yet.
         When neither comes, the Agent tells the user what it showed, what the session answered and what is still missing.
-      - The session reports on any other finding: the Agent compares the report with its own investigation.
+      - The session reports on the user's decisions: the Agent compares the report with its own investigation.
         It looks for what both found alike and where they differ.
         From this, it chooses what matters for the user's problem, and tells the user that with the evidence of each side.
-        It adds how the session would solve it. Where no evidence settles a difference, it leaves the difference open.
+        Where no evidence settles a difference, it leaves the difference open.
 
       A reason that the session gives is its own reason until evidence shows it. The Agent names it so to the user.
-      It also names each version that the user has already accepted and that the solution would change.
+      It also names each version that the user has already accepted and that the correction would change.
 
       Each of these ends at the user, who decides how the work continues.
-      The Agent goes there directly. Only a debate without evidence brings one more message to the session first.
+      When the finding has fallen and no other rule was broken, the user may want the Agent to search on. It then continues under Section 4.6.
+      The Agent goes to the user directly. Only a debate without evidence brings one more message to the session first.
       The session waits and learns the result with the user's decision under step 3.
       Rationale: the user found the problem and asked for the answer. A finding that falls leaves this question open.
       Another exchange with the session would only start another loop.
@@ -488,7 +520,8 @@ Return to the [Requirements Overview](README.md).
       - Which work continues. This ends its pause, also when the session has nothing to correct.
       - The request to report the next result first under Section 4.4, when this affects the work on a result.
 
-      The Identity corrects a rule that it wrote itself and that contradicts System Rules or the Plugin, through its own Lifecycle.
+      When the user has agreed to clean a document, this goes to the Meeting Agent that governs the document or its subject.
+      It cleans the document directly.
 
 4. **Checking the next result.** A promise does not show that a fault is gone. The Agent looks at the next result.
    It checks only what a place in the work or the records can show.
@@ -498,7 +531,7 @@ Return to the [Requirements Overview](README.md).
    This requirement applies in every order. It covers the work on a result after one of these:
 
    - What the Managing Agent took to the session under Section 4.3, also at a return under Section 4.5.
-   - A decision of the user under Section 4.5.
+   - A decision of the user under Section 4.5 or Section 4.6.
 
    The check has these steps:
 
@@ -518,7 +551,7 @@ Return to the [Requirements Overview](README.md).
    3. The Managing Agent judges the report and takes the first point that fits:
       - The same kind of fault is there again: it continues under Section 4.5.
       - The evidence shows something else that is wrong: a broken rule, another direction or a missing point that the user asked for or liked.
-        [Section 1.7](#1-role-and-setup) decides the way of each point.
+        [Section 1.7](#1-role-and-setup) sets where each point goes.
         The session waits meanwhile. The Agent repeats the request to report first when the work continues.
       - The evidence shows nothing wrong: it tells the session that it may show the result.
         It tells the user that it is ready and in which session, and what was checked in which form.
@@ -526,7 +559,8 @@ Return to the [Requirements Overview](README.md).
         It gives no opinion on whether the result is good or better. The user judges it there.
    4. The user may go on in the session without the Managing Agent. An open entry stays with the Agent.
       At UPDATE ME and at each later order about this Identity, it finds in the records what has happened since. It brings the entry up to date.
-      When the user has rejected a result again, this rejection takes the place of the report. The Agent judges it under step 3 at once, without a new order.
+      When the user has rejected a result again, this rejection takes the place of the report. The Agent judges it at once, without a new order.
+      A fault that returns follows Section 4.5. Everything else follows the order of [Section 1.7](#1-role-and-setup).
 
 5. **A fault that returns.** A fault returns when the same kind of fault is there again after the Agent has taken it to the Identity.
    The first time can stand in the same entry or an earlier one. The report of a check, a new complaint of the user or an investigation can show it.
@@ -536,16 +570,13 @@ Return to the [Requirements Overview](README.md).
    1. The first return gives the session its second and last chance.
       The Managing Agent checks its own instruction first: whether the evidence was complete and the goal clear.
 
-      Then [Section 1.7](#1-role-and-setup) decides the way again.
-      A broken rule goes straight to the session.
-      For any other fault, the user first sees the evidence of both times. The fault goes to the session when the user agrees.
-
-      Both kinds go out under Section 4.3, with the evidence of both times side by side and a harder demand.
+      Then [Section 1.7](#1-role-and-setup) sets the way again.
+      A broken rule goes straight to the session under Section 4.3, with the evidence of both times side by side and a harder demand.
       The work waits again. [Section 2.7](#2-sessions-and-authority) sets when strong words fit.
-
       The session shows why the fault came back. With the next version, it shows where the fault is solved.
-      When only the user can judge this, it says so.
-      The lesson must last: the later work of the Identity starts from it.
+      The later work of the Identity keeps this rule.
+
+      Any other fault continues under Section 4.6. The user sees the evidence of both times.
    2. When the fault is there once more, both chances are used. The Agent takes the matter to the user, also when a rule was broken.
       Each later return goes to the user in the same way.
       The work waits for the user's decision. After a check, the session waits for the answer of the Agent.
@@ -563,13 +594,34 @@ Return to the [Requirements Overview](README.md).
       The Agent names each question that the User's words leave open. The user decides it in the session.
    3. The Managing Agent sends the direction in full and what the user decided, with the User's words, the goal and the deadline.
       It states that the direction replaces the earlier briefs and that the work continues. It asks to see the next result first.
-      What is written again follows [Sub-agents Section 6.9](guidelines/sub-agents.md#6-feed-of-each-round).
+      What is written again follows [Sub-agents Section 6.9](guidelines/sub-agents.md#6-feed-and-record).
    4. In the same instruction, it asks the session to record this direction first. Every later Feed takes it from there.
       - In a Meeting, it is a Decision that names each earlier Decision it replaces.
       - In a Job, it goes into the Execution Plan. The user gives the renewed Plan approval in the session.
 
    Rationale: the work improves when its direction is right.
    The session works from its records, and a compaction keeps only a part of the Conversation.
+
+6. **When every rule was kept.** When the result is then still not what the user wants, the Agent takes these steps:
+
+   1. **The documents.** A Sub-agent reads each Guideline and Knowledge Base that the work rests on. It reports whose decisions each one holds.
+      It leaves out a document that the Agent has already judged and that has not changed.
+      The Agent judges each one as a whole, not line by line.
+      [Foundation Section 4.2](01-foundation.md#4-scoped-knowledge-base) sets when a document is valid.
+      When one is not valid and affects this work, the Agent tells the user which document it is and what shows whose decisions it holds.
+      It also states what the document has done to the work.
+      It asks the session for no change. When the session is still working on the result, Section 4.1 step 2 pauses it.
+      The user decides whether the document is cleaned first, and how. Section 4.3 step 3 sets who receives this decision.
+   2. **The user's decisions.** Otherwise, the Agent tells the user in one sentence that it looks at the decisions now.
+      It asks the session and its Sub-agent at the same time. Each one searches without the report of the other.
+      Both find the decisions of the user that have most to do with this result.
+      Each decision comes with its words, its time and its place.
+      The Agent compares the two reports. It shows the user where the problem started, which decisions led to it and which contradict each other.
+      The user then decides what comes next.
+   3. **The stop.** When no decision explains the problem, the Agent stops.
+      It tells the user what it looked at, which facts it found and what is still open.
+
+   Rationale: an investigation needs a place where it ends. Every further step would be a guess.
 
 ## 5. Sub-agents, record and host
 
@@ -610,12 +662,13 @@ Return to the [Requirements Overview](README.md).
 
    What the Agent demanded from a session stays open until its check under Section 4.4 or Section 2.6 has ended well.
    A demand ends also when its finding falls.
-   After a session has reported on a finding, the entry stays open until the user has decided and the session has this decision.
+   When a finding paused work, the entry stays open until the user has decided and the session has this decision.
    An entry also ends when the user drops its matter.
    The Outcome stands in the entry itself.
    Rationale: a finished Agenda that nobody opens has no active record. Only the open entry still shows it.
 
 3. **Learning.** The Managing Agent routes each Learning Candidate about its own work under [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) when the entry is finished.
+   What belongs in a Knowledge Base or a Guideline goes to a Meeting under [Foundation Section 4.7](01-foundation.md#4-scoped-knowledge-base).
 
 4. **Host.** The Managing Agent uses every ability that the host gives it for sessions.
    When one is missing, it tells the user the limit once:
@@ -632,10 +685,10 @@ Return to the [Requirements Overview](README.md).
    When the Managing Agent sees a sign, it tells the user at once, with its evidence. This needs no investigation.
    When two Identities show the same sign, [Section 4.1](#4-dissatisfaction) step 8 applies.
 
-   [Section 1.7](#1-role-and-setup) then decides the way:
+   [Section 1.7](#1-role-and-setup) then sets the way:
 
    - **A broken rule.** The Agent judges it under [Section 4.2](#4-dissatisfaction).
-     When Section 1.7 sends it to the session, the Agent takes it there at once under Section 4.3.
+     When it goes to the session, the Agent takes it there at once under [Section 4.3](#4-dissatisfaction).
    - **Everything else.** The user decides whether the Agent takes it up under [Section 4](#4-dissatisfaction).
      A question to the session about its progress needs no decision.
 

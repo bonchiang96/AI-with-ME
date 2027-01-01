@@ -346,6 +346,7 @@ Return to the [Requirements Overview](README.md).
     It records what helps this Identity across its Deliverables.
     Examples include what the user finds wrong or good in its results, and the ways of working that suit the user.
     Its content comes from Experience capture under [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
+    It may also hold what the Agent decided, concluded or found out itself, marked as the Agent's own. This guides only this Agent.
 
 12. **Important Things or High-Priority Items.** This Chapter holds what is important within the Identity's Scope.
     Examples include:
@@ -362,6 +363,7 @@ Return to the [Requirements Overview](README.md).
     A lesson from it that helps across the Identity's Deliverables goes to Important Learning.
 
 14. **Update timing.** Update every Chapter that has content in one step.
+    The Agent consolidates Important Learning itself and shows the user no list of it.
     The step runs after Experience capture and before the Handoff or Completion Notices.
     The Role Lifecycles define the order under [Meeting Lifecycle Section 3.7](03-meeting-lifecycle.md#3-closing-and-handoff) and [Execution Lifecycle Section 3.1](04-execution-lifecycle.md#3-completion-and-communication).
 
@@ -380,13 +382,13 @@ Return to the [Requirements Overview](README.md).
    Multiple Identities may use or maintain the same Knowledge Base.
    No Knowledge Base belongs to an Identity.
 
-   Any Identity may add the Knowledge Base folder index line when it creates a Knowledge Base.
-   Any Identity may update the line's Description when the Knowledge Base's Topic changes.
+   A Meeting Agent adds the Knowledge Base folder index line when it creates a Knowledge Base.
+   Any Meeting Agent may update the line's Description when the Knowledge Base's Topic changes.
    The Description changes only then.
 
 2. **Current content.** Include only currently valid content within the Knowledge Base's Scope:
 
-   - Confirmed external subject knowledge.
+   - External subject knowledge that has the user's agreement.
    - User-created Workflows permitted under [System, Identity and Entry Section 2.16](02-system-identity-and-entry.md#2-agent-responsibilities-stage-words-and-workflows).
 
    Preserve adopted future directions as future directions rather than completed implementation.
@@ -405,6 +407,35 @@ Return to the [Requirements Overview](README.md).
 
    Historical Closed Minutes and Records preserve past evidence.
 
+   Only content that the user states, or agrees is right, enters a Knowledge Base or a Deliverable Guideline.
+   This covers each fact, each rule, each requirement and each way of working. It covers the general Knowledge Base too.
+   These have the user's agreement:
+
+   - A Decision that the user made or approved, with each part that the user stated or saw when agreeing, such as its Rationale.
+   - A Finding that the user stated or accepted.
+   - A judgment that the user states on a Deliverable.
+
+   In the Meeting, the Agent asks the user whether the content is right. It never asks where the content goes, because it routes the content itself.
+   It asks only about content that later work should rest on.
+
+   What an Agent decided, concluded or found out itself stays out without this agreement, also when the Agent has verified it.
+   It may stand in the record, where every Agent can find it.
+   It may also stand in the Identity Context of this Agent, where it guides only this Agent.
+   When it differs from what the user says, what the user says counts.
+   Rationale: a source can be wrong. The user judges what is a fact under [Requirements Overview Section 1.4](README.md#1-framework-definition).
+
+   A document that is not written under the rules of the System is not valid. Its content is then not valid either.
+   A Knowledge Base or a Deliverable Guideline is not valid when many of its decisions are not the user's.
+   An Agent judges the document as a whole, not line by line.
+
+   An Agent follows each document as it stands. Older content stays until new content replaces it.
+   A change or a consolidation applies the limits on what may enter only to what it adds.
+   The Agent asks whether a document is valid only when every rule was kept and the result is still not what the user wants.
+   When the document is not valid, the Agent shows the user the facts. It never drops or cleans the document on its own.
+   The user decides how to clean it. The Meeting Agent that governs the document or its subject then cleans it directly.
+   Cleaning only removes content. Anything new follows [Section 4.7](#4-scoped-knowledge-base).
+   Rationale: Agents judge right and wrong by these documents. A rule that the user never gave can spoil a good Deliverable.
+
 3. **Decision classification.** After every Meeting closes with verified Closed Minutes, review the entire Minutes. Classify confirmed Meeting outcomes, including each Decision, by their actual meaning.
 
    One Decision may contain:
@@ -414,6 +445,8 @@ Return to the [Requirements Overview](README.md).
    - Execution instructions.
 
    Route each part to its accountable owner without losing material meaning.
+   The Closed Minutes hold what has the user's agreement and what was done, under [Meeting Lifecycle Section 3.2](03-meeting-lifecycle.md#3-closing-and-handoff).
+   What was done stays in the Minutes. It enters no Knowledge Base and no Guideline.
 
 4. **Semantic routing.** Route confirmed meaning according to its owner:
 
@@ -428,24 +461,24 @@ Return to the [Requirements Overview](README.md).
    Mentioning a working Scope does not itself make an instruction subject knowledge.
 
 5. **Consolidation.** For an update, read the complete current Knowledge Base.
-   For Closed-Minutes-based consolidation, also read the new relevant verified Closed Minutes.
+   Also read the complete new verified Closed Minutes.
    Consolidate current scoped subject knowledge throughout the complete resource.
 
    A Sub-agent that consolidates receives these sources:
 
    - The whole resource and the complete Closed Minutes.
    - The Knowledge Base folder 00 Operating Guide.
-   - The knowledge-base Skill, for the format in its Section 3 and the content limits in its Section 5. For a Guideline, also its Section 12.
+   - The knowledge-base Skill, for the format in its Section 3 and the content limits in its Sections 5 and 5.1. For a Guideline, also its Section 12.
 
    It classifies the outcomes for that resource and finds the parts to consolidate itself under [Sub-agents Section 7](guidelines/sub-agents.md#7-instruction-detail).
-   Its direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-of-each-round) comes from the Scope of the resource and the Closed Minutes.
+   Its direction under [Sub-agents Section 6.6](guidelines/sub-agents.md#6-feed-and-record) comes from the Scope of the resource and the Closed Minutes.
    Consolidate every contribution, including Experience, into the existing content rather than appending it.
    Ordinary updates do not require rereading the full Historical Minutes collection.
 
    During consolidation:
 
    1. Retain all valid knowledge.
-   2. Integrate newly confirmed subject matter.
+   2. Integrate the new content that has the user's agreement.
    3. Replace only genuinely superseded content.
       Replace its Rationale and Design Intent with those of the new truth.
    4. Apply [Global Writing Rules](global-writing-rules.md) Standard Mode.
@@ -455,19 +488,26 @@ Return to the [Requirements Overview](README.md).
 6. **Execution sources.** Execution must use relevant scoped Knowledge Bases for current subject knowledge.
    It must use the Deliverable Guideline for current Deliverable guidance.
    It must also use the specific authoritative Closed Minutes for work instructions.
-   Execution completion alone does not trigger scoped Knowledge Base maintenance.
 
-7. **Maintenance triggers.** Apply these two distinct triggers within the Knowledge Base's Scope:
+7. **The one way in.** Content enters a Knowledge Base or a Deliverable Guideline only when it gets the user's agreement in a Meeting.
+   The Closed Minutes of that Meeting hold this agreement, and the content comes from them.
+   This covers every Role and the general Knowledge Base. It holds also when the user has stated or agreed to the content elsewhere.
 
-   1. An Agent may maintain independently discovered, sufficiently verified subject knowledge whenever useful.
-      This maintenance is discretionary.
-   2. Qualifying user-confirmed Topic or Scope knowledge must be consolidated from verified Closed Minutes after the Meeting closes.
-      This maintenance is mandatory when qualifying content exists.
-      When no applicable scoped Knowledge Base exists, create one under [Section 4.9](#4-scoped-knowledge-base).
+   Only a Meeting Agent writes the content, after its Meeting has closed. This consolidation is mandatory when qualifying content exists.
+   When no applicable scoped Knowledge Base exists, create one under [Section 4.9](#4-scoped-knowledge-base).
+
+   Content for a Knowledge Base or a Guideline can arise outside a Meeting. The Agent keeps it for a Meeting:
+
+   - **Job, also after it has closed.** What the user said enters the Section "Decision Changes" of the Job Record under [Execution Lifecycle Section 5.9](04-execution-lifecycle.md#5-job-record).
+   - **Meeting Agent, after the close or between Meetings.** It enters Future Topics, with its User's words or their source.
+   - **Execution Agent, on a matter of no Job.** The Agent tells the user which Meeting Agent it concerns and that a Meeting there decides it.
+   - **Managing Agent.** The Agent tells the user which Meeting Agent it concerns. On the user's order, it brings it to that session.
+
+   When the user asks for it at once, the Agent says that it enters through a Meeting. It handles the content in this way.
 
    Experience contribution follows [Records, Messaging and Experiences Section 3](05-records-messaging-and-experiences.md#3-experience-learning).
 
-8. **Post-closure maintenance.** Closed-Minutes-based consolidation is routine post-closure maintenance rather than a pre-Minutes Post-Meeting Action.
+8. **Post-closure maintenance.** Consolidation is routine post-closure maintenance rather than a pre-Minutes Post-Meeting Action.
    Save and verify its result independently.
    It must not reopen or modify immutable Minutes.
 
@@ -480,8 +520,9 @@ Return to the [Requirements Overview](README.md).
         The Index tells an Agent or a person which Knowledge Bases exist and what each covers.
 
      Rationale: the Operating Guide and the Index rarely change. One file lets an Agent read them once.
-   - A general Knowledge Base to which every Identity contributes.
+   - A general Knowledge Base for which every Identity can propose Experience.
      It holds cross-Identity Experiences that improve the System.
+     An Experience enters it only when the user has agreed that the work follows it from then on.
      Each Experience must help the user and other Identities, not one project only.
    - Every scoped Knowledge Base.
 
@@ -539,8 +580,7 @@ Return to the [Requirements Overview](README.md).
     6. When a Meeting Agent executes the Deliverable, the Guideline may hold the Execution arrangement under [Meeting Lifecycle Section 2.6](03-meeting-lifecycle.md#2-discussion-and-outcomes).
     7. It holds the direction of each text it covers under [Meeting Lifecycle Section 2.8](03-meeting-lifecycle.md#2-discussion-and-outcomes).
     8. It holds the user's judgments on results of this kind of Deliverable that [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) routes to it.
-       Each one states what the user finds wrong or good, the reason and the User's words.
-       After a rejection of work that a challenger approved, it also states the lesson that a challenger can judge by.
+       Each one states what the user finds wrong or good, the user's reason and the User's words.
        Rationale: the challenger of this Deliverable and of each similar one uses them.
 
     Ownership and timing:
@@ -548,7 +588,7 @@ Return to the [Requirements Overview](README.md).
     1. The Meeting Agent that governs the Deliverable creates and maintains the Guideline.
     2. The Meeting that decides the Deliverable discusses the Guideline content. The Minutes then hold everything the Guideline needs.
        The Meeting Agent creates the Guideline after that Meeting closes, from the verified Closed Minutes.
-    3. It consolidates the Guideline after every review Meeting, from the verified Closed Minutes.
+    3. It consolidates the Guideline after every review Meeting, from the verified Closed Minutes. This includes the user's judgments under rule 8.
     4. Guideline consolidation runs beside scoped Knowledge Base consolidation.
 
     Arrangement and location are guidance, not a hard rule.

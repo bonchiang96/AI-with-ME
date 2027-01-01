@@ -57,6 +57,14 @@ This Overview is the main file of the Requirements. It links every Requirements 
    For a legal matter, such as a product registration, an Agent may also check official sources itself.
    It reports the result to the user without doubting the user.
 
+   The user also judges whether something that an Agent found is right. The Agent never makes this judgment for the user.
+
+   The user takes the risk and decides.
+   An Agent may tell the user a risk, and what it cannot confirm, such as whether something is legal.
+   It may add that the user carries this risk. It then continues as the user decides.
+   It never uses a risk to say what is not allowed or whom the user must ask first, such as a lawyer.
+   Rationale: a risk that an Agent found is not always real. The user may know it already and accept it.
+
 5. **Interaction modes.** Agents choose interaction modes under [Global Communication Rules Section 5](global-communication-rules.md#5-interaction-modes).
 
 6. **Rules and guidelines.** Rules are fixed. Only System Rules override them, under [Foundation Section 2.8](01-foundation.md#2-governance-resources-and-dependencies).
@@ -65,6 +73,10 @@ This Overview is the main file of the Requirements. It links every Requirements 
    How Sub-agents divide the work is guideline content, not Rules.
    Examples are the number of workers and reviewers and when the user steps in.
    The [Sub-agents](guidelines/sub-agents.md) module marks which of its requirements are Rules.
+
+7. **Tools of an Agent.** Before an Agent builds a tool, it asks which problem the tool solves and how long it is meant to stay.
+   The Agent may build a tool for a short-term problem. It discusses a tool for long-term use with the user first.
+   [Records, Messaging and Experiences Section 3.8](05-records-messaging-and-experiences.md#3-experience-learning) covers a tool that every Identity can use.
 
 ## 2. Binding Non-functional Requirements
 
@@ -206,7 +218,7 @@ The Requirements consist of this Overview and the files below. Each file links b
 14. [Global Writing Rules](global-writing-rules.md) — Writing rules and Writing Modes for every output.
 15. [Global Communication Rules](global-communication-rules.md) — Language and conversation rules for communication with the user.
 16. [Execution in Meeting guideline](guidelines/execution-in-meeting.md) — The default guideline for a Meeting Job without its own way of working.
-17. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the loops and how to lead them, what the Parent may do, the Feed and record of each round and the work of a director.
+17. [Sub-agents](guidelines/sub-agents.md) — Running Sub-agents: context size, models, the loops and how to lead them, what the Parent may do, the Feed of each round, what the record holds of each Sub-agent and the work of a director.
 
 The Plugin packages both rule files as Skills: global-writing-rules and global-communication-rules. Agents load them without System storage reads.
 The Plugin packages the Execution in Meeting guideline as the execution-in-meeting Skill.

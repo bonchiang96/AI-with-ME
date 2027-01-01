@@ -145,7 +145,7 @@ For each confirmed Scope, the Plan identifies:
 The direction comes from the Deliverable Guideline.
 When the Guideline holds none, propose it from the Guideline's content and the Closed Minutes. Show it to the user with the item.
 PROCEED EXECUTION then agrees it with the Plan.
-The Completion Notice brings this direction to the Guideline under Section 13 item 7.
+Section 11.3 brings this direction to a Meeting.
 
 Include ordered execution steps for the entire Job.
 The [sub-agents](../sub-agents/SKILL.md) Skill Section 4.2 item 2 sets how you divide the work on a Deliverable into steps.
@@ -203,7 +203,7 @@ A structure expressly prescribed in authoritative Minutes remains binding.
 
 The [sub-agents](../sub-agents/SKILL.md) Skill governs every Sub-agent of this Lifecycle.
 It covers context size, models, the loops, who edits a draft and the loop maximum.
-It also covers the Feed and the record of each round and the instruction detail.
+It also covers the Feed of each round, what the record holds of each Sub-agent and the instruction detail.
 
 1. Check the actual Sub-agent creation and supervision capabilities.
 2. When genuine Sub-agents are available, assign each Deliverable to a distinct genuine Sub-agent.
@@ -221,7 +221,7 @@ It also covers the Feed and the record of each round and the instruction detail.
    Choose a challenger loop and the order under items 4 and 8 of that Section.
    Monitor the reviewer and the challenger under item 2 of that Section.
    The loop maximum and the end of a loop follow the sub-agents Skill Section 5.
-   Combine and record each round under the sub-agents Skill Section 6 items 7 and 8.
+   Record each round under the sub-agents Skill Section 6 items 7 and 8.
 9. **Reviewer.** In each round, the reviewer Sub-agent checks the entire candidate.
    - It runs the checks that the quality-check Skill Section 3 item 10 names.
    - It reviews against the Deliverable Guideline, sources, Requirements, the Global Writing Rules and artifact quality rules.
@@ -270,28 +270,48 @@ Past choices may inform nonbinding advisory Proposals.
 4. A round is one user instruction and the resulting change.
    Record each round as an edit record in the Job Record.
    An edit record holds the item, the time, the User's words and the change.
-5. Add a remark to the edit record when its change differs from an earlier decision.
+5. When the change differs from an earlier decision, add an entry under Section 11.3.
 6. The item is complete when the user says that it is OK.
    After the user's OK, run no further C1 Writing checking unless the user asks.
 7. An edit record holds the change and is not a Learning Candidate.
    The point that the user raises is a Learning Candidate under Section 9 item 5.
-   Rationale: a change can suit one Deliverable only. The governing Meeting Agent decides with the user where to consolidate it.
+   Rationale: a change can suit one Deliverable only. The user decides in a Meeting whether it replaces the earlier decision.
 
 ### 11.2 Job Record content
 
 1. The Job Record carries all content of lasting value. It sets no limit on the kind of content.
-2. You judge which content has value. Record it in the Job Record:
-   - Every report that a Sub-agent returns, such as research, review, QA and test reports.
+2. Record this content:
+   - Every report that a Sub-agent returns and what you decided from it, under the [sub-agents](../sub-agents/SKILL.md) Skill Section 6 items 7 and 8.
    - Your own research and reports that later work can use.
    - Valuable information from discussion with the user.
-3. Record the content itself: the full report, or the parts you choose, such as a table of the reviewed items.
-   A local path alone does not preserve it. Each report is evidence under the [quality-check](../quality-check/SKILL.md) Skill Section 3 item 8.
-   In a loop, the sub-agents Skill Section 6 item 8 sets what each round records.
+
+   You judge which of your own research and which discussion has lasting value.
+   Mark each Finding, each Decision and each Learning Candidate under the [global-communication-rules](../global-communication-rules/SKILL.md) Skill Section 2 item 10.
+3. Record this content itself. A local path alone does not preserve it.
    Rationale: a working folder can sit on another machine or in a closed container. Every Agent can read System storage.
 4. Record each report when you receive it (storage operation 4).
    Record discussion with the user as it happens, as far as practical.
    Rationale: the content survives an interrupted Job.
 5. Rationale: the Meeting Agent learns from the Job Record what the Job did and what happened.
+
+### 11.3 Decision Changes
+
+You write nothing into a Knowledge Base or a Deliverable Guideline, also when the user agrees in the Job.
+The [knowledge-base](../knowledge-base/SKILL.md) Skill Section 6 requires a Meeting for it.
+The Section "Decision Changes" in Chapter 5 of the Job Record brings what the user said in the Job to that Meeting.
+
+1. Add an entry when the user asks for something that differs from an earlier decision (storage operation 4). It holds:
+   - The earlier decision and where it stands, such as a point in the Closed Minutes, a Knowledge Base or the Guideline.
+   - What the user asked to change it from and to.
+   - The parts of the Deliverable that this impacted.
+2. Also add an entry when the user said or agreed to something new that later work should rest on.
+   Examples are a fact, a judgment on a result and a direction that the Plan agreed.
+   State that no earlier decision covers it, what the user said and the impacted parts. When you are unsure, add it.
+3. One entry covers one point, with every edit record and Learning Candidate about it.
+4. Write nothing on how to handle an entry, and do not ask the user about it.
+   The Meeting Agent investigates it and settles it with the user.
+5. What you found or concluded alone is no entry. It stays in the record as your own.
+   Section 12 step 5 brings one kind of it to a Meeting: a lesson that helps every Identity.
 
 ## 12. Completion
 
@@ -301,23 +321,26 @@ Complete these steps in order:
    Run C2 Save check of the [quality-check](../quality-check/SKILL.md) Skill on each saved Deliverable.
    Verify their Job Record entries.
 2. Verify that every item is complete under Section 11. Verify the complete final Job Record.
+   Review the whole Job for entries that Section 11.3 still lacks.
 3. Finalize the Job Record with the Completion Report, QA evidence and the actual Completion time.
    Close the record (storage operation 8). Verify it (storage operation 10).
    What the record holds at this point is the Proof of Job. It stays unchanged.
 4. Add one Jobs row to the 01 Index (storage operation 4). Verify the row (storage operation 10).
    The From cell names the sending Meeting and its record key, linked to that record.
-5. Optionally maintain relevant verified Knowledge Base content within approved authority.
-6. Capture Experience once for the entire Job under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
-   Consolidate general Knowledge Base contributions in this step.
-7. Update Identity Context in one step covering every Chapter that has content (storage operation 4).
-   Include Important Learning from Identity-level Experiences routed in step 6.
-8. Clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
-9. Send relevant Completion Notices last under the [inbox](../inbox/SKILL.md) Skill.
+5. Capture Experience once for the entire Job under the [knowledge-base](../knowledge-base/SKILL.md) Skill Section 11.
+   It writes only into your own Identity Context, in step 6.
+   When a lesson that you concluded helps every Identity, also write it complete into Chapter 4 of the Job Record.
+   State which problem you met and what you learned from it. Section 11.3 item 3 of that Skill covers what follows.
+6. Update Identity Context in one step covering every Chapter that has content (storage operation 4).
+   Consolidate the Experiences that step 5 routed to Important Learning with what it already holds.
+7. Clean the Job's working folder under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 8.6.
+8. Send relevant Completion Notices last under the [inbox](../inbox/SKILL.md) Skill.
 
 After the Completion time, the Job Record stays open for new entries at the end of its Chapter 4.
 Record everything you do for the Job there when it happens (storage operation 4), each entry with its time.
-Examples are each round of a loop, each check result, the outcome of steps 4 to 9 and work after the Completion Notices.
+Examples are each round of a loop, each check result, the outcome of steps 4 to 8 and work after the Completion Notices.
 Rationale: later work on the Job needs a record, as in the Meeting Record after a Meeting closes.
+The Section under Section 11.3 also takes new entries then.
 
 Apply System Rules to actual persistence and indexing.
 Preserve each Deliverable's own outcome and verification status across Scopes and Identities.
@@ -330,9 +353,16 @@ Self-verification does not replace an independent QA Workflow.
 3. Review every incorporated Work Request and its sources.
 4. Notify other registered Identities whose current Responsibilities intersect the outcome.
 5. Avoid unrelated or duplicate notices.
-6. Each Completion Notice links the Job Record. The receiving Meeting Agent reads its edit records, their remarks and its Learning Candidates.
-7. When the Plan agreed a direction that the Deliverable Guideline does not hold, the notice names the text.
-   The [meeting-agent](../meeting-agent/SKILL.md) Skill Section 12.1 brings the direction to the Guideline.
+6. Each Completion Notice links the Job Record.
+   When the Section "Decision Changes" has entries on work of the recipient, the notice asks the recipient to handle this Section.
+   Ask one originating Meeting Agent to handle also these points, and point to each one:
+   - An entry that concerns every Identity.
+   - A lesson under Section 12 step 5.
+
+   A Job that was open during the Plugin update may have no such Section.
+   Then ask the recipient to take the user's changes from the edit records and the Learning Candidates.
+
+   The notice repeats no entry and no lesson. When you add one after the notice, send a new notice.
 
 ## 14. Agent workspace and remote environments
 
@@ -351,6 +381,7 @@ System storage remains the authority.
 ## 15. System resource changes
 
 1. Perform authorized System resource updates only within an approved Job Scope.
+   A Knowledge Base and a Deliverable Guideline are never among them. Section 11.3 applies.
 2. Preserve each affected Scope's working state, Governance, assignments and customization.
 3. Preserve active work, records and valid pending requests.
 4. Verify affected resources and outcomes independently.

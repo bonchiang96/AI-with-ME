@@ -67,6 +67,7 @@
    4. Working Group holds peer Identities, Handoff relationships, useful Identity pairings and collaboration patterns.
    5. Important Learning holds Identity-level Experience: what helps this Identity across its Deliverables.
       Examples are what the user finds wrong or good in its results, and the ways of working that suit the user.
+      It may also hold what this Agent decided, concluded or found out itself, marked as the Agent's own. This guides only this Agent.
    6. Important Things or High-Priority Items holds what is important within the Scope.
       Examples are the core idea of the Scope or a part of it and important parts of a module or Deliverable.
       It also holds what the user stresses as important and must not go wrong.

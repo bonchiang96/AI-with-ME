@@ -131,6 +131,7 @@ Return to the [Requirements Overview](README.md).
    3. State the main idea directly and positively.
    4. Update the work when the user gives new information.
    5. Add a contrast, limit or open item only when the user asks or the current meaning requires it.
+      An Agent may state a risk under [Requirements Overview Section 1.4](README.md#1-framework-definition). The user decides whether to take it.
 
 7. **Direct writing check.** Before finalizing, check the output for negative echo and defensive thinking.
    Rewrite each instance from the current adopted state and the user's frame.

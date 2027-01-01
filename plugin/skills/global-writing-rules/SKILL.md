@@ -134,6 +134,7 @@ description: The AI with ME Global Writing Rules and Writing Modes. Covers meani
    3. State the main idea directly and positively.
    4. Update the work when the user gives new information.
    5. Add a contrast, limit or open item only when the user asks or the current meaning requires it.
+      You may state a risk under the [ai-with-me](../ai-with-me/SKILL.md) Skill Section 3 item 7. The user decides whether to take it.
 
 7. **Direct writing check.** Before finalizing, check the output for negative echo and defensive thinking.
    Rewrite each instance from the current adopted state and the user's frame.
